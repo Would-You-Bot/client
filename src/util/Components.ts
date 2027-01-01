@@ -304,13 +304,16 @@ export function v2(
   };
 }
 
+function componentData(component: unknown): any {
+  return typeof (component as any)?.toJSON === "function"
+    ? (component as any).toJSON()
+    : component;
+}
+
 export function lockCards(components: readonly unknown[], keepRows = 0) {
   const cards: ContainerBuilder[] = [];
   for (const component of components) {
-    const data: any =
-      typeof (component as any)?.toJSON === "function"
-        ? (component as any).toJSON()
-        : component;
+    const data: any = componentData(component);
     if (data?.type !== 17) continue;
     let kept = 0;
     const children = (data.components ?? []).filter((child: any) => {
@@ -334,5 +337,13 @@ export function lockedV2(
   fallback = "This message is no longer active.",
 ) {
   const cards = lockCards(components, keepRows);
+  const isV2Message = components.some(
+    (component) => componentData(component)?.type === 17,
+  );
+  if (!cards.length && !isV2Message) {
+    return {
+      components: components.slice(0, Math.max(0, keepRows)),
+    };
+  }
   return v2(cards.length ? cards : notice(fallback, "neutral"));
 }
