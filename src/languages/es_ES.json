@@ -120,7 +120,20 @@
         "descCatTRUTH": "**Categoría**: Verdad",
         "descCatDARE": "**Categoría**: Reto",
         "descCatWWYD": "**Categoría**: ¿Qué harías tú",
-        "descCatTOPIC": "**Categoría**: Tema"
+        "descCatTOPIC": "**Categoría**: Tema",
+        "catNHIE": "Nunca lo he hecho nunca",
+        "catWYR": "¿Podrías más bien",
+        "catTRUTH": "Verdad",
+        "catDARE": "Reto",
+        "catWWYD": "¿Qué harías tú",
+        "catTOPIC": "Tema",
+        "all": "Todas las categorías",
+        "selectPlaceholder": "Selecciona una categoría",
+        "page": "Página {current} / {total}",
+        "first": "Primera",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "last": "Última"
       }
     }
   },
@@ -247,6 +260,7 @@
     "welcomeTestSuccess": "Este es un mensaje de prueba de cómo son los mensajes de bienvenida.",
     "premium": "Para acceder a esta función deberá suscribirse a [Would You Premium](https://wouldyoubot.gg/premium)",
     "invalidLink": "Proporciona un archivo adjunto válido PNG, JPG (JPEG), WEBP o GIF de Discord para establecerlo como avatar del bot.",
+    "filter": "Ese nombre de usuario no está permitido. Elige otro nombre de usuario.",
     "daysSelection": "Seleccione todos los días en los que **no** desea que aparezcan los mensajes diarios.",
     "customPerm": "Seleccione el rol que se utilizará para añadir preguntas personalizadas.",
     "embed": {
@@ -297,7 +311,14 @@
       "username": "<:crown:1256988872160710808> **QOTD Username**",
       "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
       "classicMode": "**Modo Clásico**",
-      "customPerm": "**Rol de permiso personalizado**"
+      "wyrSplit": "**Dividir Would You Rather**:",
+      "customPerm": "**Rol de permiso personalizado**",
+      "utilityTitle": "Would You - Ajustes de utilidades",
+      "questionTitle": "Would You - Tipos de preguntas",
+      "cooldownsTitle": "Would You - Tiempos de espera",
+      "noChannel": "No hay ajustes específicos por canal",
+      "globalType": "**Tipo de pregunta global**:",
+      "channelType": "**Ajustes por canal**:"
     },
     "button": {
       "welcomeMessage": "Editar el mensaje de bienvenida",
@@ -356,7 +377,13 @@
       "avatar": "Establecer avatar",
       "name": "Establecer nombre de usuario",
       "customPerm": "Establecer función de permisos personalizada",
-      "classicMode": "Activar el modo clásico"
+      "classicMode": "Activar el modo clásico",
+      "wyrSplit": "Activar/desactivar vista dividida",
+      "globalType": "Establecer tipo de pregunta global",
+      "channelType": "Configurar tipos por canal",
+      "setGlobal": "Haz clic en el tipo que quieres establecer globalmente.",
+      "setChannel": "Selecciona un canal al que quieras añadir un tipo de pregunta.",
+      "typeRegex": "Debes proporcionar un tipo válido: `regular`, `custom` o `mixed`."
     },
     "modal": {
       "dailyIntervalTitle": "Hora de publicación diaria",
@@ -370,6 +397,139 @@
       "friday": "Viernes",
       "saturday": "Sábado",
       "sunday": "Domingo"
+    },
+    "components": {
+      "nav": {
+        "settings": "Ajustes",
+        "daily": "Mensajes diarios",
+        "dailyDesc": "Canal, horario y opciones",
+        "buttons": "Tiempos de espera de botones",
+        "buttonsDesc": "Tiempos de espera de repetición",
+        "commands": "Tiempos de espera de comandos",
+        "commandsDesc": "Tiempos de espera de comandos",
+        "questions": "Tipos de preguntas",
+        "questionsDesc": "Tipos globales y por canal",
+        "welcome": "Bienvenida",
+        "welcomeDesc": "Mensajes y embeds de bienvenida",
+        "utility": "Utilidades",
+        "utilityDesc": "Permisos, webhook, modo clásico"
+      },
+      "common": {
+        "quickActions": "Acciones rápidas",
+        "quickEdit": "Edición rápida",
+        "quickEditDesc": "Edita los mensajes diarios en un formulario",
+        "overview": "Resumen",
+        "actions": "Acciones",
+        "removeField": "Eliminar campo",
+        "daysAll": "todos"
+      },
+      "daily": {
+        "overviewDesc": "Ajustes actuales de mensajes diarios",
+        "channelType": "Canal y tipo",
+        "channelTypeDesc": "Dónde y qué publicar",
+        "schedule": "Horario",
+        "scheduleDesc": "{timezone} • {interval} • Días: {days}",
+        "toggles": "Opciones",
+        "togglesDesc": "Hilos, fijado automático y mensajes diarios"
+      },
+      "commands": {
+        "overviewDesc": "Ajustes actuales de tiempos de espera de comandos",
+        "options": "Opciones de tiempo de espera",
+        "optionsDesc": "Alcance, tipo y duración"
+      },
+      "replay": {
+        "overviewDesc": "Ajustes actuales de tiempos de espera de repetición"
+      },
+      "utility": {
+        "overviewDesc": "Ajustes actuales de utilidades",
+        "permissions": "Permisos",
+        "permissionsDesc": "Rol que puede gestionar preguntas personalizadas",
+        "webhook": "Webhook de QOTD",
+        "webhookDesc": "Nombre de usuario y avatar personalizados",
+        "classic": "Modo clásico",
+        "classicDesc": "Usar reacciones en lugar de botones"
+      },
+      "questions": {
+        "overviewDesc": "Ajustes actuales de tipos de preguntas",
+        "global": "Tipo global",
+        "globalDesc": "Tipo usado por defecto",
+        "perChannel": "Tipos por canal",
+        "perChannelDesc": "Cambiar el tipo de pregunta en un canal",
+        "rather": "Visualización de Would You Rather",
+        "ratherDesc": "Muestra las dos opciones en líneas numeradas separadas",
+        "ratherExperimental": "⚠️ Experimental: esta función puede no funcionar el 100 % del tiempo."
+      },
+      "welcome": {
+        "overviewDesc": "Ajustes actuales de bienvenida",
+        "delivery": "Entrega",
+        "deliveryDesc": "Activar bienvenidas, menciones y canal",
+        "message": "Mensaje y embed",
+        "messageDesc": "Mensaje de bienvenida, embed y marcadores"
+      },
+      "welcomeEmbed": {
+        "currentValues": "Valores actuales",
+        "currentValuesDesc": "Vista previa en vivo del embed de bienvenida",
+        "content": "Contenido",
+        "contentDesc": "Título, descripción y contenido del mensaje",
+        "authorFooter": "Autor y pie",
+        "authorFooterDesc": "Campos de autor y pie",
+        "mediaStyle": "Medios y estilo",
+        "mediaStyleDesc": "Miniatura, imagen, color y marca de tiempo",
+        "options": "Opciones del embed",
+        "optionsDesc": "Activar o desactivar el embed",
+        "removeFields": "Eliminar campos",
+        "removeFieldsDesc": "Borrar campos guardados del embed",
+        "quickEditTitle": "Opciones del embed de bienvenida",
+        "colorTitle": "Establecer color del embed",
+        "colorLabel": "Color del embed",
+        "colorDesc": "Elige un color para el embed de bienvenida",
+        "timestamp": "Incluir marca de tiempo",
+        "timestampDesc": "Mostrar la hora actual en el embed",
+        "enable": "Activar embed",
+        "enableDesc": "Enviar bienvenidas como embed",
+        "clearFields": "Borrar campos",
+        "clearFieldsDesc": "Campos que se eliminarán del embed"
+      },
+      "dailyModal": {
+        "title": "Opciones de mensajes diarios",
+        "thread": "Hilo",
+        "threadDesc": "Publicar mensajes diarios en un hilo",
+        "message": "Mensaje diario",
+        "messageDesc": "Activar mensajes diarios",
+        "autoPin": "Fijar automáticamente",
+        "autoPinDesc": "Fijar el mensaje diario",
+        "questionTypes": "Tipos de preguntas",
+        "questionTypesDesc": "Tipos enviados en los mensajes diarios",
+        "excludedDays": "Días excluidos",
+        "excludedDaysDesc": "Días sin mensajes diarios"
+      },
+      "questionTypes": {
+        "wyr": "¿Qué prefieres?",
+        "wwyd": "¿Qué harías?",
+        "nhie": "Nunca he tenido",
+        "truth": "Verdad",
+        "dare": "Reto",
+        "topics": "Temas"
+      },
+      "roleActions": {
+        "removeDailyRole": "Eliminar rol diario",
+        "removeCustomPerm": "Eliminar rol de permisos personalizados"
+      },
+      "placeholders": {
+        "user": "Usuario",
+        "userDesc": "Marcadores de miembro",
+        "server": "Servidor",
+        "serverDesc": "Marcadores de servidor",
+        "message": "Mensaje",
+        "messageDesc": "Marcadores de mensaje"
+      },
+      "help": {
+        "links": "Enlaces",
+        "website": "Sitio web",
+        "support": "Servidor de soporte",
+        "vote": "Votar",
+        "premium": "Premium"
+      }
     }
   },
   "Debug": {
@@ -406,7 +566,31 @@
     "No": "No",
     "Vote": "Votar: ",
     "VotingResults": "Resultados de la votación",
-    "VotingResultsError": "No se ha podido obtener resultados."
+    "VotingResultsError": "No se ha podido obtener resultados.",
+    "Results": {
+      "title": "Resultados de la votación",
+      "overview": "Resumen",
+      "selectPlaceholder": "Elige qué ver",
+      "totalVotes": "Votos totales: {count}",
+      "noVotes": "Todavía no se ha emitido ningún voto.",
+      "option1": "Opción 1",
+      "option2": "Opción 2",
+      "have": "Lo he hecho",
+      "haveNot": "No lo he hecho",
+      "vote": "voto",
+      "votes": "votos",
+      "leading": "Va ganando: {option}",
+      "tie": "¡Hay un empate!",
+      "refresh": "Actualizar",
+      "first": "Primero",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "last": "Último",
+      "page": "Página {current} / {total}",
+      "noVoters": "Nadie ha votado por esta opción todavía.",
+      "anonymous": "Anónimo",
+      "youVoted": "Has votado por **{option}**."
+    }
   },
   "HigherLower": {
     "description": "¿Crees que **[{keyword}]({source})** tiene mayor o menor cantidad de búsquedas que **[{history}]({source2})**?",
@@ -428,5 +612,12 @@
     "tier1": "Prémium",
     "tier2": "Prémium + AI",
     "tier3": "Socio"
+  },
+  "Error": {
+    "title": "Algo salió mal",
+    "description": "Ocurrió un error al ejecutar esta acción.",
+    "details": "Detalles del error",
+    "footer": "Would You • Error registrado",
+    "timeout": "No respondiste a tiempo. Inténtalo de nuevo."
   }
 }

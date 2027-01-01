@@ -1,101 +1,120 @@
-import { EmbedBuilder } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { Button } from "../../interfaces";
-import Paginator from "../../util/pagination";
+import { notice, v2 } from "../../util/Components";
+import {
+  parseResultView,
+  resultViewCard,
+} from "../../util/Functions/resultView";
+
+const NAV_ACTIONS = ["first", "previous", "next", "last"] as const;
+
+function parseCustomId(customId: string) {
+  const parts = customId.split("_");
+  if (parts[0] !== "result") return null;
+
+  if (parts.length === 2 && parts[1]) {
+    return {
+      action: "open" as const,
+      voteId: parts[1],
+      view: "overview" as const,
+      page: 0,
+    };
+  }
+
+  const action = parts[1];
+  if (action === "select" && parts[2]) {
+    return {
+      action: "select" as const,
+      voteId: parts[2],
+      view: "overview" as const,
+      page: 0,
+    };
+  }
+  if (action === "refresh" && parts[2]) {
+    return {
+      action: "refresh" as const,
+      voteId: parts[2],
+      view: parseResultView(parts[3]),
+      page: Math.max(0, Number(parts[4]) || 0),
+    };
+  }
+  if (
+    action === "nav" &&
+    NAV_ACTIONS.includes(parts[2] as (typeof NAV_ACTIONS)[number]) &&
+    parts[3]
+  ) {
+    return {
+      action: "nav" as const,
+      nav: parts[2] as (typeof NAV_ACTIONS)[number],
+      voteId: parts[3],
+      view: parseResultView(parts[4]),
+      page: Math.max(0, Number(parts[5]) || 0),
+    };
+  }
+
+  return null;
+}
 
 const button: Button = {
   name: "result",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const customId = interaction.customId.split("_");
-
-    const votingResults = await client.voting.getVotingResults(customId[1]);
-    if (!votingResults) {
-      await interaction.reply({
-        content: "Unable to fetch results.",
-        ephemeral: true,
-      });
+    const parsed = parseCustomId(interaction.customId);
+    if (!parsed) {
+      await interaction.deferUpdate();
       return;
     }
 
-    const paginate = client.paginate.get(`${interaction.user.id}-reference`);
-    if (paginate) {
-      clearTimeout(paginate.timeout);
-      client.paginate.delete(`${interaction.user.id}-reference`);
+    const isInitial = parsed.action === "open";
+    if (isInitial) {
+      const legacy = client.paginate.get(`${interaction.user.id}-reference`);
+      if (legacy) {
+        clearTimeout(legacy.timeout);
+        client.paginate.delete(`${interaction.user.id}-reference`);
+      }
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+    } else {
+      await interaction.deferUpdate();
     }
 
-    const page = new Paginator({
-      user: interaction.user.id,
-      timeout: 180000,
+    let view = parsed.view;
+    let page = parsed.page;
+
+    if (parsed.action === "select") {
+      const values = (interaction as any).values;
+      view = parseResultView(Array.isArray(values) ? values[0] : undefined);
+      page = 0;
+    } else if (parsed.action === "nav") {
+      if (parsed.nav === "first") page = 0;
+      else if (parsed.nav === "last") page = Number.MAX_SAFE_INTEGER;
+      else if (parsed.nav === "previous") page = parsed.page - 1;
+      else page = parsed.page + 1;
+    }
+
+    const card = await resultViewCard(
       client,
-    });
+      guildDb,
+      parsed.voteId,
+      view,
+      page,
+    );
 
-    page.add(
-      new EmbedBuilder()
-        .setImage(votingResults.chart)
-        .setColor(
-          votingResults.option_1 < votingResults.option_2
-            ? "#0091ff"
-            : "#f00404",
+    if (!card) {
+      await interaction.editReply(
+        v2(
+          notice(
+            client.translation.get(
+              guildDb?.language,
+              "Voting.VotingResultsError",
+            ),
+            "danger",
+          ),
         ),
-    );
+      );
+      return;
+    }
 
-    let data: any;
-    data = await Promise.all(
-      votingResults.votes.op_one.map(async (u: any) => {
-        const user = await client.database.getUser(u, true);
-        return user?.votePrivacy ? "Anonymous" : u;
-      }),
-    );
-    data = data.map(
-      (s: string, i = 1) =>
-        `${i + 1}. ${s === "Anonymous" ? s : `<@${s}> (${s})`}`,
-    );
-    data = Array.from(
-      {
-        length: Math.ceil(data.length / 10),
-      },
-      (a, r) => data.slice(r * 10, r * 10 + 10),
-    );
-
-    Math.ceil(data.length / 10);
-    data = data.map((e: any) =>
-      page.add(
-        new EmbedBuilder()
-          .setTitle("Voted for Option 1")
-          .setDescription(e.slice(0, 10).join("\n").toString())
-          .setColor("#0598F6"),
-      ),
-    );
-
-    let data2: any;
-    data2 = await Promise.all(
-      votingResults.votes.op_two.map(async (u: any) => {
-        const user = await client.database.getUser(u, true);
-        return user?.votePrivacy ? "Anonymous" : u;
-      }),
-    );
-    data2 = data2.map(
-      (s: string, i: number) =>
-        `${i + 1}. ${s === "Anonymous" ? s : `<@${s}> (${s})`}`,
-    );
-    data2 = Array.from(
-      {
-        length: Math.ceil(data2.length / 10),
-      },
-      (a, r) => data2.slice(r * 10, r * 10 + 10),
-    );
-
-    Math.ceil(data2.length / 10);
-    data2 = data2.map((e: any) =>
-      page.add(
-        new EmbedBuilder()
-          .setTitle("Voted for Option 2")
-          .setDescription(e.slice(0, 10).join("\n").toString())
-          .setColor("#F00605"),
-      ),
-    );
-
-    return await page.start(interaction, "reference");
+    await interaction.editReply(v2(card));
   },
 };
 

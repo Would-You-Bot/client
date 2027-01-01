@@ -1,172 +1,24 @@
-import {
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-  EmbedBuilder,
-  type MessageActionRowComponentBuilder,
-} from "discord.js";
 import type { Button } from "../../interfaces";
+import { v2 } from "../../util/Components";
+import { replaySettingsCard } from "../../util/Defaults/Components/SettingsCards";
 
 const button: Button = {
   name: "replayDelete",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const arr =
-      guildDb.replayChannels.filter(
-        (c) => c.id !== (interaction as any).values[0],
-      ).length > 0
-        ? guildDb.replayChannels
-        : "None";
-
-    const generalMsg = new EmbedBuilder()
-      .setTitle(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.embed.generalTitle",
-        ),
-      )
-      .setDescription(
-        `${client.translation.get(
-          guildDb?.language,
-          "Settings.embed.replayType",
-        )}: ${guildDb.replayType}\n${client.translation.get(
-          guildDb?.language,
-          "Settings.embed.replayBy",
-        )}: ${guildDb.replayBy}\n${
-          guildDb.replayBy === "Guild"
-            ? client.translation.get(
-                guildDb?.language,
-                "Settings.embed.replayBy2",
-              )
-            : client.translation.get(
-                guildDb?.language,
-                "Settings.embed.replayBy1",
-              )
-        }\n${client.translation.get(guildDb?.language, "Settings.embed.replayChannels")}: ${
-          arr === "None"
-            ? arr
-            : `\n${arr
-                .sort((a: any, b: any) => b.cooldown / 1000 - a.cooldown / 1000)
-                .filter((c) => c.id !== (interaction as any).values[0])
-                .map((c) => `<#${c.id}>: ${Number(c.cooldown) / 1000}s`)
-                .join("\n")}`
-        }`,
-      )
-      .setColor("#0598F6")
-      .setFooter({
-        text: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.footer",
-        ),
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      });
-
-    const generalButtons =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setCustomId("replayType")
-          .setLabel(
-            client.translation.get(
-              guildDb?.language,
-              "Settings.button.replayType",
-            ),
-          )
-          .setStyle(ButtonStyle.Primary)
-          .setEmoji("1207774450658050069"),
-        new ButtonBuilder()
-          .setCustomId("replayBy")
-          .setLabel(
-            client.translation.get(
-              guildDb?.language,
-              "Settings.button.replayBy",
-            ),
-          )
-          .setStyle(ButtonStyle.Primary)
-          .setEmoji("1207778786976989244"),
-      );
-
-    let setDeleteButtons: ActionRowBuilder<MessageActionRowComponentBuilder>;
-    if (guildDb.replayType === "Channels") {
-      setDeleteButtons =
-        new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-          new ButtonBuilder()
-            .setCustomId(
-              guildDb.replayType === "Channels"
-                ? "replayChannels"
-                : "replayCooldown",
-            )
-            .setEmoji("1185973661736374405")
-            .setLabel(
-              client.translation.get(
-                guildDb?.language,
-                "Settings.button.replayCooldown",
-              ),
-            )
-            .setStyle(
-              guildDb.replayCooldown
-                ? ButtonStyle.Success
-                : ButtonStyle.Secondary,
-            ),
-          new ButtonBuilder()
-            .setCustomId("replayDeleteChannels")
-            .setEmoji("1207774452230787182")
-            .setLabel(
-              client.translation.get(
-                guildDb?.language,
-                "Settings.button.replayDeleteChannels",
-              ),
-            )
-            .setStyle(ButtonStyle.Danger),
-        );
-    } else {
-      setDeleteButtons =
-        new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-          new ButtonBuilder()
-            .setCustomId("replayChannels")
-            .setEmoji("1185973661736374405")
-            .setLabel(
-              client.translation.get(
-                guildDb?.language,
-                "Settings.button.replayCooldown",
-              ),
-            )
-            .setStyle(
-              guildDb.replayCooldown
-                ? ButtonStyle.Success
-                : ButtonStyle.Secondary,
-            ),
-        );
-    }
-
-    const goTo =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setCustomId("cooldownCommands")
-          .setLabel(
-            client.translation.get(guildDb?.language, "Settings.button.goToB"),
-          )
-          .setStyle(ButtonStyle.Secondary)
-          .setEmoji("1308672399188820023"),
-      );
-
-    guildDb.replayChannels = guildDb.replayChannels.filter(
-      (c) => c.id !== (interaction as any).values[0],
+    const channelId = (interaction as any).values[0];
+    const replayChannels = guildDb.replayChannels.filter(
+      (c) => c.id !== channelId,
     );
 
     await client.database.updateGuild(interaction.guild?.id || "", {
       ...guildDb,
-      replayChannels: guildDb.replayChannels,
+      replayChannels,
     });
 
-    interaction.update({
-      content: null,
-      embeds: [generalMsg],
-      components: [generalButtons, setDeleteButtons, goTo],
-      options: {
-        ephemeral: true,
-      },
-    });
-    return;
+    await interaction.update(
+      v2(replaySettingsCard(client, guildDb, { replayChannels })),
+    );
   },
 };
 

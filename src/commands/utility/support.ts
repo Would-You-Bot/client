@@ -1,12 +1,12 @@
-import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
   ButtonBuilder,
-  EmbedBuilder,
+  ButtonStyle,
   type MessageActionRowComponentBuilder,
   SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -23,38 +23,30 @@ const command: ChatInputCommand = {
     }),
 
   execute: async (interaction, client, guildDb) => {
-    const supportembed = new EmbedBuilder()
-      .setColor("#F00505")
-      .setTitle(
-        client.translation.get(guildDb?.language, "Support.embed.title"),
-      )
-      .setDescription(
-        client.translation.get(guildDb?.language, "Support.embed.description"),
-      )
-      .setFooter({
-        text: client.translation.get(guildDb?.language, "Support.embed.footer"),
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      })
-      .setTimestamp();
+    const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+      new ButtonBuilder()
+        .setLabel("Support Server")
+        .setStyle(ButtonStyle.Link)
+        .setEmoji("💻")
+        .setURL("https://discord.gg/vMyXAxEznS"),
+    );
 
-    const supportbutton =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setLabel("Support Server")
-          .setStyle(5)
-          .setEmoji("💻")
-          .setURL("https://discord.gg/vMyXAxEznS"),
-      );
+    const card = panel({
+      title: client.translation.get(guildDb?.language, "Support.embed.title"),
+      description: client.translation.get(
+        guildDb?.language,
+        "Support.embed.description",
+      ),
+      color: Colors.danger,
+      footer: client.translation.get(
+        guildDb?.language,
+        "Support.embed.footer",
+      ),
+      timestamp: true,
+      rows: [row],
+    });
 
-    interaction
-      .reply({
-        embeds: [supportembed],
-        components: [supportbutton],
-      })
-      .catch((err) => {
-        captureException(err);
-      });
-    return;
+    await interaction.reply(v2(card));
   },
 };
 

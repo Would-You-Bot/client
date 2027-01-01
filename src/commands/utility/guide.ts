@@ -1,6 +1,6 @@
-import { captureException } from "@sentry/node";
-import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
+import { SlashCommandBuilder } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { collapsible, Colors, panel, text, v2 } from "../../util/Components";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -18,52 +18,41 @@ const command: ChatInputCommand = {
     }),
 
   execute: async (interaction, client, guildDb) => {
-    const guideembed = new EmbedBuilder()
-      .setColor("#0598F6")
-      .setFooter({
-        text: client.translation.get(guildDb?.language, "Guide.embed.footer"),
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      })
-      .setTimestamp()
-      .setTitle(client.translation.get(guildDb?.language, "Guide.embed.title"))
-      .addFields(
-        {
-          name: client.translation.get(guildDb?.language, "Guide.embed.name1"),
-          value: client.translation.get(
-            guildDb?.language,
-            "Guide.embed.value1",
-          ),
-          inline: false,
-        },
-        {
-          name: client.translation.get(guildDb?.language, "Guide.embed.name2"),
-          value: client.translation.get(
-            guildDb?.language,
-            "Guide.embed.value2",
-          ),
-          inline: false,
-        },
-        {
-          name: client.translation.get(guildDb?.language, "Guide.embed.name3"),
-          value: client.translation.get(
-            guildDb?.language,
-            "Guide.embed.value3",
-          ),
-          inline: false,
-        },
-      )
-      .setImage("https://i.imgur.com/nA0yA0V.png")
-      .setDescription(
-        client.translation.get(guildDb?.language, "Guide.embed.description"),
-      );
+    const t = (key: string) =>
+      client.translation.get(guildDb?.language, key);
 
-    await interaction
-      .reply({
-        embeds: [guideembed],
-      })
-      .catch((err) => {
-        captureException(err);
-      });
+    const children = [
+      collapsible([
+        {
+          label: t("Guide.embed.name1"),
+          description: t("Guide.embed.value1").slice(0, 100),
+          expanded: true,
+          children: [text(t("Guide.embed.value1"))],
+        },
+        {
+          label: t("Guide.embed.name2"),
+          description: t("Guide.embed.value2").slice(0, 100),
+          children: [text(t("Guide.embed.value2"))],
+        },
+        {
+          label: t("Guide.embed.name3"),
+          description: t("Guide.embed.value3").slice(0, 100),
+          children: [text(t("Guide.embed.value3"))],
+        },
+      ]),
+    ];
+
+    const card = panel({
+      title: t("Guide.embed.title"),
+      description: t("Guide.embed.description"),
+      color: Colors.brand,
+      image: "https://i.imgur.com/nA0yA0V.png",
+      footer: t("Guide.embed.footer"),
+      timestamp: true,
+      children,
+    });
+
+    await interaction.reply(v2(card));
   },
 };
 

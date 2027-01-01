@@ -1,12 +1,7 @@
-import {
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-  EmbedBuilder,
-  type MessageActionRowComponentBuilder,
-  SlashCommandBuilder,
-} from "discord.js";
+import { SlashCommandBuilder } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { v2 } from "../../util/Components";
+import { privacyCard } from "../../util/Defaults/Components/SettingsCards";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -22,49 +17,12 @@ const command: ChatInputCommand = {
       it: "Modifica le impostazioni sulla privacy",
     }),
 
-  /**
-   * @param {CommandInteraction} interaction
-   * @param {WouldYou} client
-   * @param {IGuildModel} guildDb
-   */
-
   execute: async (interaction, client, guildDb) => {
-    const language = guildDb?.language != null ? guildDb.language : "en_EN";
     const db = await client.database.getUser(interaction.user.id);
 
-    const setting = new EmbedBuilder()
-      .setTitle(client.translation.get(language, "Privacy.settings"))
-      .setDescription(
-        `${client.translation.get(language, "Privacy.desc")}\n\n${client.translation.get(language, "Privacy.status")} ${
-          db?.votePrivacy
-            ? client.translation.get(language, "Privacy.on")
-            : client.translation.get(language, "Privacy.off")
-        }`,
-      )
-      .setColor("#0598F6")
-      .setFooter({
-        text: client.translation.get(language, "Settings.embed.footer"),
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      });
-
-    const button =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setCustomId("privacy")
-          .setLabel(
-            client.translation.get(
-              guildDb?.language,
-              db?.votePrivacy ? "Privacy.turnOff" : "Privacy.turnOn",
-            ),
-          )
-          .setStyle(db?.votePrivacy ? ButtonStyle.Danger : ButtonStyle.Success),
-      );
-
-    await interaction.reply({
-      embeds: [setting],
-      components: [button],
-      ephemeral: true,
-    });
+    await interaction.reply(
+      v2(privacyCard(client, guildDb, Boolean(db?.votePrivacy)), true),
+    );
   },
 };
 

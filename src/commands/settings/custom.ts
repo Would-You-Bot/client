@@ -4,21 +4,34 @@ import {
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
-  EmbedBuilder,
   type MessageActionRowComponentBuilder,
   PermissionFlagsBits,
   type PermissionsBitField,
   SlashCommandBuilder,
+  MessageFlags,
+  FileBuilder,
 } from "discord.js";
 import "dotenv/config";
 import { v4 as uuidv4 } from "uuid";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, notice, panel, v2 } from "../../util/Components";
+import { permissionErrorCard } from "../../util/Defaults/Components/SettingsCards";
+import { reportError } from "../../util/errorHandler";
 import {
   generateNHIE,
   generateWWYD,
   generateWYR,
 } from "../../util/generateText";
-import Paginator from "../../util/pagination";
+import { customViewCard } from "../../util/Functions/customView";
+
+function linkRow(label: string, url: string) {
+  return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+    new ButtonBuilder()
+      .setLabel(label)
+      .setStyle(ButtonStyle.Link)
+      .setURL(url),
+  );
+}
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -81,7 +94,21 @@ const command: ChatInputCommand = {
     .addSubcommand((subcommand) =>
       subcommand
         .setName("view")
-        .setDescription("Views all of your custom WouldYou messages"),
+        .setDescription("Views all of your custom WouldYou messages")
+        .addStringOption((option) =>
+          option
+            .setName("category")
+            .setDescription("Only show messages in this category")
+            .setRequired(false)
+            .addChoices(
+              { name: "Would You Rather", value: "wouldyourather" },
+              { name: "Never Have I Ever", value: "neverhaveiever" },
+              { name: "What Would You Do", value: "wwyd" },
+              { name: "Truth", value: "truth" },
+              { name: "Dare", value: "dare" },
+              { name: "Topic", value: "topic" },
+            ),
+        ),
     )
     .addSubcommand((subcommand) =>
       subcommand
@@ -103,28 +130,21 @@ const command: ChatInputCommand = {
     ),
 
   execute: async (interaction, client, guildDb) => {
-    let typeEmbed = new EmbedBuilder();
-    let message: string | null;
-    let generativeText: any;
+    const t = (key: string, data?: Record<string, any>) =>
+      client.translation.get(guildDb?.language, key, data);
 
-    const perms = interaction.member?.permissions as Readonly<PermissionsBitField>;
+    const perms = interaction.member
+      ?.permissions as Readonly<PermissionsBitField>;
     const hasManage = perms.has(PermissionFlagsBits.ManageGuild);
-    const hasCustom = guildDb.customPerm && (interaction?.member?.roles as Readonly<any>).cache.has(guildDb.customPerm);
-    
+    const hasCustom =
+      guildDb.customPerm &&
+      (interaction?.member?.roles as Readonly<any>).cache.has(
+        guildDb.customPerm,
+      );
+
     if (guildDb.customPerm ? !(hasManage || hasCustom) : !hasManage) {
-        const errorembed = new EmbedBuilder()
-            .setColor("#F00505")
-            .setTitle("Error!")
-            .setDescription(
-                guildDb.customPerm
-                    ? client.translation.get(guildDb?.language, "Language.embed.errorRole", {
-                        role: `<@&${guildDb.customPerm}>`,
-                      })
-                    : client.translation.get(guildDb?.language, "Language.embed.error"),
-            );
-    
-        return interaction.reply({ embeds: [errorembed], ephemeral: true })
-            .catch((err) => captureException(err));
+      await interaction.reply(v2(permissionErrorCard(client, guildDb), true));
+      return;
     }
 
     switch (interaction.options.getSubcommand()) {
@@ -132,98 +152,91 @@ const command: ChatInputCommand = {
         const option =
           interaction?.options?.getString("options")?.toLowerCase() || "";
         const premium = await client.premium.check(interaction.guildId);
-        message = interaction.options.getString("message");
+        const message = interaction.options.getString("message") || "";
 
         if (
           !premium.result &&
           guildDb.customMessages.filter((e) => e.type === option).length + 1 >
             100
         ) {
-          const premiumButton =
-            new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-              new ButtonBuilder()
-                .setLabel("Premium")
-                .setStyle(ButtonStyle.Link)
-                .setURL("https://wouldyoubot.gg/premium"),
-            );
-          interaction.reply({
-            content: `:x: ${client.translation.get(
-              guildDb?.language,
-              "wyCustom.error.limit",
-              {
-                type: `\`${option}\``,
-              },
-            )}`,
-            components: [premiumButton],
-            ephemeral: true,
+          const card = panel({
+            description: `:x: ${t("wyCustom.error.limit", {
+              type: `\`${option}\``,
+            })}`,
+            color: Colors.danger,
+            rows: [linkRow("Premium", "https://wouldyoubot.gg/premium")],
           });
+          await interaction.reply(v2(card, true));
           return;
         }
 
         const newID = uuidv4();
+        let generativeText: any;
         if (option === "wouldyourather")
-          generativeText = generateWYR(client, message || "", newID, guildDb);
+          generativeText = generateWYR(client, message, newID, guildDb);
         else if (option === "neverhaveiever")
-          generativeText = generateNHIE(client, message || "", newID, guildDb);
+          generativeText = generateNHIE(client, message, newID, guildDb);
         else if (option === "wwyd")
-          generativeText = generateWWYD(client, message || "", newID, guildDb);
+          generativeText = generateWWYD(client, message, newID, guildDb);
         else generativeText = { value: true, type: option };
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedAdd.title",
-            ),
-          )
-          .setColor("#0598F4")
-          .setDescription(
-            `${
-              generativeText.value
-                ? ""
-                : `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.embedAdd.descAccept",
-                    {
-                      type:
-                        generativeText?.type === "wouldyourather"
-                          ? client.translation.get(
-                              guildDb?.language,
-                              "wyCustom.success.embedAdd.descWYR",
-                            )
-                          : generativeText?.type === "wwyd"
-                            ? client.translation.get(
-                                guildDb?.language,
-                                "wyCustom.success.embedAdd.descWWYD",
-                              )
-                            : client.translation.get(
-                                guildDb?.language,
-                                "wyCustom.success.embedAdd.descNHIE",
-                              ),
-                    },
-                  )}\n\n`
-            }**${client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedAdd.descID",
-            )}**: ${newID}\n**${client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedAdd.descCat",
-            )}**: ${option}\n\n**${client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedAdd.descCont",
-            )}**: \`${message}\``,
-          )
-          .setFooter({
-            text: `Would You ${
-              generativeText.value
-                ? ""
-                : `| ${client.translation.get(guildDb?.language, "wyCustom.success.embedAdd.footerDisable")}`
-            }`,
-            iconURL: client?.user?.displayAvatarURL() || undefined,
+
+        const typeLabel =
+          generativeText?.type === "wouldyourather"
+            ? t("wyCustom.success.embedAdd.descWYR")
+            : generativeText?.type === "wwyd"
+              ? t("wyCustom.success.embedAdd.descWWYD")
+              : t("wyCustom.success.embedAdd.descNHIE");
+
+        const description = `${
+          generativeText.value
+            ? ""
+            : `${t("wyCustom.success.embedAdd.descAccept", { type: typeLabel })}\n\n`
+        }**${t("wyCustom.success.embedAdd.descID")}**: ${newID}\n**${t(
+          "wyCustom.success.embedAdd.descCat",
+        )}**: ${option}\n\n**${t("wyCustom.success.embedAdd.descCont")}**: \`${message}\``;
+
+        const footer = `Would You ${
+          generativeText.value
+            ? ""
+            : `| ${t("wyCustom.success.embedAdd.footerDisable")}`
+        }`;
+
+        const addRow = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+          new ButtonBuilder()
+            .setLabel("Add")
+            .setStyle(ButtonStyle.Primary)
+            .setCustomId(`wycustom_add-${newID}`),
+          new ButtonBuilder()
+            .setLabel("Don't Add")
+            .setStyle(ButtonStyle.Secondary)
+            .setCustomId(`wycustom_remove-${newID}`),
+        );
+
+        const disabledRow = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+          new ButtonBuilder()
+            .setLabel("Add")
+            .setStyle(ButtonStyle.Primary)
+            .setDisabled(true)
+            .setCustomId("wycustom_add"),
+          new ButtonBuilder()
+            .setLabel("Don't Add")
+            .setDisabled(true)
+            .setStyle(ButtonStyle.Secondary)
+            .setCustomId("wycustom_remove"),
+        );
+
+        const makeCard = (rows: any[] = []) =>
+          panel({
+            title: t("wyCustom.success.embedAdd.title"),
+            description,
+            color: Colors.brand,
+            footer,
+            rows,
           });
 
         guildDb.customMessages.push({
           id: newID,
-          question: message || "",
+          question: message,
           type: option,
         });
 
@@ -236,86 +249,40 @@ const command: ChatInputCommand = {
           true,
         );
 
-        const add =
-          new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-            new ButtonBuilder()
-              .setLabel("Add")
-              .setStyle(ButtonStyle.Primary)
-              .setCustomId(`wycustom_add-${newID}`),
-            new ButtonBuilder()
-              .setLabel("Don't Add")
-              .setStyle(ButtonStyle.Secondary)
-              .setCustomId(`wycustom_remove-${newID}`),
-          );
-
-        const addDisable =
-          new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-            new ButtonBuilder()
-              .setLabel("Add")
-              .setStyle(ButtonStyle.Primary)
-              .setDisabled(true)
-              .setCustomId("wycustom_add"),
-            new ButtonBuilder()
-              .setLabel("Don't Add")
-              .setDisabled(true)
-              .setStyle(ButtonStyle.Secondary)
-              .setCustomId("wycustom_remove"),
-          );
-
-        interaction
-          .reply(
-            generativeText.value
-              ? {
-                  embeds: [typeEmbed],
-                  ephemeral: true,
-                }
-              : {
-                  embeds: [typeEmbed],
-                  components: [add],
-                  ephemeral: true,
-                },
-          )
-          .then((msg) =>
-            setTimeout(() => {
-              if (!generativeText.value && client.customAdd.has(newID)) {
-                msg.edit({ components: [addDisable] });
-                client.customAdd.delete(newID);
-              }
-            }, 30 * 1000),
-          )
-          .catch((err) => {
-            console.log(err);
-            captureException(err);
-          });
+        await interaction.reply(
+          v2(makeCard(generativeText.value ? [] : [addRow]), true),
+        );
+        setTimeout(() => {
+          if (!generativeText.value && client.customAdd.has(newID)) {
+            interaction
+              .editReply(v2(makeCard([disabledRow])))
+              .catch((err) =>
+                reportError(client, interaction, err, {
+                  language: guildDb?.language,
+                  context: "custom add edit",
+                }),
+              );
+            client.customAdd.delete(newID);
+          }
+        }, 30 * 1000);
         return;
       }
       case "remove": {
-        message = interaction.options.getString("message");
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedRemove.title",
-            ),
-          )
-          .setColor("#0598F4")
-          .setFooter({
-            text: "Would You",
-            iconURL: client?.user?.displayAvatarURL() || undefined,
-          });
+        const message = interaction.options.getString("message");
         if (!guildDb.customMessages.find((c) => c.id === message)) {
-          interaction.reply({
-            content: `Custom message with ID: ${message} doesn't exist.`,
-            ephemeral: true,
-          });
+          await interaction.reply(
+            v2(
+              notice(
+                `Custom message with ID: ${message} doesn't exist.`,
+                "warning",
+              ),
+              true,
+            ),
+          );
           return;
         }
-        interaction.reply({
-          content: `Sucessfully deleted question with id: ${message}`,
-          ephemeral: true,
-        });
-        const filtered = guildDb.customMessages.filter((c) => c.id !== message);
 
+        const filtered = guildDb.customMessages.filter((c) => c.id !== message);
         await client.database.updateGuild(
           interaction.guildId || "",
           {
@@ -324,360 +291,87 @@ const command: ChatInputCommand = {
           },
           true,
         );
+        await interaction.reply(
+          v2(
+            notice(`Sucessfully deleted question with id: ${message}`, "success"),
+            true,
+          ),
+        );
         break;
       }
       case "removeall": {
         if (guildDb.customMessages.length === 0) {
-          interaction.reply({
-            content: client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedRemoveAll.none",
+          await interaction.reply(
+            v2(
+              notice(
+                t("wyCustom.success.embedRemoveAll.none"),
+                "info",
+              ),
+              true,
             ),
-            ephemeral: true,
-          });
+          );
           return;
         }
 
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(
-              guildDb?.language,
-              "wyCustom.success.embedRemoveAll.title",
-            ),
-          )
-          .setColor("#0598F4")
-          .setFooter({
-            text: "Would You",
-            iconURL: client?.user?.displayAvatarURL() || undefined,
-          });
+        const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+          new ButtonBuilder()
+            .setLabel("Accept")
+            .setStyle(ButtonStyle.Danger)
+            .setCustomId("wycustom_accept"),
+          new ButtonBuilder()
+            .setLabel("Decline")
+            .setStyle(ButtonStyle.Secondary)
+            .setCustomId("wycustom_decline"),
+        );
 
-        const button =
-          new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-            new ButtonBuilder()
-              .setLabel("Accept")
-              .setStyle(ButtonStyle.Danger)
-              .setCustomId("wycustom_accept"),
-            new ButtonBuilder()
-              .setLabel("Decline")
-              .setStyle(ButtonStyle.Secondary)
-              .setCustomId("wycustom_decline"),
-          );
-
-        interaction.reply({
-          embeds: [typeEmbed],
-          components: [button],
-          ephemeral: true,
+        const card = panel({
+          title: t("wyCustom.success.embedRemoveAll.title"),
+          color: Colors.brand,
+          footer: "Would You",
+          rows: [row],
         });
+
+        await interaction.reply(v2(card, true));
         return;
       }
       case "view": {
         if (guildDb.customMessages.length === 0) {
-          interaction.reply({
-            ephemeral: true,
-            content: client.translation.get(
-              guildDb?.language,
-              "wyCustom.error.empty",
-            ),
-          });
+          await interaction.reply(v2(notice(t("wyCustom.error.empty"), "info"), true));
           return;
         }
 
-        const paginate = client.paginate.get(`${interaction.user.id}-custom`);
-        if (paginate) {
-          clearTimeout(paginate.timeout);
-          client.paginate.delete(`${interaction.user.id}-custom`);
-        }
-
-        const page = new Paginator({
-          user: interaction.user.id,
-          timeout: 180000,
+        const card = customViewCard(
           client,
-        });
-
-        if (
-          guildDb.customMessages.filter((c) => c.type === "neverhaveiever")
-            .length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "neverhaveiever")
-            .map(
-              (s, i) =>
-                `${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descID",
-                )}: ${s.id}\n${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descMsg",
-                )}: ${s.question}`,
-            );
-          data = Array.from(
-            {
-              length: Math.ceil(data.length / 5),
-            },
-            (a, r) => data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatNHIE",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
+          guildDb,
+          interaction.options.getString("category"),
+          0,
+        );
+        if (!card) {
+          await interaction.reply(v2(notice(t("wyCustom.error.empty"), "info"), true));
+          return;
         }
 
-        if (
-          guildDb.customMessages.filter((c) => c.type === "wouldyourather")
-            .length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "wouldyourather")
-            .map(
-              (s, i) =>
-                `${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descID",
-                )}: ${s.id}\n${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descMsg",
-                )}: ${s.question}`,
-            );
-          data = Array.from(
-            {
-              length: Math.ceil(data.length / 5),
-            },
-            (a, r) => data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatWYR",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
-        }
-
-        if (
-          guildDb.customMessages.filter((c) => c.type === "truth").length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "truth")
-            .map(
-              (s, i) =>
-                `${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descID",
-                )}: ${s.id}\n${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descMsg",
-                )}: ${s.question}`,
-            );
-          data = Array.from(
-            {
-              length: Math.ceil(data.length / 5),
-            },
-            (a, r) => data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatTRUTH",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
-        }
-
-        if (
-          guildDb.customMessages.filter((c) => c.type === "dare").length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "dare")
-            .map(
-              (s, i) =>
-                `${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descID",
-                )}: ${s.id}\n${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descMsg",
-                )}: ${s.question}`,
-            );
-          data = Array.from(
-            {
-              length: Math.ceil(data.length / 5),
-            },
-            (a, r) => data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatDARE",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
-        }
-
-        if (
-          guildDb.customMessages.filter((c) => c.type === "wwyd").length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "wwyd")
-            .map(
-              (s, i) =>
-                `${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descID",
-                )}: ${s.id}\n${client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.success.embedAdd.descMsg",
-                )}: ${s.question}`,
-            );
-          data = Array.from(
-            {
-              length: Math.ceil(data.length / 5),
-            },
-            (a, r) => data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatWWYD",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
-        }
-
-        if (
-          guildDb.customMessages.filter((c) => c.type === "topic").length > 0
-        ) {
-          let data: any;
-          data = guildDb.customMessages
-            .filter((c) => c.type === "topic")
-            .map((s, i) => `${s.id}: ${s.question}`);
-          data = Array.from({ length: Math.ceil(data.length / 5) }, (a, r) =>
-            data.slice(r * 5, r * 5 + 5),
-          );
-
-          Math.ceil(data.length / 5);
-          data = data.map((e: any) =>
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.title",
-                  ),
-                )
-                .setDescription(
-                  `${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.success.paginator.descCatTOPIC",
-                  )}\n\n${e.slice(0, 5).join("\n\n").toString()}`,
-                )
-                .setColor("#0795F6"),
-            ),
-          );
-        }
-
-        page.start(interaction, "custom");
+        await interaction.reply(v2(card, true));
         return;
       }
       case "import": {
         const attachment = interaction.options.get("attachment");
 
         if (!attachment) {
-          interaction.reply({
-            ephemeral: true,
-            content: client.translation.get(
-              guildDb?.language,
-              "wyCustom.error.import.att1",
-            ),
-          });
+          await interaction.reply(
+            v2(notice(t("wyCustom.error.import.att1"), "warning"), true),
+          );
           return;
         }
 
         if (!attachment.attachment?.name.includes(".json")) {
-          interaction.reply({
-            ephemeral: true,
-            content: client.translation.get(
-              guildDb?.language,
-              "wyCustom.error.import.att2",
-            ),
-          });
+          await interaction.reply(
+            v2(notice(t("wyCustom.error.import.att2"), "warning"), true),
+          );
           return;
         }
 
-        // Let give the bot some more time to fetch it :)
-        await interaction.deferReply({ ephemeral: true });
+        await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
         axios
           .get(attachment.attachment.url, {
@@ -687,15 +381,9 @@ const command: ChatInputCommand = {
           })
           .then(async (response) => {
             if (response.data.length === 0) {
-              interaction.editReply({
-                options: {
-                  ephemeral: true,
-                },
-                content: client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.error.import.att3",
-                ),
-              });
+              await interaction.editReply(
+                v2(notice(t("wyCustom.error.import.att3"), "warning")),
+              );
               return;
             }
 
@@ -707,15 +395,9 @@ const command: ChatInputCommand = {
               !response.data.wwyd &&
               !response.data.topic
             ) {
-              interaction.editReply({
-                options: {
-                  ephemeral: true,
-                },
-                content: client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.error.import.att4",
-                ),
-              });
+              await interaction.editReply(
+                v2(notice(t("wyCustom.error.import.att4"), "warning")),
+              );
               return;
             }
 
@@ -727,157 +409,81 @@ const command: ChatInputCommand = {
               response.data.wwyd?.length === 0 ||
               response.data.topic?.length === 0
             ) {
-              interaction.editReply({
-                options: {
-                  ephemeral: true,
-                },
-                content: client.translation.get(
-                  guildDb?.language,
-                  "wyCustom.error.import.att4",
-                ),
-              });
+              await interaction.editReply(
+                v2(notice(t("wyCustom.error.import.att4"), "warning")),
+              );
               return;
             }
 
-            let prem = [];
+            const prem: boolean[] = [];
             if (!(await client.premium.check(interaction.guildId)).result) {
               prem.push(true);
             }
 
-            const all = [];
+            const all: string[] = [];
             for (const key in response.data) {
-              if (!response.data.hasOwnProperty(key)) continue;
+              if (!Object.prototype.hasOwnProperty.call(response.data, key)) continue;
               if (
                 prem.length > 0 &&
                 guildDb.customMessages.filter((e) => e.type === key).length +
                   response.data[key].length >
                   100
               ) {
-                if (!response.data.hasOwnProperty(key)) continue;
-                if (
-                  guildDb.customMessages.filter((e) => e.type === key).length +
-                    response.data[key].length >
-                  100
-                )
-                  all.push(key);
-
-                const premiumButton =
-                  new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-                    new ButtonBuilder()
-                      .setLabel("Premium")
-                      .setStyle(ButtonStyle.Link)
-                      .setURL("https://wouldyoubot.gg/premium"),
-                  );
-
-                interaction.editReply({
-                  content: `:x: ${client.translation.get(
-                    guildDb?.language,
-                    "wyCustom.error.limit",
-                    {
-                      type: all.map((e) => `\`${e}\``).join(", "),
-                    },
-                  )}\n\n${client.translation.get(guildDb?.language, "wyCustom.error.addToLimit")}`,
-                  components: [premiumButton],
-                });
+                all.push(key);
               }
             }
 
+            if (all.length > 0) {
+              const card = panel({
+                description: `:x: ${t("wyCustom.error.limit", {
+                  type: all.map((e) => `\`${e}\``).join(", "),
+                })}\n\n${t("wyCustom.error.addToLimit")}`,
+                color: Colors.danger,
+                rows: [
+                  linkRow("Premium", "https://wouldyoubot.gg/premium"),
+                ],
+              });
+              await interaction.editReply(v2(card));
+            }
+
             for (const key in response.data) {
-              if (!response.data.hasOwnProperty(key)) continue;
-              // check if d["question"] has content in it or even exists
+              if (!Object.prototype.hasOwnProperty.call(response.data, key)) continue;
               for (const d of response.data[key]) {
                 if (!d.question || d.question === "") {
-                  return interaction.editReply({
-                    content: client.translation.get(
-                      guildDb?.language,
-                      "wyCustom.error.import.att4",
-                    ),
-                    components: [],
-                  });
+                  await interaction.editReply(
+                    v2(notice(t("wyCustom.error.import.att4"), "warning")),
+                  );
+                  return;
                 }
               }
             }
 
-            if (response.data.wouldyourather) {
-              let i = guildDb.customMessages.filter(
-                (e) => e.type === "wouldyourather",
+            const types = [
+              "wouldyourather",
+              "neverhaveiever",
+              "truth",
+              "dare",
+              "wwyd",
+              "topic",
+            ] as const;
+
+            for (const type of types) {
+              const items = response.data[type];
+              if (!items) continue;
+
+              let count = guildDb.customMessages.filter(
+                (e) => e.type === type,
               ).length;
-              response.data.wouldyourather.map((d: any) => {
-                if (prem.length > 0 && i === 100) return;
-                i++;
-                const newID = uuidv4();
+
+              for (const d of items) {
+                if (prem.length > 0 && count === 100) break;
+                count++;
                 guildDb.customMessages.push({
-                  id: d.id ? d.id : newID,
+                  id: d.id ? d.id : uuidv4(),
                   question: d.question,
-                  type: "wouldyourather",
+                  type,
                 });
-              });
-            }
-
-            if (response.data.truth) {
-              let i = guildDb.customMessages.filter(
-                (e) => e.type === "truth",
-              ).length;
-              response.data.truth.map((d: any) => {
-                if (prem.length > 0 && i === 100) return;
-                i++;
-                const newID = uuidv4();
-                guildDb.customMessages.push({
-                  id: d.id ? d.id : newID,
-                  question: d.question,
-                  type: "truth",
-                });
-              });
-            }
-
-            if (response.data.dare) {
-              let i = guildDb.customMessages.filter(
-                (e) => e.type === "dare",
-              ).length;
-              response.data.dare.map((d: any) => {
-                if (prem.length > 0 && i === 100) return;
-                i++;
-                const newID = uuidv4();
-                guildDb.customMessages.push({
-                  id: d.id ? d.id : newID,
-                  question: d.question,
-                  type: "dare",
-                });
-              });
-            }
-
-            if (response.data.neverhaveiever) {
-              let i = guildDb.customMessages.filter(
-                (e) => e.type === "neverhaveiever",
-              ).length;
-              response.data.neverhaveiever.map((d: any) => {
-                if (prem.length > 0 && i === 100) return;
-                i++;
-
-                const newID = uuidv4();
-                guildDb.customMessages.push({
-                  id: d.id ? d.id : newID,
-                  question: d.question,
-                  type: "neverhaveiever",
-                });
-              });
-            }
-
-            if (response.data.wwyd) {
-              let i = guildDb.customMessages.filter(
-                (e) => e.type === "wwyd",
-              ).length;
-              response.data.wwyd.map((d: any) => {
-                if (prem.length > 0 && i === 100) return;
-                i++;
-
-                const newID = uuidv4();
-                guildDb.customMessages.push({
-                  id: d.id ? d.id : newID,
-                  question: d.question,
-                  type: "wwyd",
-                });
-              });
+              }
             }
 
             await client.database.updateGuild(
@@ -890,41 +496,35 @@ const command: ChatInputCommand = {
             );
 
             if (all.length > 0) return;
-            interaction.editReply({
-              options: {
-                ephemeral: true,
-              },
-              content: client.translation.get(
-                guildDb?.language,
-                "wyCustom.success.import",
-              ),
-            });
-            return;
-          })
-          .catch((err) => {
-            captureException(err);
-            interaction.editReply(
-              `${client.translation.get(guildDb?.language, "wyCustom.error.import.att15")}\n\nError: ${err}`,
+            await interaction.editReply(
+              v2(notice(t("wyCustom.success.import"), "success")),
             );
-            return;
+          })
+          .catch(async (err) => {
+            captureException(err);
+            await interaction.editReply(
+              v2(
+                notice(
+                  `${t("wyCustom.error.import.att15")}\n\nError: ${err}`,
+                  "danger",
+                ),
+              ),
+            );
           });
         break;
       }
       case "export": {
         if (guildDb.customMessages.length === 0) {
-          return interaction.reply({
-            ephemeral: true,
-            content: client.translation.get(
-              guildDb?.language,
-              "wyCustom.error.export.none",
-            ),
-          });
+          await interaction.reply(
+            v2(notice(t("wyCustom.error.export.none"), "warning"), true),
+          );
+          return;
         }
-      
+
         await interaction.deferReply();
-      
-        const exportData: Record<string, { question: string; id: string }[]> = {};
-      
+
+        const exportData: Record<string, { question: string; id: string }[]> =
+          {};
         const types = [
           "wouldyourather",
           "neverhaveiever",
@@ -933,7 +533,7 @@ const command: ChatInputCommand = {
           "wwyd",
           "topic",
         ] as const;
-      
+
         for (const type of types) {
           const messages = guildDb.customMessages
             .filter((c) => c.type === type)
@@ -941,26 +541,42 @@ const command: ChatInputCommand = {
               question: c.question,
               id: c.id,
             }));
-      
-          if (messages.length > 0) {
-            exportData[type] = messages;
-          }
+          if (messages.length > 0) exportData[type] = messages;
         }
-      
+
         const json = JSON.stringify(exportData, null, 2);
-      
-        return interaction.editReply({
-          content: client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.export",
+        const filename = `Custom_Messages_${interaction.guild?.id}.json`;
+        const buildContent = (value: string) => {
+          const fence = value.includes("```") ? "````" : "```";
+          return `${t("wyCustom.success.export")}\n\n${fence}json\n${value}\n${fence}`;
+        };
+
+        let content = buildContent(json);
+        if (content.length > 4000) {
+          content = buildContent(JSON.stringify(exportData));
+        }
+
+        if (content.length <= 4000) {
+          await interaction.editReply(v2(notice(content, "success")));
+          break;
+        }
+
+        await interaction.editReply({
+          ...v2(
+            notice(t("wyCustom.success.export"), "success", {
+              children: [
+                new FileBuilder().setURL(`attachment://${filename}`),
+              ],
+            }),
           ),
           files: [
             {
               attachment: Buffer.from(json, "utf-8"),
-              name: `Custom_Messages_${interaction.guild?.id}.json`,
+              name: filename,
             },
           ],
         });
+        break;
       }
     }
   },

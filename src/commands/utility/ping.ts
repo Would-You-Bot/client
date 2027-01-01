@@ -1,12 +1,12 @@
-import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
   ButtonBuilder,
-  EmbedBuilder,
+  ButtonStyle,
   type MessageActionRowComponentBuilder,
   SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -24,46 +24,32 @@ const command: ChatInputCommand = {
     }),
 
   execute: async (interaction, client, guildDb) => {
-    const pingembed = new EmbedBuilder()
+    const t = (key: string) =>
+      client.translation.get(guildDb?.language, key);
 
-      .setColor("#0598F6")
-      .setFooter({
-        text: client.translation.get(guildDb?.language, "Ping.embed.footer"),
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      })
-      .setTimestamp()
-      .setTitle(client.translation.get(guildDb?.language, "Ping.embed.title"))
-      .addFields(
-        {
-          name: client.translation.get(guildDb?.language, "Ping.embed.client"),
-          value: `> **${Math.abs(Date.now() - interaction.createdTimestamp)}**ms`,
-          inline: false,
-        },
-        {
-          name: client.translation.get(guildDb?.language, "Ping.embed.api"),
-          value: `> **${Math.round(client.ws.ping)}**ms`,
-          inline: false,
-        },
-      );
-    const button =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setLabel(
-            client.translation.get(guildDb?.language, "Ping.button.title"),
-          )
-          .setStyle(5)
-          .setEmoji("💻")
-          .setURL("https://discordstatus.com/"),
-      );
-    await interaction
-      .reply({
-        embeds: [pingembed],
-        components: [button],
-        ephemeral: true,
-      })
-      .catch((err) => {
-        captureException(err);
-      });
+    const description = [
+      `**${t("Ping.embed.client")}**\n> **${Math.abs(Date.now() - interaction.createdTimestamp)}**ms`,
+      `**${t("Ping.embed.api")}**\n> **${Math.round(client.ws.ping)}**ms`,
+    ].join("\n\n");
+
+    const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+      new ButtonBuilder()
+        .setLabel(t("Ping.button.title"))
+        .setStyle(ButtonStyle.Link)
+        .setEmoji("💻")
+        .setURL("https://discordstatus.com/"),
+    );
+
+    const card = panel({
+      title: t("Ping.embed.title"),
+      description,
+      color: Colors.brand,
+      footer: t("Ping.embed.footer"),
+      timestamp: true,
+      rows: [row],
+    });
+
+    await interaction.reply(v2(card, true));
   },
 };
 

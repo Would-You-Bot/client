@@ -1,7 +1,6 @@
 import type { Entitlement } from "discord.js";
 import "dotenv/config";
 import type { Event } from "../interfaces";
-import { GuildModel } from "../util/Models/guildModel";
 import type WouldYou from "../util/wouldYou";
 
 const event: Event = {
@@ -25,14 +24,11 @@ const event: Event = {
     )
       return;
 
-    await GuildModel.updateOne(
-      { guildID: newEntitlement.guildId },
-      {
-        premiumExpiration: newEntitlement?.endsTimestamp
-          ? new Date(newEntitlement?.endsTimestamp)
-          : new Date(new Date().getTime() + 30 * 24 * 60 * 60 * 1000),
-      },
-    );
+    await client.database.updateGuild(newEntitlement.guildId, {
+      premiumExpiration: newEntitlement?.endsTimestamp
+        ? new Date(newEntitlement?.endsTimestamp)
+        : new Date(new Date().getTime() + 30 * 24 * 60 * 60 * 1000),
+    });
   },
 };
 

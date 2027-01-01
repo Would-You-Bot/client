@@ -5,6 +5,7 @@ export interface IVoteModel {
   guild: string;
   channel: string;
   type: string;
+  question?: string | null;
   votes: {
     op_one: string[];
     op_two: string[];
@@ -17,6 +18,7 @@ const voteModelSchema = new Schema(
     guild: { type: String, required: false },
     channel: { type: String, required: true },
     type: { type: String }, // 0 = wouldyourather, 1 = neverhaveiever
+    question: { type: String, default: null },
     votes: {
       op_one: { type: [String], default: [] },
       op_two: { type: [String], default: [] },
@@ -24,5 +26,7 @@ const voteModelSchema = new Schema(
   },
   { timestamps: true },
 );
+
+voteModelSchema.index({ id: 1 });
 
 export const VoteModel = model<IVoteModel>("voteModel", voteModelSchema);

@@ -1,11 +1,17 @@
-import { captureException } from "@sentry/node";
 import {
-  EmbedBuilder,
   PermissionFlagsBits,
   type PermissionsBitField,
   SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
+import { permissionErrorCard } from "../../util/Defaults/Components/SettingsCards";
+
+const descriptions: Record<string, string> = {
+  regular: "wyType.embed.descDef",
+  mixed: "wyType.embed.descBoth",
+  custom: "wyType.embed.descCust",
+};
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -39,93 +45,42 @@ const command: ChatInputCommand = {
     ),
 
   execute: async (interaction, client, guildDb) => {
-    let typeEmbed: EmbedBuilder = new EmbedBuilder();
     const perms = interaction.member?.permissions as Readonly<PermissionsBitField>;
     const hasManage = perms.has(PermissionFlagsBits.ManageGuild);
-    const hasCustom = guildDb.customPerm && (interaction?.member?.roles as Readonly<any>).cache.has(guildDb.customPerm);
-    
+    const hasCustom =
+      guildDb.customPerm &&
+      (interaction?.member?.roles as Readonly<any>).cache.has(
+        guildDb.customPerm,
+      );
+
     if (guildDb.customPerm ? !(hasManage || hasCustom) : !hasManage) {
-        const errorembed = new EmbedBuilder()
-            .setColor("#F00505")
-            .setTitle("Error!")
-            .setDescription(
-                guildDb.customPerm
-                    ? client.translation.get(guildDb?.language, "Language.embed.errorRole", {
-                        role: `<@&${guildDb.customPerm}>`,
-                      })
-                    : client.translation.get(guildDb?.language, "Language.embed.error"),
-            );
-    
-        return interaction.reply({ embeds: [errorembed], ephemeral: true })
-            .catch((err) => captureException(err));
+      await interaction.reply(v2(permissionErrorCard(client, guildDb), true));
+      return;
     }
 
-    switch (interaction.options.getSubcommand()) {
-      case "regular":
-        await client.database.updateGuild(
-          interaction.guildId || "",
-          {
-            ...guildDb,
-            customTypes: "regular",
-          },
-          true,
-        );
+    const subcommand = interaction.options.getSubcommand();
+    if (!descriptions[subcommand]) return;
 
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(guildDb?.language, "wyType.embed.title"),
-          )
-          .setDescription(
-            client.translation.get(guildDb?.language, "wyType.embed.descDef"),
-          );
-        break;
-      case "mixed":
-        await client.database.updateGuild(
-          interaction.guildId || "",
-          {
-            ...guildDb,
-            customTypes: "mixed",
-          },
-          true,
-        );
+    await client.database.updateGuild(
+      interaction.guildId || "",
+      {
+        ...guildDb,
+        customTypes: subcommand,
+      },
+      true,
+    );
 
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(guildDb?.language, "wyType.embed.title"),
-          )
-          .setDescription(
-            client.translation.get(guildDb?.language, "wyType.embed.descBoth"),
-          );
-        break;
-      case "custom":
-        await client.database.updateGuild(
-          interaction.guildId || "",
-          {
-            ...guildDb,
-            customTypes: "custom",
-          },
-          true,
-        );
+    const card = panel({
+      title: client.translation.get(guildDb?.language, "wyType.embed.title"),
+      description: client.translation.get(
+        guildDb?.language,
+        descriptions[subcommand],
+      ),
+      color: Colors.brand,
+      footer: client.translation.get(guildDb?.language, "Settings.embed.footer"),
+    });
 
-        typeEmbed = new EmbedBuilder()
-          .setTitle(
-            client.translation.get(guildDb?.language, "wyType.embed.title"),
-          )
-          .setDescription(
-            client.translation.get(guildDb?.language, "wyType.embed.descCust"),
-          );
-        break;
-    }
-
-    interaction
-      .reply({
-        embeds: [typeEmbed],
-        ephemeral: true,
-      })
-      .catch((err) => {
-        captureException(err);
-      });
-    return;
+    await interaction.reply(v2(card, true));
   },
 };
 

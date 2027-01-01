@@ -3,17 +3,16 @@ import {
   AttachmentBuilder,
   ButtonBuilder,
   ButtonStyle,
-  EmbedBuilder,
   type MessageActionRowComponentBuilder,
   SlashCommandBuilder,
 } from "discord.js";
 import { v4 as uuidv4 } from "uuid";
 import type { ChatInputCommand } from "../../interfaces";
+import { v2 } from "../../util/Components";
 import HOR from "../../util/Classes/generateHOR";
-import { HigherLowerEmbed } from "../../util/Defaults/Embeds/Games/HigherLowerEmbed";
+import { higherLowerGameCard, higherLowerIntroCard } from "../../util/Defaults/Components/GameCards";
 import { getHigherLower } from "../../util/Functions/jsonImport";
 import { HigherlowerModel } from "../../util/Models/higherlowerModel";
-import { UserModel } from "../../util/Models/userModel";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -33,13 +32,7 @@ const command: ChatInputCommand = {
   execute: async (interaction, client, guildDb) => {
     await interaction.deferReply();
 
-    const userDb = await UserModel.findOne({
-      userID: interaction.user?.id,
-    });
-
-    const initembed = new HigherLowerEmbed(interaction, client, guildDb);
-
-    await interaction.editReply({ embeds: [initembed] });
+    await interaction.editReply(v2(higherLowerIntroCard(interaction, client, guildDb)));
 
     const gameData = await getHigherLower();
 
@@ -75,34 +68,6 @@ const command: ChatInputCommand = {
       `https://wouldyoubot.gg/cdn/higherlower/${game.items.current.id}.png`,
     ]);
 
-    const gameEmbed = new EmbedBuilder()
-
-      .setDescription(
-        `${client.translation.get(
-          guildDb?.language != null
-            ? guildDb.language
-            : userDb?.language
-              ? userDb.language
-              : "en_EN",
-          "HigherLower.description",
-          {
-            keyword: game.items.current.keyword,
-            history: game.items.history[game.items.history.length - 1].keyword,
-            source: game.items.current.link || "https://wouldyoubot.gg/nolink",
-            source2:
-              game.items.history[game.items.history.length - 1].link ||
-              "https://wouldyoubot.gg/nolink",
-          },
-        )}`,
-      )
-      .setColor("White")
-      .setImage("attachment://game.png")
-      .setFooter({
-        iconURL: interaction.user.displayAvatarURL() || undefined,
-        text: `${interaction.user.tag} | Game ID: ${game.id}`,
-      })
-      .setTimestamp();
-
     gameImage.build(game.score).then(async (image) => {
       const guessRow =
         new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
@@ -117,14 +82,13 @@ const command: ChatInputCommand = {
         );
 
       interaction.editReply({
-        embeds: [gameEmbed],
+        ...v2(higherLowerGameCard(client, guildDb, interaction, game, [guessRow])),
         files: [
           new AttachmentBuilder(image)
             .setFile(image)
             .setName("game.png")
             .setSpoiler(false),
         ],
-        components: [guessRow],
       });
     });
   },

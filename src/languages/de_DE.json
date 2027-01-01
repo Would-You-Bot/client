@@ -120,7 +120,20 @@
         "descCatTRUTH": "**Kategorie**: Wahrheit",
         "descCatDARE": "**Kategorie**: Pflicht",
         "descCatWWYD": "**Kategorie**: Was würdest du tun",
-        "descCatTOPIC": "**Kategorie**: Thema"
+        "descCatTOPIC": "**Kategorie**: Thema",
+        "catNHIE": "Nie habe ich jemals",
+        "catWYR": "Würdest du eher",
+        "catTRUTH": "Wahrheit",
+        "catDARE": "Pflicht",
+        "catWWYD": "Was würdest du tun",
+        "catTOPIC": "Thema",
+        "all": "Alle Kategorien",
+        "selectPlaceholder": "Wähle eine Kategorie",
+        "page": "Seite {current} / {total}",
+        "first": "Erste",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "last": "Letzte"
       }
     }
   },
@@ -247,6 +260,7 @@
     "welcomeTestSuccess": "Dies ist eine Testnachricht, die zeigt, wie Willkommensnachrichten aussehen.",
     "premium": "Um auf diese Funktion zuzugreifen, musst du ein [Would You Premium](https://wouldyoubot.gg/premium) Abo abschließen",
     "invalidLink": "Bitte gib einen gültigen PNG, JPG (JPEG), WEBP oder GIF Discord Anhang an, um ihn als Avatar des Bots festzulegen.",
+    "filter": "Dieser Benutzername ist nicht erlaubt. Bitte wähle einen anderen Benutzernamen.",
     "daysSelection": "Wähle jeden Tag aus, an dem du **nicht** möchtest, dass tägliche Nachrichten gesendet werden.",
     "customPerm": "Wählen Sie eine Rolle aus, die für das Hinzufügen benutzerdefinierter Fragen verwendet werden soll.",
     "embed": {
@@ -300,6 +314,7 @@
       "username": "<:crown:1256988872160710808> **QOTD Nutzername**",
       "avatar": "<:crown:1256988872160710808> **QOTD Profilbild**",
       "classicMode": "**Klassik Modus **",
+      "wyrSplit": "**Would You Rather aufteilen**:",
       "customPerm": "**Benutzerdefinierte Berechtigungsrolle**",
       "noChannel": "Keine spezifischen Kanaleinstellungen",
       "globalType": "**Globaler Fragentyp**:",
@@ -362,6 +377,7 @@
       "avatar": "Avatar festlegen",
       "name": "Benutzername festlegen",
       "classicMode": "Klassik Modus umschalten",
+      "wyrSplit": "Aufgeteilte Anzeige umschalten",
       "globalType": "Globalen Fragentyp setzen",
       "channelType": "Per-Channel-Typen konfigurieren",
       "setGlobal": "Klicke auf den Typ, den du global setzen möchten.",
@@ -381,6 +397,139 @@
       "friday": "Freitag",
       "saturday": "Samstag",
       "sunday": "Sonntag"
+    },
+    "components": {
+      "nav": {
+        "settings": "Einstellungen",
+        "daily": "Tägliche Nachrichten",
+        "dailyDesc": "Kanal, Zeitplan und Schalter",
+        "buttons": "Button-Abklingzeiten",
+        "buttonsDesc": "Replay-Abklingzeiten",
+        "commands": "Befehls-Abklingzeiten",
+        "commandsDesc": "Befehls-Abklingzeiten",
+        "questions": "Fragetypen",
+        "questionsDesc": "Globale und kanalbezogene Typen",
+        "welcome": "Willkommen",
+        "welcomeDesc": "Willkommensnachrichten und Einbettungen",
+        "utility": "Dienstprogramme",
+        "utilityDesc": "Berechtigungen, Webhook, klassischer Modus"
+      },
+      "common": {
+        "quickActions": "Schnellaktionen",
+        "quickEdit": "Schnellbearbeitung",
+        "quickEditDesc": "Tägliche Nachrichten in einem Formular bearbeiten",
+        "overview": "Übersicht",
+        "actions": "Aktionen",
+        "removeField": "Feld entfernen",
+        "daysAll": "alle"
+      },
+      "daily": {
+        "overviewDesc": "Aktuelle Einstellungen für tägliche Nachrichten",
+        "channelType": "Kanal & Typ",
+        "channelTypeDesc": "Wo und was gepostet wird",
+        "schedule": "Zeitplan",
+        "scheduleDesc": "{timezone} • {interval} • Tage: {days}",
+        "toggles": "Schalter",
+        "togglesDesc": "Threads, automatisches Anheften und tägliche Nachrichten"
+      },
+      "commands": {
+        "overviewDesc": "Aktuelle Abklingzeit-Einstellungen für Befehle",
+        "options": "Abklingzeit-Optionen",
+        "optionsDesc": "Umfang, Typ und Dauer"
+      },
+      "replay": {
+        "overviewDesc": "Aktuelle Abklingzeit-Einstellungen für Replays"
+      },
+      "utility": {
+        "overviewDesc": "Aktuelle Dienstprogramm-Einstellungen",
+        "permissions": "Berechtigungen",
+        "permissionsDesc": "Rolle, die benutzerdefinierte Fragen verwalten kann",
+        "webhook": "QOTD-Webhook",
+        "webhookDesc": "Benutzerdefinierter Benutzername und Avatar",
+        "classic": "Klassischer Modus",
+        "classicDesc": "Reaktionen statt Buttons verwenden"
+      },
+      "questions": {
+        "overviewDesc": "Aktuelle Einstellungen für Fragetypen",
+        "global": "Globaler Typ",
+        "globalDesc": "Standardmäßig verwendeter Typ",
+        "perChannel": "Typen pro Kanal",
+        "perChannelDesc": "Fragetyp für einen Kanal überschreiben",
+        "rather": "Would You Rather Anzeige",
+        "ratherDesc": "Zeige die zwei Optionen in getrennten nummerierten Zeilen",
+        "ratherExperimental": "⚠️ Experimentell: Diese Funktion funktioniert möglicherweise nicht 100 % der Zeit."
+      },
+      "welcome": {
+        "overviewDesc": "Aktuelle Willkommens-Einstellungen",
+        "delivery": "Übermittlung",
+        "deliveryDesc": "Willkommen, Pings und Kanal aktivieren",
+        "message": "Nachricht & Einbettung",
+        "messageDesc": "Willkommensnachricht, Einbettung und Platzhalter"
+      },
+      "welcomeEmbed": {
+        "currentValues": "Aktuelle Werte",
+        "currentValuesDesc": "Live-Vorschau der Willkommens-Einbettung",
+        "content": "Inhalt",
+        "contentDesc": "Titel, Beschreibung und Nachrichteninhalt",
+        "authorFooter": "Autor & Fußzeile",
+        "authorFooterDesc": "Autorenfelder und Fußzeile",
+        "mediaStyle": "Medien & Stil",
+        "mediaStyleDesc": "Thumbnail, Bild, Farbe und Zeitstempel",
+        "options": "Einbettungsoptionen",
+        "optionsDesc": "Einbettung aktivieren oder deaktivieren",
+        "removeFields": "Felder entfernen",
+        "removeFieldsDesc": "Gespeicherte Einbettungsfelder löschen",
+        "quickEditTitle": "Willkommens-Einbettungsoptionen",
+        "colorTitle": "Einbettungsfarbe festlegen",
+        "colorLabel": "Einbettungsfarbe",
+        "colorDesc": "Wähle eine Farbe für die Willkommens-Einbettung",
+        "timestamp": "Zeitstempel einbeziehen",
+        "timestampDesc": "Aktuelle Zeit in der Einbettung anzeigen",
+        "enable": "Einbettung aktivieren",
+        "enableDesc": "Willkommen als Einbettung senden",
+        "clearFields": "Felder löschen",
+        "clearFieldsDesc": "Felder, die aus der Einbettung entfernt werden"
+      },
+      "dailyModal": {
+        "title": "Tägliche Nachrichtenoptionen",
+        "thread": "Thread",
+        "threadDesc": "Tägliche Nachrichten in einem Thread posten",
+        "message": "Tägliche Nachricht",
+        "messageDesc": "Tägliche Nachrichten aktivieren",
+        "autoPin": "Automatisch anheften",
+        "autoPinDesc": "Tägliche Nachricht anheften",
+        "questionTypes": "Fragetypen",
+        "questionTypesDesc": "In täglichen Nachrichten gesendete Typen",
+        "excludedDays": "Ausgeschlossene Tage",
+        "excludedDaysDesc": "Tage ohne tägliche Nachrichten"
+      },
+      "questionTypes": {
+        "wyr": "Würdest du eher",
+        "wwyd": "Was würdest du tun",
+        "nhie": "Nie habe ich jemals",
+        "truth": "Wahrheit",
+        "dare": "Pflicht",
+        "topics": "Themen"
+      },
+      "roleActions": {
+        "removeDailyRole": "Tägliche Rolle entfernen",
+        "removeCustomPerm": "Benutzerdefinierte Berechtigungsrolle entfernen"
+      },
+      "placeholders": {
+        "user": "Benutzer",
+        "userDesc": "Platzhalter für Mitglieder",
+        "server": "Server",
+        "serverDesc": "Server-Platzhalter",
+        "message": "Nachricht",
+        "messageDesc": "Nachrichten-Platzhalter"
+      },
+      "help": {
+        "links": "Links",
+        "website": "Website",
+        "support": "Support-Server",
+        "vote": "Abstimmen",
+        "premium": "Premium"
+      }
     }
   },
   "Debug": {
@@ -417,7 +566,31 @@
     "No": "Nein",
     "Vote": "Vote: ",
     "VotingResults": "Abstimmungsergebnis",
-    "VotingResultsError": "Ergebnisse konnten nicht abgerufen werden."
+    "VotingResultsError": "Ergebnisse konnten nicht abgerufen werden.",
+    "Results": {
+      "title": "Abstimmungsergebnis",
+      "overview": "Übersicht",
+      "selectPlaceholder": "Wähle aus, was du sehen möchtest",
+      "totalVotes": "Stimmen insgesamt: {count}",
+      "noVotes": "Es wurden noch keine Stimmen abgegeben.",
+      "option1": "Option 1",
+      "option2": "Option 2",
+      "have": "Habe ich",
+      "haveNot": "Habe ich nicht",
+      "vote": "Stimme",
+      "votes": "Stimmen",
+      "leading": "Führend: {option}",
+      "tie": "Es steht unentschieden!",
+      "refresh": "Aktualisieren",
+      "first": "Erste",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "last": "Letzte",
+      "page": "Seite {current} / {total}",
+      "noVoters": "Niemand hat für diese Option gestimmt.",
+      "anonymous": "Anonym",
+      "youVoted": "Du hast für **{option}** gestimmt."
+    }
   },
   "HigherLower": {
     "description": "Denkst du, dass **[{keyword}]({source})** mehr oder weniger Suchanfragen hat als **[{history}]({source2})**?",
@@ -439,5 +612,12 @@
     "tier1": "Premium",
     "tier2": "Premium + AI",
     "tier3": "Partner"
+  },
+  "Error": {
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Beim Ausführen dieser Aktion ist ein Fehler aufgetreten.",
+    "details": "Fehlerdetails",
+    "footer": "Would You • Fehler protokolliert",
+    "timeout": "Du hast nicht rechtzeitig geantwortet. Bitte versuche es erneut."
   }
 }

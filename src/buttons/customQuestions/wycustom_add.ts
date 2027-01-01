@@ -1,10 +1,12 @@
 import {
   ActionRowBuilder,
   ButtonBuilder,
-  EmbedBuilder,
+  ButtonStyle,
   type MessageActionRowComponentBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
+import { reportError } from "../../util/errorHandler";
 
 const button: Button = {
   name: "wycustom_add",
@@ -18,65 +20,61 @@ const button: Button = {
         return;
       }
 
-      const typeEmbed = new EmbedBuilder()
-        .setTitle(
-          client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.embedAdd.title",
-          ),
-        )
-        .setColor("#0598F4")
-        .setDescription(
-          `${client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.embedAdd.success",
-            {
-              type:
-                data?.type === "wouldyourather"
-                  ? client.translation.get(
-                      guildDb?.language,
-                      "wyCustom.success.embedAdd.descWYR",
-                    )
-                  : data?.type === "wwyd"
-                    ? client.translation.get(
-                        guildDb?.language,
-                        "wyCustom.success.embedAdd.descWWYD",
-                      )
-                    : client.translation.get(
-                        guildDb?.language,
-                        "wyCustom.success.embedAdd.descNHIE",
-                      ),
-            },
-          )}\n\n**${client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.embedAdd.descID",
-          )}**: ${id}\n**${client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.embedAdd.descCat",
-          )}**: ${data.type}\n\n**${client.translation.get(
-            guildDb?.language,
-            "wyCustom.success.embedAdd.descCont",
-          )}**: \`${data.text}\``,
-        )
-        .setFooter({
-          text: "Would You",
-          iconURL: client?.user?.displayAvatarURL() || undefined,
-        });
+      const typeLabel =
+        data?.type === "wouldyourather"
+          ? client.translation.get(
+              guildDb?.language,
+              "wyCustom.success.embedAdd.descWYR",
+            )
+          : data?.type === "wwyd"
+            ? client.translation.get(
+                guildDb?.language,
+                "wyCustom.success.embedAdd.descWWYD",
+              )
+            : client.translation.get(
+                guildDb?.language,
+                "wyCustom.success.embedAdd.descNHIE",
+              );
 
-      const button =
-        new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-          new ButtonBuilder()
-            .setLabel("Add")
-            .setStyle(1)
-            .setDisabled(true)
-            .setCustomId("add"),
-        );
+      const description = `${client.translation.get(
+        guildDb?.language,
+        "wyCustom.success.embedAdd.success",
+        { type: typeLabel },
+      )}\n\n**${client.translation.get(
+        guildDb?.language,
+        "wyCustom.success.embedAdd.descID",
+      )}**: ${id}\n**${client.translation.get(
+        guildDb?.language,
+        "wyCustom.success.embedAdd.descCat",
+      )}**: ${data.type}\n\n**${client.translation.get(
+        guildDb?.language,
+        "wyCustom.success.embedAdd.descCont",
+      )}**: \`${data.text}\``;
+
+      const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+        new ButtonBuilder()
+          .setLabel("Add")
+          .setStyle(ButtonStyle.Primary)
+          .setDisabled(true)
+          .setCustomId("add"),
+      );
+
+      const card = panel({
+        title: client.translation.get(
+          guildDb?.language,
+          "wyCustom.success.embedAdd.title",
+        ),
+        description,
+        color: Colors.brand,
+        footer: "Would You",
+        rows: [row],
+      });
 
       const filtered = guildDb.customMessages.filter(
         (c) => c.id.toString() !== id,
       );
       filtered.push({
-        id: id,
+        id,
         question: data.text,
         type: data.type,
       });
@@ -91,13 +89,12 @@ const button: Button = {
       );
 
       client.customAdd.delete(id);
-      interaction.update({
-        embeds: [typeEmbed],
-        components: [button],
-      });
-      return;
+      await interaction.update(v2(card));
     } catch (e) {
-      console.log(e);
+      await reportError(client, interaction, e, {
+        language: guildDb?.language,
+        context: "button wycustom_add",
+      });
     }
   },
 };

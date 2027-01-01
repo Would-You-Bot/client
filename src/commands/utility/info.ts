@@ -1,14 +1,12 @@
-import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
-  SlashCommandBuilder,
   ButtonBuilder,
   ButtonStyle,
-  type ChatInputCommandInteraction,
-  EmbedBuilder,
   type MessageActionRowComponentBuilder,
+  SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -51,40 +49,36 @@ const command: ChatInputCommand = {
     const { dominik, sky, skelly, paulos, tee, woofer } =
       client.config.emojis.info;
 
-    const buttons =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setLabel("Website")
-          .setURL("https://wouldyoubot.gg")
-          .setStyle(ButtonStyle.Link),
-        new ButtonBuilder()
-          .setLabel("Support")
-          .setURL("https://discord.com/invite/vMyXAxEznS")
-          .setStyle(ButtonStyle.Link),
-        new ButtonBuilder()
-          .setLabel("Status")
-          .setURL("https://wouldyoubot.gg/status")
-          .setStyle(ButtonStyle.Link),
-      );
+    const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+      new ButtonBuilder()
+        .setLabel("Website")
+        .setURL("https://wouldyoubot.gg")
+        .setStyle(ButtonStyle.Link),
+      new ButtonBuilder()
+        .setLabel("Support")
+        .setURL("https://discord.com/invite/vMyXAxEznS")
+        .setStyle(ButtonStyle.Link),
+      new ButtonBuilder()
+        .setLabel("Status")
+        .setURL("https://wouldyoubot.gg/status")
+        .setStyle(ButtonStyle.Link),
+    );
 
-    const infoEmbed = new EmbedBuilder()
-      .setColor("#0598F6")
-      .setDescription(
-        `# Info about Would You
-Devs: ${dominik + sky + skelly + paulos + tee + woofer}
-Servers: ${serverCount.reduce((prev, val) => prev + val, 0).toLocaleString()} | Users: ${userCount.reduce((a, b) => a + b, 0).toLocaleString()}
-Memory: ${ramUsage.reduce((acc, usage) => acc + usage, 0).toLocaleString()}GB | Last Restart: <t:${unixstamp}:R>`,
-      )
-      .setFooter({
-        text: `Server Premium Status: ${premium.result ? premium.type : "Free"}`,
-        iconURL: "https://wouldyoubot.gg/Logo.png",
-      });
+    const description = [
+      `**Devs:** ${dominik + sky + skelly + paulos + tee + woofer}`,
+      `**Servers:** ${serverCount.reduce((prev, val) => prev + val, 0).toLocaleString()} | **Users:** ${userCount.reduce((a, b) => a + b, 0).toLocaleString()}`,
+      `**Memory:** ${ramUsage.reduce((acc, usage) => acc + usage, 0).toLocaleString()}GB | **Last Restart:** <t:${unixstamp}:R>`,
+    ].join("\n");
 
-    interaction
-      .reply({ embeds: [infoEmbed], components: [buttons], ephemeral: false })
-      .catch((err) => {
-        captureException(err);
-      });
+    const card = panel({
+      title: "Info about Would You",
+      description,
+      color: Colors.brand,
+      footer: `Server Premium Status: ${premium.result ? premium.type : "Free"}`,
+      rows: [row],
+    });
+
+    await interaction.reply(v2(card));
   },
 };
 

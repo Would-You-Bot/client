@@ -5,8 +5,11 @@ import { GuildModel, type IGuildModel } from "./Models/guildModel";
 import { type IUserModel, UserModel } from "./Models/userModel";
 import type WouldYou from "./wouldYou";
 
+const GUILD_CACHE_TTL_MS = 60_000;
+
 export default class DatabaseHandler {
   private cache: Map<string, IGuildModel>;
+  private guildCacheTimestamps: Map<string, number>;
   private userCache: Map<string, IUserModel>;
   private userModel: Model<IUserModel>;
   private guildModel: Model<IGuildModel>;
@@ -17,6 +20,7 @@ export default class DatabaseHandler {
    */
   constructor(connectionString: string) {
     this.cache = new Map();
+    this.guildCacheTimestamps = new Map();
     this.userCache = new Map();
     this.guildModel = GuildModel;
     this.userModel = UserModel;
@@ -34,8 +38,10 @@ export default class DatabaseHandler {
         for (const g of guilds) {
           if (!client?.guilds?.cache?.has(g?.guildID)) {
             this.cache.delete(g?.guildID);
+            this.guildCacheTimestamps.delete(g?.guildID);
           }
         }
+        this.userCache.clear();
       },
       60 * 60 * 1000,
     );
@@ -66,21 +72,35 @@ export default class DatabaseHandler {
    * @private
    */
   async fetchGuild(guildId: number | string, createIfNotFound = false) {
-    const fetched = await this.guildModel.findOne({
-      guildID: guildId as string,
-    });
-
-    if (fetched) return fetched;
-    if (!fetched && createIfNotFound) {
-      await this.guildModel.create({
-        guildID: guildId,
-        language: "en_EN",
-        botJoined: (Date.now() / 1000) | 0,
-      });
-
-      return this.guildModel.findOne({ guildID: guildId as string });
+    const id = String(guildId);
+    if (!createIfNotFound) {
+      return this.guildModel.findOne({ guildID: id }).lean();
     }
-    return null;
+
+    try {
+      return await this.guildModel
+        .findOneAndUpdate(
+          { guildID: id },
+          {
+            $setOnInsert: {
+              guildID: id,
+              language: "en_EN",
+              botJoined: (Date.now() / 1000) | 0,
+            },
+          },
+          {
+            upsert: true,
+            returnDocument: "after",
+            setDefaultsOnInsert: true,
+          },
+        )
+        .lean();
+    } catch (err: any) {
+      if (err?.code === 11000) {
+        return this.guildModel.findOne({ guildID: id }).lean();
+      }
+      throw err;
+    }
   }
 
   /**
@@ -95,12 +115,26 @@ export default class DatabaseHandler {
     createIfNotFound = true,
     force = false,
   ): Promise<IGuildModel | null> {
-    const fetched = await this.fetchGuild(guildId, createIfNotFound);
-    if (fetched) {
-      this.cache.set(guildId, fetched?.toObject() ?? fetched);
-
-      return this.cache.get(guildId) || null;
+    const id = String(guildId);
+    const cached = this.cache.get(id);
+    if (
+      !force &&
+      cached &&
+      Date.now() - (this.guildCacheTimestamps.get(id) ?? 0) <
+        GUILD_CACHE_TTL_MS
+    ) {
+      return cached;
     }
+
+    const fetched = await this.fetchGuild(id, createIfNotFound);
+    if (fetched) {
+      const data = (fetched as any)?.toObject?.() ?? fetched;
+      this.cache.set(id, data as IGuildModel);
+      this.guildCacheTimestamps.set(id, Date.now());
+      return data as IGuildModel;
+    }
+    this.cache.delete(id);
+    this.guildCacheTimestamps.delete(id);
     return null;
   }
 
@@ -111,12 +145,11 @@ export default class DatabaseHandler {
    * @returns {Promise<deleteMany|boolean>}
    */
   async deleteGuild(guildId: number | string, onlyCache = false) {
-    if (this.cache.has(guildId.toString()))
-      this.cache.delete(guildId.toString());
+    const id = String(guildId);
+    this.cache.delete(id);
+    this.guildCacheTimestamps.delete(id);
 
-    return onlyCache
-      ? true
-      : this.guildModel.deleteMany({ guildID: guildId as string });
+    return onlyCache ? true : this.guildModel.deleteMany({ guildID: id });
   }
 
   /**
@@ -131,12 +164,26 @@ export default class DatabaseHandler {
     data: object | IGuildModel,
     createIfNotFound = false,
   ) {
-    return this.guildModel.updateOne(
-      {
-        guildID: guildId,
-      },
+    const id = String(guildId);
+    const result = await this.guildModel.updateOne(
+      { guildID: id },
       data,
+      createIfNotFound ? { upsert: true, setDefaultsOnInsert: true } : undefined,
     );
+
+    const cached = this.cache.get(id);
+    if (cached && data && typeof data === "object") {
+      const plainData: any =
+        typeof (data as any).toObject === "function"
+          ? (data as any).toObject()
+          : data;
+      for (const [key, value] of Object.entries(plainData)) {
+        if (!key.startsWith("$") && value !== undefined)
+          (cached as any)[key] = value;
+      }
+    }
+
+    return result;
   }
 
   /**
@@ -147,19 +194,29 @@ export default class DatabaseHandler {
    * @private
    */
   async fetchUser(userId: number | string, createIfNotFound = false) {
-    const fetched = await this.userModel.findOne({
-      userID: userId,
-    });
-
-    if (fetched) return fetched;
-    if (!fetched && createIfNotFound) {
-      await this.userModel.create({
-        userID: userId,
-      });
-
-      return this.userModel.findOne({ userID: userId });
+    const id = String(userId);
+    if (!createIfNotFound) {
+      return this.userModel.findOne({ userID: id }).lean();
     }
-    return null;
+
+    try {
+      return await this.userModel
+        .findOneAndUpdate(
+          { userID: id },
+          { $setOnInsert: { userID: id } },
+          {
+            upsert: true,
+            returnDocument: "after",
+            setDefaultsOnInsert: true,
+          },
+        )
+        .lean();
+    } catch (err: any) {
+      if (err?.code === 11000) {
+        return this.userModel.findOne({ userID: id }).lean();
+      }
+      throw err;
+    }
   }
 
   /**
@@ -174,17 +231,18 @@ export default class DatabaseHandler {
     createIfNotFound = true,
     force = false,
   ): Promise<IUserModel | null> {
-    if (force) return this.fetchUser(userId, createIfNotFound);
+    const id = String(userId);
+    if (force) return this.fetchUser(id, createIfNotFound) as Promise<any>;
 
-    if (this.userCache.has(userId)) {
-      return this.userCache.get(userId) || null;
+    if (this.userCache.has(id)) {
+      return this.userCache.get(id) || null;
     }
 
-    const fetched = await this.fetchUser(userId, createIfNotFound);
+    const fetched = await this.fetchUser(id, createIfNotFound);
     if (fetched) {
-      this.userCache.set(userId, fetched?.toObject() ?? fetched);
-
-      return this.userCache.get(userId) || null;
+      const data = (fetched as any)?.toObject?.() ?? fetched;
+      this.userCache.set(id, data as IUserModel);
+      return data as IUserModel;
     }
     return null;
   }
@@ -196,10 +254,10 @@ export default class DatabaseHandler {
    * @returns {Promise<deleteMany|boolean>}
    */
   async deleteUser(userId: number | string, onlyCache = false) {
-    if (this.userCache.has(userId.toString()))
-      this.userCache.delete(userId.toString());
+    const id = String(userId);
+    this.userCache.delete(id);
 
-    return onlyCache ? true : this.userModel.deleteMany({ userID: userId });
+    return onlyCache ? true : this.userModel.deleteMany({ userID: id });
   }
 
   /**
@@ -215,18 +273,20 @@ export default class DatabaseHandler {
     data: object | IUserModel,
     createIfNotFound = false,
   ) {
-    const oldData = await this.getUser(userId.toString(), createIfNotFound);
+    const id = String(userId);
+    const oldData = await this.getUser(id, createIfNotFound);
 
     if (oldData) {
-      const newData = { ...oldData, ...data };
-
-      this.userCache.set(userId.toString(), newData as IUserModel);
-      return this.userModel.updateOne(
-        {
-          userID: userId,
-        },
-        newData,
+      const plainData: any =
+        typeof (data as any).toObject === "function"
+          ? (data as any).toObject()
+          : data;
+      const result = await this.userModel.updateOne(
+        { userID: id },
+        { $set: plainData },
       );
+      this.userCache.set(id, { ...oldData, ...plainData } as IUserModel);
+      return result;
     }
     return null;
   }

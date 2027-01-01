@@ -6,7 +6,7 @@ const button: Button = {
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
     client.emit("guildMemberAdd", interaction.member as GuildMember);
-    interaction.deferUpdate();
+    await interaction.deferUpdate();
     return;
   },
 };

@@ -3,10 +3,14 @@ import {
   AttachmentBuilder,
   ButtonBuilder,
   ButtonStyle,
-  EmbedBuilder,
   type MessageActionRowComponentBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { notice, v2 } from "../../util/Components";
+import {
+  higherLowerGameCard,
+  higherLowerLoseCard,
+} from "../../util/Defaults/Components/GameCards";
 import HOR from "../../util/Classes/generateHOR";
 import LOSE from "../../util/Classes/generateLOSE";
 import { HigherlowerModel } from "../../util/Models/higherlowerModel";
@@ -17,30 +21,37 @@ const button: Button = {
   name: "lower",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    if (
-      interaction.message.interaction?.user.id !== interaction.user.id &&
-      interaction?.message.embeds[0]?.footer?.text.split(" | ")[0] !==
-        interaction.user.tag
-    ) {
-      interaction.reply({
-        content: client.translation.get(
-          guildDb?.language != null ? guildDb.language : "en_EN",
-          "HigherLower.error.user",
-          {
-            user: interaction.message.interaction?.user.username
-              ? interaction.message.interaction?.user.username
-              : interaction?.message.embeds[0]?.footer?.text.split(" | ")[0],
-          },
+    const gameId = interaction.customId.split("_")[1];
+    const game = await HigherlowerModel.findOne({ id: gameId });
+
+    if (!game) {
+      await interaction.reply(
+        v2(notice("This game is no longer available.", "warning"), true),
+      );
+      return;
+    }
+
+    if (game.creator !== interaction.user.id) {
+      const owner = await client.users
+        .fetch(game.creator)
+        .catch(() => null);
+      await interaction.reply(
+        v2(
+          notice(
+            client.translation.get(
+              guildDb?.language != null ? guildDb.language : "en_EN",
+              "HigherLower.error.user",
+              { user: owner?.username ?? `<@${game.creator}>` },
+            ),
+            "danger",
+          ),
+          true,
         ),
-        ephemeral: true,
-      });
+      );
       return;
     }
 
     await interaction.deferUpdate();
-
-    const gameId = interaction.customId.split("_")[1];
-    const game = await HigherlowerModel.findOne({ id: gameId });
 
     if (
       game &&
@@ -53,10 +64,9 @@ const button: Button = {
       const gameData = await getHigherLower();
 
       if (game.items.history.length === gameData.length) {
-        interaction.followUp({
-          content: "There is no more data available",
-          ephemeral: true,
-        });
+        interaction.followUp(
+          v2(notice("There is no more data available", "warning"), true),
+        );
         return;
       }
 
@@ -86,81 +96,29 @@ const button: Button = {
         `https://wouldyoubot.gg/cdn/higherlower/${game.items.current.id}.png`,
       ]);
 
-      const gameEmbed = new EmbedBuilder()
+      const image = await gameImage.build(game.score);
+      const guessRow =
+        new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+          new ButtonBuilder()
+            .setCustomId(`higher_${game.id}`)
+            .setLabel("Higher")
+            .setStyle(ButtonStyle.Success),
+          new ButtonBuilder()
+            .setCustomId(`lower_${game.id}`)
+            .setLabel("Lower")
+            .setStyle(ButtonStyle.Danger),
+        );
 
-        .setDescription(
-          client.translation.get(
-            guildDb?.language != null ? guildDb.language : "en_EN",
-            "HigherLower.description",
-            {
-              keyword: game.items.current.keyword,
-              history:
-                game.items.history[game.items.history.length - 1].keyword,
-              source:
-                game.items.current.link || "https://wouldyoubot.gg/nolink",
-              source2:
-                game.items.history[game.items.history.length - 1].link ||
-                "https://wouldyoubot.gg/nolink",
-            },
-          ),
-        )
-        .setColor("Green")
-        .setImage("attachment://game.png")
-        .setFooter({
-          iconURL: interaction.user.displayAvatarURL() || undefined,
-          text: `${interaction.user.tag} | Game ID: ${game.id}`,
-        })
-        .setTimestamp();
-
-      gameImage.build(game.score).then((image) => {
-        const guessRow =
-          new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-            new ButtonBuilder()
-              .setCustomId(`higher_${game.id}`)
-              .setLabel("Higher")
-              .setStyle(ButtonStyle.Success),
-            new ButtonBuilder()
-              .setCustomId(`lower_${game.id}`)
-              .setLabel("Lower")
-              .setStyle(ButtonStyle.Danger),
-          );
-
-        interaction.editReply({
-          embeds: [gameEmbed],
-          files: [
-            new AttachmentBuilder(image)
-              .setFile(image)
-              .setName("game.png")
-              .setSpoiler(false),
-          ],
-          components: [guessRow],
-        });
+      await interaction.editReply({
+        ...v2(higherLowerGameCard(client, guildDb, interaction, game, [guessRow])),
+        files: [
+          new AttachmentBuilder(image)
+            .setFile(image)
+            .setName("game.png")
+            .setSpoiler(false),
+        ],
       });
     } else {
-      const loseEmbed = new EmbedBuilder()
-        .setTitle(
-          client.translation.get(
-            guildDb?.language != null ? guildDb.language : "en_EN",
-            "HigherLower.game.title",
-          ),
-        )
-        .setDescription(
-          `${client.translation.get(
-            guildDb?.language != null ? guildDb.language : "en_EN",
-            "HigherLower.game.description",
-            {
-              score: game?.score,
-            },
-          )}`,
-        )
-        .setColor("Red")
-        .setImage("attachment://game.png")
-        .setFooter({
-          iconURL: interaction.user.displayAvatarURL() || undefined,
-          text: `${interaction.user.tag} | Game ID: ${game?.id}`,
-        })
-        .setTimestamp();
-
       const mainRow = new ActionRowBuilder<MessageActionRowComponentBuilder>();
 
       const randomValue = Math.round(Math.random() * 15);
@@ -171,7 +129,7 @@ const button: Button = {
         mainRow.addComponents([
           new ButtonBuilder()
             .setLabel("Invite")
-            .setStyle(5)
+            .setStyle(ButtonStyle.Link)
             .setEmoji("1009964111045607525")
             .setURL(
               "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=275415247936&scope=bot%20applications.commands",
@@ -181,7 +139,7 @@ const button: Button = {
         mainRow.addComponents([
           new ButtonBuilder()
             .setLabel("Premium")
-            .setStyle(5)
+            .setStyle(ButtonStyle.Link)
             .setEmoji("1256988872160710808")
             .setURL("https://wouldyoubot.gg/premium"),
         ]);
@@ -189,7 +147,7 @@ const button: Button = {
       mainRow.addComponents([
         new ButtonBuilder()
           .setLabel("Try Again")
-          .setStyle(1)
+          .setStyle(ButtonStyle.Primary)
           .setEmoji("1073954835533156402")
           .setCustomId("higherlower")
           .setDisabled(guildDb?.replay != null ? !guildDb.replay : false),
@@ -197,19 +155,16 @@ const button: Button = {
 
       const gameImage = new LOSE();
       gameImage.setGame(game);
+      const image = await gameImage.build(game?.score || 0, client);
 
-      gameImage.build(game?.score || 0, client).then((image) => {
-        interaction.editReply({
-          embeds: [loseEmbed],
-          components: [mainRow],
-          files: [
-            new AttachmentBuilder(image)
-              .setFile(image)
-              .setName("game.png")
-              .setSpoiler(false),
-          ],
-        });
-        return;
+      await interaction.editReply({
+        ...v2(higherLowerLoseCard(client, guildDb, interaction, game, [mainRow])),
+        files: [
+          new AttachmentBuilder(image)
+            .setFile(image)
+            .setName("game.png")
+            .setSpoiler(false),
+        ],
       });
     }
   },

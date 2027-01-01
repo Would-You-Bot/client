@@ -54,8 +54,9 @@ export default class WouldYou extends Client {
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMembers,
         GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.DirectMessages,
       ],
-      partials: [Partials.Channel],
+      partials: [Partials.Channel, Partials.Message],
       failIfNotExists: false,
       makeCache: (manager) => {
         switch (manager.name) {

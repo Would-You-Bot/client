@@ -1,12 +1,34 @@
-import { captureException } from "@sentry/node";
 import {
-  EmbedBuilder,
   PermissionFlagsBits,
   type PermissionsBitField,
   SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
-import { UserModel } from "../../util/Models/userModel";
+import { Colors, notice, panel, v2 } from "../../util/Components";
+import { permissionErrorCard } from "../../util/Defaults/Components/SettingsCards";
+
+const languageMap = {
+  de_DE: {
+    title: "Sprache geändert!",
+    description: "Deutsch wurde als neue Sprache ausgewählt!",
+  },
+  en_EN: {
+    title: "Language changed!",
+    description: "English has been selected as the new language!",
+  },
+  es_ES: {
+    title: "¡Idioma cambiado!",
+    description: "¡Has seleccionado el español como nuevo idioma!",
+  },
+  fr_FR: {
+    title: "Langue changée!",
+    description: "Français a été sélectionné comme nouvelle langue!",
+  },
+  it_IT: {
+    title: "Lingua cambiata!",
+    description: "Italiano è stato selezionato come nuova lingua!",
+  },
+} as Record<string, { title: string; description: string }>;
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -46,118 +68,77 @@ const command: ChatInputCommand = {
     ),
 
   execute: async (interaction, client, guildDb) => {
-    let languageembed: EmbedBuilder;
+    const selected = interaction.options.getString("language") || "en_EN";
+    const selectedLanguage =
+      languageMap[selected] || languageMap.en_EN;
 
-    const languageMap = {
-      de_DE: {
-        title: "Sprache geändert!",
-        description: "Deutsch wurde als neue Sprache ausgewählt!",
-      },
-      en_EN: {
-        title: "Language changed!",
-        description: "English has been selected as the new language!",
-      },
-      es_ES: {
-        title: "¡Idioma cambiado!",
-        description: "¡Has seleccionado el español como nuevo idioma!",
-      },
-      fr_FR: {
-        title: "Langue changée!",
-        description: "Français a été sélectionné comme nouvelle langue!",
-      },
-      it_IT: {
-        title: "Lingua cambiata!",
-        description: "Italiano è stato selezionato come nuova lingua!",
-      },
-    } as Record<string, { title: string; description: string }>;
-
-    languageembed = new EmbedBuilder()
-      .setTitle(
-        languageMap[interaction.options.getString("language") || "en_EN"].title,
-      )
-      .setDescription(
-        languageMap[interaction.options.getString("language") || "en_EN"]
-          .description,
-      )
-      .setFooter({
-        text: "Would You",
-        iconURL: client?.user?.displayAvatarURL() || undefined,
-      })
-      .setColor("#0598F6");
+    const card = panel({
+      title: selectedLanguage.title,
+      description: selectedLanguage.description,
+      color: Colors.brand,
+      footer: client.translation.get(guildDb?.language, "Settings.embed.footer"),
+    });
 
     switch (interaction.options.getString("type")) {
       case "user": {
         if (interaction.guild) {
-          interaction.reply({
-            content:
-              "You can only change the language for your user in direct messages!",
-            ephemeral: true,
-          });
+          await interaction.reply(
+            v2(
+              notice(
+                "You can only change the language for your user in direct messages!",
+                "warning",
+              ),
+              true,
+            ),
+          );
           return;
         }
-        await UserModel.findOneAndUpdate(
-          { userID: interaction.user.id },
-          { language: interaction.options.getString("language") || "en_EN" },
-          { upsert: true },
+        await client.database.updateUser(
+          interaction.user.id,
+          { language: selected },
+          true,
         );
 
-        interaction
-          .reply({
-            embeds: [languageembed as EmbedBuilder],
-            ephemeral: true,
-          })
-          .catch((err) => {
-            captureException(err);
-          });
+        await interaction.reply(v2(card, true));
         break;
       }
       case "server": {
         if (!interaction.guild && !interaction.guildId) {
-          interaction.reply({
-            content:
-              "You can only change the language for the server in a server!",
-            ephemeral: true,
-          });
+          await interaction.reply(
+            v2(
+              notice(
+                "You can only change the language for the server in a server!",
+                "warning",
+              ),
+              true,
+            ),
+          );
           return;
         }
 
         const perms = interaction.member?.permissions as Readonly<PermissionsBitField>;
         const hasManage = perms.has(PermissionFlagsBits.ManageGuild);
-        const hasCustom = guildDb.customPerm && (interaction?.member?.roles as Readonly<any>).cache.has(guildDb.customPerm);
-        
+        const hasCustom =
+          guildDb.customPerm &&
+          (interaction?.member?.roles as Readonly<any>).cache.has(
+            guildDb.customPerm,
+          );
+
         if (guildDb.customPerm ? !(hasManage || hasCustom) : !hasManage) {
-            const errorembed = new EmbedBuilder()
-                .setColor("#F00505")
-                .setTitle("Error!")
-                .setDescription(
-                    guildDb.customPerm
-                        ? client.translation.get(guildDb?.language, "Language.embed.errorRole", {
-                            role: `<@&${guildDb.customPerm}>`,
-                          })
-                        : client.translation.get(guildDb?.language, "Language.embed.error"),
-                );
-        
-            return interaction.reply({ embeds: [errorembed], ephemeral: true })
-                .catch((err) => captureException(err));
+          await interaction.reply(v2(permissionErrorCard(client, guildDb), true));
+          return;
         }
 
         await client.database.updateGuild(
           interaction.guildId as string,
           {
             ...guildDb,
-            language: interaction.options.getString("language") || "en_EN",
+            language: selected,
           },
           true,
         );
 
-        interaction
-          .reply({
-            embeds: [languageembed as EmbedBuilder],
-            ephemeral: true,
-          })
-          .catch((err) => {
-            captureException(err);
-          });
+        await interaction.reply(v2(card, true));
         break;
       }
     }

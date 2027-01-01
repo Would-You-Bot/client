@@ -1,59 +1,33 @@
-import { ButtonStyle } from "discord.js";
 import type { Button } from "../../../interfaces";
+import { notice, v2 } from "../../../util/Components";
 import { welcomeEmbed } from "../../../util/Models/zod/welcomeEmbed";
 import {
-  embed,
-  Button1,
-  Button2,
-  Button3,
-  Button4,
-  SelectMenu,
+  syncWelcomeEmbedPreview,
+  welcomeEmbedPayload,
 } from "../welcomeEmbedEdit";
+
 const button: Button = {
   name: "welcomeEmbedToggle",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const value = guildDb.welcomeEmbed;
-
-    const schema = welcomeEmbed({ guildDb: guildDb });
-    if (schema.error && schema?.error?.errors.length! > 0) {
-      const errors = schema?.error?.errors;
-      interaction.reply({
-        content: errors?.map((err) => `${err.path}: ${err.message}`).join("\n"),
-        ephemeral: true,
-      });
+    const schema = welcomeEmbed({ guildDb });
+    if (schema.error && schema.error.issues.length > 0) {
+      const errors = schema.error.issues
+        .map((err) => `${err.path}: ${err.message}`)
+        .join("\n");
+      await interaction.reply(v2(notice(errors, "danger"), true));
       return;
     }
 
-    const welcome = embed({ client: client, guildDb: guildDb, toggle: !value });
-    const welcomeButtons = Button1({ client: client, guildDb: guildDb });
-    const welcomeButtons2 = Button2({ client: client, guildDb: guildDb });
-    const welcomeButtons3 = Button3({ client: client, guildDb: guildDb });
-    const welcomeButtons4 = Button4({
-      client: client,
-      guildDb: guildDb,
-      toggle: !value === true ? ButtonStyle.Success : ButtonStyle.Secondary,
-    });
-    const welcomeButtons5 = SelectMenu(client, guildDb);
-
+    const overrides = { welcomeEmbed: !guildDb.welcomeEmbed };
+    await interaction.deferUpdate();
     await client.database.updateGuild(interaction.guild?.id || "", {
       ...guildDb,
-      welcomeEmbed: !value,
+      ...overrides,
     });
 
-    interaction.update({
-      embeds: [welcome],
-      components: [
-        welcomeButtons,
-        welcomeButtons2,
-        welcomeButtons3,
-        welcomeButtons4,
-        welcomeButtons5,
-      ],
-      options: {
-        ephemeral: true,
-      },
-    });
+    await interaction.editReply(welcomeEmbedPayload(client, guildDb, overrides));
+    await syncWelcomeEmbedPreview(client, interaction, guildDb, overrides);
   },
 };
 

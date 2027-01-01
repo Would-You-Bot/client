@@ -31,6 +31,8 @@ const webhookCacheSchema = new Schema({
   },
 });
 
+webhookCacheSchema.index({ channelId: 1 });
+
 export const WebhookCache = model<IWebhookCache>(
   "webhookCache",
   webhookCacheSchema,

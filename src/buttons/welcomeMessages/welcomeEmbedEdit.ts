@@ -1,517 +1,566 @@
+import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
-  ColorResolvable,
   EmbedBuilder,
-  StringSelectMenuBuilder,
+  MessageFlags,
   type MessageActionRowComponentBuilder,
+  Routes,
 } from "discord.js";
 import type { Button } from "../../interfaces";
-export function embed({
-  client,
-  guildDb,
-  content = guildDb.welcomeEmbedContent || "❌",
-  title = guildDb.welcomeEmbedTitle || "❌",
-  titleURL = guildDb.welcomeEmbedTitleURL || "❌",
-  description = guildDb.welcomeEmbedDescription || "❌",
-  author = guildDb.welcomeEmbedAuthorName || "❌",
-  authorURL = guildDb.welcomeEmbedAuthorURL || "❌",
-  thumbnail = guildDb.welcomeEmbedThumbnail || "❌",
-  image = guildDb.welcomeEmbedImage || "❌",
-  footer = guildDb.welcomeEmbedFooterText || "❌",
-  footerURL = guildDb.welcomeEmbedFooterURL || "❌",
-  color = guildDb.welcomeEmbedColor || "❌",
-  timestamp = guildDb.welcomeEmbedTimestamp,
-  toggle = guildDb.welcomeEmbed || "❌",
-}: {
-  client: any;
-  guildDb: any;
-  content?: string;
-  title?: string;
-  titleURL?: string;
-  description?: string;
-  author?: string;
-  authorURL?: string;
-  thumbnail?: string;
-  image?: string;
-  footer?: string;
-  footerURL?: string;
-  color?: ColorResolvable;
-  timestamp?: boolean;
-  toggle?: boolean;
-}) {
-  return new EmbedBuilder()
-    .setTitle(
-      client.translation.get(guildDb?.language, "Settings.embed.welcomeTitle")
-    )
-    .setFields([
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeContent"
-        ),
-        value: `\`\`\`${content.slice(0, 400)}\`\`\``,
-        inline: false,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeTitles"
-        ),
-        value: `\`\`\`${title.slice(0, 100)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeTitlesURL"
-        ),
-        value: `\`\`\`${titleURL.slice(0, 30)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeDescription"
-        ),
-        value: `\`\`\`${description.slice(0, 800)}\`\`\``,
-        inline: false,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeAuthorName"
-        ),
-        value: `\`\`\`${author.slice(0, 100)}\`\`\``,
-        inline: false,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeAuthorURL"
-        ),
-        value: `\`\`\`${authorURL.slice(0, 30)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeThumbnailURL"
-        ),
-        value: `\`\`\`${thumbnail.slice(0, 30)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeFooterText"
-        ),
-        value: `\`\`\`${footer.slice(0, 100)}\`\`\``,
-        inline: false,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeFooterURL"
-        ),
-        value: `\`\`\`${footerURL.slice(0, 50)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeImageURL"
-        ),
-        value: `\`\`\`${image.slice(0, 50)}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeColor"
-        ),
-        value: `\`\`\`${color}\`\`\``,
-        inline: false,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeTimestamp"
-        ),
-        value: `\`\`\`${timestamp === true ? "✅" : "❌"}\`\`\``,
-        inline: true,
-      },
-      {
-        name: client.translation.get(
-          guildDb?.language,
-          "Settings.embed.welcomeToggle"
-        ),
-        value: `\`\`\`${toggle === true ? "✅" : "❌"}\`\`\``,
-        inline: true,
-      },
-    ])
-    .setColor("#0598F6")
-    .setFooter({
-      text: client.translation.get(guildDb?.language, "Settings.embed.footer"),
-      iconURL: client?.user?.displayAvatarURL() || undefined,
-    });
+import {
+  actionRow,
+  collapsible,
+  Colors,
+  overflowMenu,
+  panel,
+  v2,
+  type Row,
+} from "../../util/Components";
+
+export const welcomeEmbedFields: Record<string, string> = {
+  author: "welcomeEmbedAuthorName",
+  authorURL: "welcomeEmbedAuthorURL",
+  title: "welcomeEmbedTitle",
+  titleURL: "welcomeEmbedTitleURL",
+  description: "welcomeEmbedDescription",
+  content: "welcomeEmbedContent",
+  thumbnail: "welcomeEmbedThumbnail",
+  image: "welcomeEmbedImage",
+  footer: "welcomeEmbedFooterText",
+  footerURL: "welcomeEmbedFooterURL",
+  color: "welcomeEmbedColor",
+};
+
+function t(client: any, guildDb: any, key: string) {
+  return client.translation.get(guildDb?.language, key);
 }
 
-export function Button1({
-  client,
-  guildDb,
-  title = guildDb?.welcomeEmbedTitle
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  description = guildDb?.welcomeEmbedDescription
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-
-  author = guildDb?.welcomeEmbedAuthorName
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  authorURL = guildDb?.welcomeEmbedAuthorURL
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-}: {
-  client: any;
-  guildDb: any;
-  title?: ButtonStyle;
-  description?: ButtonStyle;
-  author?: ButtonStyle;
-  authorURL?: ButtonStyle;
-}) {
+function makeRow(...components: ButtonBuilder[]) {
   return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedTitle")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedTitle"
-        )
-      )
-      .setStyle(title)
-      .setEmoji("1185973664538177557"),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedDescription")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedDescription"
-        )
-      )
-      .setStyle(description),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedAuthorName")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedAuthorName"
-        )
-      )
-      .setStyle(author),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedAuthorURL")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedAuthorURL"
-        )
-      )
-      .setStyle(authorURL)
-      .setEmoji("1185973664538177557")
+    ...components,
   );
 }
 
-export function Button2({
-  client,
-  guildDb,
-  thumbnail = guildDb?.welcomeEmbedThumbnail
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  image = guildDb?.welcomeEmbedImage
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  timestamp = guildDb?.welcomeEmbedTimestamp
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-}: {
-  client: any;
-  guildDb: any;
-  thumbnail?: ButtonStyle;
-  image?: ButtonStyle;
-  timestamp?: ButtonStyle;
-}) {
-  return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedThumbnail")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedThumbnail"
-        )
-      )
-      .setStyle(thumbnail),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedImage")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedImage"
-        )
-      )
-      .setStyle(image),
+function styleFor(value: any) {
+  return value ? ButtonStyle.Success : ButtonStyle.Secondary;
+}
+
+function fieldButton(
+  client: any,
+  guildDb: any,
+  customId: string,
+  labelKey: string,
+  value: any,
+) {
+  return new ButtonBuilder()
+    .setCustomId(customId)
+    .setLabel(t(client, guildDb, labelKey))
+    .setStyle(styleFor(value))
+    .setEmoji("1185973664538177557");
+}
+
+function contentRow(client: any, guildDb: any) {
+  return makeRow(
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedTitle",
+      "Settings.button.welcomeEmbedTitle",
+      guildDb?.welcomeEmbedTitle,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedDescription",
+      "Settings.button.welcomeEmbedDescription",
+      guildDb?.welcomeEmbedDescription,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedContent",
+      "Settings.button.welcomeEmbedContent",
+      guildDb?.welcomeEmbedContent,
+    ),
+  );
+}
+
+function authorRow(client: any, guildDb: any) {
+  return makeRow(
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedAuthorName",
+      "Settings.button.welcomeEmbedAuthorName",
+      guildDb?.welcomeEmbedAuthorName,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedAuthorURL",
+      "Settings.button.welcomeEmbedAuthorURL",
+      guildDb?.welcomeEmbedAuthorURL,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedFooterText",
+      "Settings.button.welcomeEmbedFooterText",
+      guildDb?.welcomeEmbedFooterText,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedFooterURL",
+      "Settings.button.welcomeEmbedFooterURL",
+      guildDb?.welcomeEmbedFooterURL,
+    ),
+  );
+}
+
+function styleRow(client: any, guildDb: any) {
+  return makeRow(
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedThumbnail",
+      "Settings.button.welcomeEmbedThumbnail",
+      guildDb?.welcomeEmbedThumbnail,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedImage",
+      "Settings.button.welcomeEmbedImage",
+      guildDb?.welcomeEmbedImage,
+    ),
+    fieldButton(
+      client,
+      guildDb,
+      "welcomeEmbedColor",
+      "Settings.button.welcomeEmbedColor",
+      guildDb?.welcomeEmbedColor,
+    ),
     new ButtonBuilder()
       .setCustomId("welcomeEmbedTimestamp")
-      .setEmoji("1185973660465500180")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedTimestamp"
-        )
-      )
-      .setStyle(timestamp)
+      .setLabel(t(client, guildDb, "Settings.button.welcomeEmbedTimestamp"))
+      .setStyle(styleFor(guildDb?.welcomeEmbedTimestamp))
+      .setEmoji("1185973660465500180"),
   );
 }
 
-export function Button3({
-  client,
-  guildDb,
-  footer = guildDb?.welcomeEmbedFooterText
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  footerURL = guildDb?.welcomeEmbedFooterURL
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  color = guildDb?.welcomeEmbedColor
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-}: {
-  client: any;
-  guildDb: any;
-  footer?: ButtonStyle;
-  footerURL?: ButtonStyle;
-  color?: ButtonStyle;
-}) {
-  return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedFooterText")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedFooterText"
-        )
-      )
-      .setStyle(footer),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedFooterURL")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedFooterURL"
-        )
-      )
-      .setStyle(footerURL),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedColor")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedColor"
-        )
-      )
-      .setStyle(color)
-  );
-}
-
-export function Button4({
-  client,
-  guildDb,
-  content = guildDb?.welcomeEmbedContent
-    ? ButtonStyle.Success
-    : ButtonStyle.Secondary,
-  toggle = guildDb?.welcomeEmbed ? ButtonStyle.Success : ButtonStyle.Secondary,
-  embed = ButtonStyle.Primary,
-}: {
-  client: any;
-  guildDb: any;
-  content?: ButtonStyle;
-  toggle?: ButtonStyle;
-  embed?: ButtonStyle;
-}) {
-  return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbedContent")
-      .setEmoji("1185973664538177557")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedContent"
-        )
-      )
-      .setStyle(content),
+function optionsRow(client: any, guildDb: any) {
+  return makeRow(
     new ButtonBuilder()
       .setCustomId("welcomeEmbedToggle")
-      .setEmoji("1185973660465500180")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedToggle"
-        )
-      )
-      .setStyle(toggle),
-    new ButtonBuilder()
-      .setCustomId("welcomeEmbed")
-      .setEmoji("1308672399188820023")
-      .setLabel(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbed"
-        )
-      )
-      .setStyle(embed)
+      .setLabel(t(client, guildDb, "Settings.button.welcomeEmbedToggle"))
+      .setStyle(styleFor(guildDb?.welcomeEmbed))
+      .setEmoji("1185973660465500180"),
   );
 }
 
-export function SelectMenu(client: any, guildDb: any) {
-  return new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-    new StringSelectMenuBuilder()
-      .setCustomId("selectMenuWelcomeEmbed")
-      .setPlaceholder(
-        client.translation.get(
-          guildDb?.language,
-          "Settings.button.welcomeEmbedDeleteSettings"
-        )
-      )
-      .addOptions([
+function deleteMenu(client: any, guildDb: any) {
+  return overflowMenu([
+    {
+      label: t(client, guildDb, "Settings.components.common.removeField"),
+      items: [
         {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedAuthorNameMenu"
+          label: t(client, guildDb, "Settings.button.welcomeEmbedAuthorNameMenu"),
+          customId: "welcomeEmbedDelete_author",
+          danger: true,
+        },
+        {
+          label: t(client, guildDb, "Settings.button.welcomeEmbedTitleMenu"),
+          customId: "welcomeEmbedDelete_title",
+          danger: true,
+        },
+        {
+          label: t(
+            client,
+            guildDb,
+            "Settings.button.welcomeEmbedDescriptionMenu",
           ),
-          value: "author",
-          description: "Delete the author name.",
+          customId: "welcomeEmbedDelete_description",
+          danger: true,
         },
         {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedAuthorURLMenu"
+          label: t(client, guildDb, "Settings.button.welcomeEmbedContentMenu"),
+          customId: "welcomeEmbedDelete_content",
+          danger: true,
+        },
+        {
+          label: t(client, guildDb, "Settings.button.welcomeEmbedThumbnailMenu"),
+          customId: "welcomeEmbedDelete_thumbnail",
+          danger: true,
+        },
+        {
+          label: t(client, guildDb, "Settings.button.welcomeEmbedImageMenu"),
+          customId: "welcomeEmbedDelete_image",
+          danger: true,
+        },
+        {
+          label: t(
+            client,
+            guildDb,
+            "Settings.button.welcomeEmbedFooterTextMenu",
           ),
-          value: "authorURL",
-          description: "Delete the author URL.",
+          customId: "welcomeEmbedDelete_footer",
+          danger: true,
         },
         {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedTitleMenu"
-          ),
-          value: "title",
-          description: "Delete the title.",
+          label: t(client, guildDb, "Settings.button.welcomeEmbedColorMenu"),
+          customId: "welcomeEmbedDelete_color",
+          danger: true,
         },
-        {
-          label:
-            client.translation.get(
-              guildDb?.language,
-              "Settings.button.welcomeEmbedTitleMenu"
-            ) + " URL",
-          value: "titleURL",
-          description: "Delete the title URL.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedDescriptionMenu"
-          ),
-          value: "description",
-          description: "Delete the description.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedContentMenu"
-          ),
-          value: "content",
-          description: "Delete the content.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedThumbnailMenu"
-          ),
-          value: "thumbnail",
-          description: "Delete the thumbnail.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedImageMenu"
-          ),
-          value: "image",
-          description: "Delete the image.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedFooterTextMenu"
-          ),
-          value: "footer",
-          description: "Delete the footer text.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedFooterURLMenu"
-          ),
-          value: "footerURL",
-          description: "Delete the footer URL.",
-        },
-        {
-          label: client.translation.get(
-            guildDb?.language,
-            "Settings.button.welcomeEmbedColorMenu"
-          ),
-          value: "color",
-          description: "Delete the color.",
-        },
-      ])
+      ],
+    },
+  ]);
+}
+
+function footerRow(client: any, guildDb: any): Row {
+  return actionRow(
+    new ButtonBuilder()
+      .setCustomId("welcomeEmbed")
+      .setLabel(t(client, guildDb, "Settings.button.welcomeEmbed"))
+      .setStyle(ButtonStyle.Secondary)
+      .setEmoji("1308672399188820023"),
+    new ButtonBuilder()
+      .setCustomId("welcomeEmbedQuickEdit")
+      .setLabel(t(client, guildDb, "Settings.components.common.quickEdit"))
+      .setStyle(ButtonStyle.Primary)
+      .setEmoji("✏️"),
   );
+}
+
+function accentColor(color: unknown) {
+  const value = String(color ?? "").trim();
+  if (/^#[0-9a-f]{6}$/i.test(value)) {
+    return Number.parseInt(value.slice(1), 16);
+  }
+  return Colors.brand;
+}
+
+const previewPlaceholders: Record<string, string> = {
+  "{{user_displayname}}": "User",
+  "{{user_tag}}": "user",
+  "{{user_avatarUrl}}": "https://cdn.discordapp.com/embed/avatars/5.png",
+  "{{@mention}}": "@User",
+  "{{guild_name}}": "Server",
+  "{{guild_member_count}}": "100",
+  "{{guild_iconUrl}}": "https://cdn.discordapp.com/embed/avatars/5.png",
+  "{{question}}": "Would you rather...?",
+  "{{new_line}}": "\n",
+};
+
+function formatPreview(value: unknown) {
+  return Object.entries(previewPlaceholders).reduce(
+    (message, [placeholder, replacement]) =>
+      message.split(placeholder).join(replacement),
+    String(value ?? ""),
+  );
+}
+
+function previewMedia(value: unknown) {
+  if (!value) return undefined;
+  const resolved = formatPreview(value);
+  return /^https?:\/\//i.test(resolved) ? resolved : undefined;
+}
+
+function previewState(guildDb: any, overrides: Record<string, any> = {}) {
+  return { ...guildDb, ...overrides };
+}
+
+function welcomeEmbedPreviewContent(
+  client: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  const state = previewState(guildDb, overrides);
+  return state.welcomeEmbedContent
+    ? formatPreview(state.welcomeEmbedContent)
+    : undefined;
+}
+
+export function welcomeEmbedPreviewEmbed(
+  client: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  const state = previewState(guildDb, overrides);
+  const embed = new EmbedBuilder()
+    .setColor(accentColor(state.welcomeEmbedColor))
+    .setTimestamp(state.welcomeEmbedTimestamp ? Date.now() : null);
+
+  if (state.welcomeEmbedTitle) {
+    embed.setTitle(formatPreview(state.welcomeEmbedTitle));
+  }
+  const titleURL = previewMedia(state.welcomeEmbedTitleURL);
+  if (titleURL) embed.setURL(titleURL);
+  if (state.welcomeEmbedDescription) {
+    embed.setDescription(formatPreview(state.welcomeEmbedDescription));
+  }
+  const thumbnail = previewMedia(state.welcomeEmbedThumbnail);
+  if (thumbnail) embed.setThumbnail(thumbnail);
+  const image = previewMedia(state.welcomeEmbedImage);
+  if (image) embed.setImage(image);
+  if (state.welcomeEmbedAuthorName) {
+    const authorIcon = previewMedia(state.welcomeEmbedAuthorURL);
+    embed.setAuthor({
+      name: formatPreview(state.welcomeEmbedAuthorName),
+      ...(authorIcon ? { iconURL: authorIcon } : {}),
+    });
+  }
+  if (state.welcomeEmbedFooterText) {
+    const footerIcon = previewMedia(state.welcomeEmbedFooterURL);
+    embed.setFooter({
+      text: formatPreview(state.welcomeEmbedFooterText),
+      ...(footerIcon ? { iconURL: footerIcon } : {}),
+    });
+  }
+
+  const data = embed.toJSON();
+  if (
+    !data.title &&
+    !data.description &&
+    !data.author &&
+    !data.footer &&
+    !data.thumbnail &&
+    !data.image
+  ) {
+    embed.setDescription(
+      t(client, guildDb, "Settings.components.welcomeEmbed.currentValuesDesc"),
+    );
+  }
+
+  return embed;
+}
+
+type PreviewRef = {
+  token: string;
+  applicationId: string;
+  messageId: string;
+};
+
+const previewRefs = new Map<string, PreviewRef>();
+
+function previewKey(interaction: any) {
+  const guildId = interaction.guildId ?? interaction.guild?.id ?? "dm";
+  const channelId = interaction.channelId ?? interaction.channel?.id ?? "dm";
+  const userId = interaction.user?.id ?? "unknown";
+  return `${guildId}:${channelId}:${userId}`;
+}
+
+function previewApplicationId(client: any, interaction: any) {
+  return String(
+    interaction.applicationId ?? client.application?.id ?? client.user?.id,
+  );
+}
+
+function isUnknownMessage(error: any) {
+  return error?.code === 10008 || error?.status === 404;
+}
+
+async function deletePreview(client: any, ref: PreviewRef) {
+  await client.rest.delete(
+    Routes.webhookMessage(ref.applicationId, ref.token, ref.messageId),
+    { auth: false },
+  );
+}
+
+async function patchPreview(
+  client: any,
+  ref: PreviewRef,
+  content: string | undefined,
+  embed: EmbedBuilder,
+) {
+  await client.rest.patch(
+    Routes.webhookMessage(ref.applicationId, ref.token, ref.messageId),
+    {
+      body: {
+        content: content ?? null,
+        embeds: [embed.toJSON()],
+        allowed_mentions: { parse: [] },
+      },
+      auth: false,
+    },
+  );
+}
+
+async function sendPreview(
+  client: any,
+  interaction: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  const key = previewKey(interaction);
+  const content = welcomeEmbedPreviewContent(client, guildDb, overrides);
+  const embed = welcomeEmbedPreviewEmbed(client, guildDb, overrides);
+  const message = await interaction.followUp({
+    content: content ?? undefined,
+    embeds: [embed],
+    flags: MessageFlags.Ephemeral,
+    allowedMentions: { parse: [] },
+  });
+
+  if (!message?.id) return;
+  previewRefs.set(key, {
+    token: interaction.token,
+    applicationId: previewApplicationId(client, interaction),
+    messageId: message.id,
+  });
+}
+
+export async function openWelcomeEmbedPreview(
+  client: any,
+  interaction: any,
+  guildDb: any,
+) {
+  const key = previewKey(interaction);
+  const oldRef = previewRefs.get(key);
+  previewRefs.delete(key);
+  if (oldRef) {
+    await deletePreview(client, oldRef).catch((err) => captureException(err));
+  }
+  await sendPreview(client, interaction, guildDb).catch((err) =>
+    captureException(err),
+  );
+}
+
+export async function syncWelcomeEmbedPreview(
+  client: any,
+  interaction: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  const key = previewKey(interaction);
+  const ref = previewRefs.get(key);
+  const content = welcomeEmbedPreviewContent(client, guildDb, overrides);
+  const embed = welcomeEmbedPreviewEmbed(client, guildDb, overrides);
+
+  if (!ref) {
+    await sendPreview(client, interaction, guildDb, overrides).catch((err) =>
+      captureException(err),
+    );
+    return;
+  }
+
+  try {
+    await patchPreview(client, ref, content, embed);
+  } catch (err) {
+    previewRefs.delete(key);
+    if (!isUnknownMessage(err)) {
+      await deletePreview(client, ref).catch(() => {});
+    }
+    await sendPreview(client, interaction, guildDb, overrides).catch(
+      (sendErr) => captureException(sendErr),
+    );
+  }
+}
+
+export function clearWelcomeEmbedPreviewByMessageId(messageId: string) {
+  if (!messageId) return;
+  for (const [key, ref] of previewRefs) {
+    if (ref.messageId === messageId) previewRefs.delete(key);
+  }
+}
+
+export async function closeWelcomeEmbedPreview(
+  client: any,
+  interaction: any,
+) {
+  const key = previewKey(interaction);
+  const ref = previewRefs.get(key);
+  if (!ref) return;
+  previewRefs.delete(key);
+  await deletePreview(client, ref).catch((err) => {
+    if (!isUnknownMessage(err)) captureException(err);
+  });
+}
+
+export function welcomeEmbedCard(
+  client: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  const state = previewState(guildDb, overrides);
+  const children = [
+    collapsible([
+      {
+        label: t(client, guildDb, "Settings.components.welcomeEmbed.content"),
+        description: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.contentDesc",
+        ),
+        children: [contentRow(client, state)],
+      },
+      {
+        label: t(client, guildDb, "Settings.components.welcomeEmbed.authorFooter"),
+        description: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.authorFooterDesc",
+        ),
+        children: [authorRow(client, state)],
+      },
+      {
+        label: t(client, guildDb, "Settings.components.welcomeEmbed.mediaStyle"),
+        description: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.mediaStyleDesc",
+        ),
+        children: [styleRow(client, state)],
+      },
+      {
+        label: t(client, guildDb, "Settings.components.welcomeEmbed.options"),
+        description: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.optionsDesc",
+        ),
+        children: [optionsRow(client, state)],
+      },
+      {
+        label: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.removeFields",
+        ),
+        description: t(
+          client,
+          guildDb,
+          "Settings.components.welcomeEmbed.removeFieldsDesc",
+        ),
+        children: [actionRow(deleteMenu(client, state))],
+      },
+    ]),
+  ];
+
+  return panel({
+    title: t(client, guildDb, "Settings.embed.welcomeTitle"),
+    color: accentColor(state.welcomeEmbedColor),
+    children,
+    rows: [footerRow(client, state)],
+  });
+}
+
+export function welcomeEmbedPayload(
+  client: any,
+  guildDb: any,
+  overrides: Record<string, any> = {},
+) {
+  return v2(welcomeEmbedCard(client, guildDb, overrides));
 }
 
 const button: Button = {
   name: "welcomeEmbedEdit",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const welcomes = embed({ client: client, guildDb: guildDb });
-
-    const welcomeButtons = Button1({ client: client, guildDb: guildDb });
-    const welcomeButtons2 = Button2({ client: client, guildDb: guildDb });
-    const welcomeButtons3 = Button3({ client: client, guildDb: guildDb });
-    const welcomeButtons4 = Button4({ client: client, guildDb: guildDb });
-    const welcomeButtons5 = SelectMenu(client, guildDb);
-
-    interaction.update({
-      content: null,
-      embeds: [welcomes],
-      components: [
-        welcomeButtons,
-        welcomeButtons2,
-        welcomeButtons3,
-        welcomeButtons4,
-        welcomeButtons5,
-      ],
-      options: {
-        ephemeral: true,
-      },
-    });
-    return;
+    await interaction.update(welcomeEmbedPayload(client, guildDb));
+    await openWelcomeEmbedPreview(client, interaction, guildDb);
   },
 };
 

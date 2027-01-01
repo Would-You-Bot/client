@@ -1,7 +1,8 @@
 import { captureException } from "@sentry/node";
-import { EmbedBuilder, type Guild, WebhookClient } from "discord.js";
+import { type Guild, WebhookClient } from "discord.js";
 import "dotenv/config";
 import type { Event } from "../interfaces";
+import { Colors, panel, v2 } from "../util/Components";
 import { GuildModel } from "../util/Models/guildModel";
 import { WebhookCache } from "../util/Models/webhookCache";
 import type WouldYou from "../util/wouldYou";
@@ -26,7 +27,6 @@ const event: Event = {
       channelId: guildData?.dailyChannel,
     });
 
-    // Only delete the guild settings from the cache we don't want a data lose but also don't need not used data in the cache :)
     await client.database.deleteGuild(guild?.id, true);
 
     const webhookPrivate = new WebhookClient({
@@ -43,26 +43,25 @@ const event: Event = {
         : "<:partner:1072265822577360982>";
     }
 
+    const details = [
+      `**Name**\n${guild.name}`,
+      `**ID**\n${guild.id}`,
+      `**Users**\n${guild.memberCount.toLocaleString()}`,
+      `**Server Owner**\n${guild.ownerId}`,
+      ...(features ? [`**Features**\n${features}`] : []),
+    ].join("\n\n");
+
+    const privateCard = panel({
+      title: "← Left Server",
+      description: details,
+      color: Colors.red,
+      thumbnail: guild.iconURL({ extension: "png" }) ?? undefined,
+    });
+
     await webhookPrivate.send({
       avatarURL: "https://wouldyoubot.gg/Logo.png",
       username: "Would You",
-      embeds: [
-        new EmbedBuilder()
-          .setTitle("← Left Server")
-          .setColor("#f00704")
-          .setThumbnail(
-            guild.iconURL({
-              extension: "png",
-            }),
-          )
-          .addFields([
-            { name: "Name", value: guild.name, inline: false },
-            { name: "ID", value: guild.id, inline: false },
-            { name: "Users", value: guild.memberCount.toLocaleString(), inline: false },
-            { name: "Server Owner", value: guild.ownerId, inline: false },
-            ...(features ? [{ name: "Features", value: features, inline: false }] : []),
-          ])         
-      ],
+      ...v2(privateCard),
       allowedMentions: { parse: [] },
     });
 
@@ -71,19 +70,23 @@ const event: Event = {
         url: process.env.LOG_GUILDS as string,
       });
 
+      const logCard = panel({
+        description: `<:BadCheck:1025490660968628436> Left ${guild.name} ${features}. I'm now in ${serverCount} guilds.`,
+        color: Colors.red,
+        thumbnail:
+          guild.iconURL({ extension: "webp", size: 1024 }) ?? undefined,
+      });
+
       await webhookClient
         .send({
-          content: `<:BadCheck:1025490660968628436> Left ${guild.name} ${features}. I'm now in ${serverCount} guilds.`,
-          username: `${guild.name
+          ...v2(logCard),
+          username: guild.name
             .replace("Discord", "")
             .replace("discord", "")
             .replace("Everyone", "")
-            .replace("everyone", "")}`,
+            .replace("everyone", ""),
           avatarURL:
-            guild.iconURL({
-              extension: "webp",
-              size: 1024,
-            }) || undefined,
+            guild.iconURL({ extension: "webp", size: 1024 }) || undefined,
           allowedMentions: { parse: [] },
         })
         .catch((err) => captureException(err));

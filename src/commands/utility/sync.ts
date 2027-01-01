@@ -1,13 +1,12 @@
-import { captureException } from "@sentry/node";
 import {
   PermissionFlagsBits,
   type PermissionsBitField,
   SlashCommandBuilder,
-  EmbedBuilder,
 } from "discord.js";
 import { stripe } from "../../util/stripeHandler";
 import type { ChatInputCommand } from "../../interfaces";
-import { GuildModel } from "../../util/Models/guildModel";
+import { notice, v2 } from "../../util/Components";
+import { permissionErrorCard } from "../../util/Defaults/Components/SettingsCards";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -22,61 +21,55 @@ const command: ChatInputCommand = {
       fr: "Synchronise l'état de la prime des serveurs actuels",
       it: "Sincronizza lo stato attuale del permium dei server",
     }),
-  // TODO Add discord sub support
   execute: async (interaction, client, guildDb) => {
-    const perms = interaction.member?.permissions as Readonly<PermissionsBitField>;
+    const perms = interaction.member
+      ?.permissions as Readonly<PermissionsBitField>;
     const hasManage = perms.has(PermissionFlagsBits.ManageGuild);
-    const hasCustom = guildDb.customPerm && (interaction?.member?.roles as Readonly<any>).cache.has(guildDb.customPerm);
-    
+    const hasCustom =
+      guildDb.customPerm &&
+      (interaction?.member?.roles as Readonly<any>).cache.has(
+        guildDb.customPerm,
+      );
+
     if (guildDb.customPerm ? !(hasManage || hasCustom) : !hasManage) {
-        const errorembed = new EmbedBuilder()
-            .setColor("#F00505")
-            .setTitle("Error!")
-            .setDescription(
-                guildDb.customPerm
-                    ? client.translation.get(guildDb?.language, "Language.embed.errorRole", {
-                        role: `<@&${guildDb.customPerm}>`,
-                      })
-                    : client.translation.get(guildDb?.language, "Language.embed.error"),
-            );
-    
-        return interaction.reply({ embeds: [errorembed], ephemeral: true })
-            .catch((err) => captureException(err));
+      await interaction.reply(v2(permissionErrorCard(client, guildDb), true));
+      return;
     }
-    
+
     const subscription = await stripe.subscriptions.search({
       query: `metadata['serverId']:'${interaction.guildId}'`,
     });
 
-    if (
-      !subscription?.data[0]?.current_period_end ||
-      subscription?.data[0]?.current_period_end < ~~(Date.now() / 1000)
-    ) {
-      return interaction.reply({
-        content: "You currently don't have any active subscriptions to sync!",
-        ephemeral: true,
-      });
+    const currentPeriodEnd =
+      subscription?.data[0]?.items?.data[0]?.current_period_end;
+
+    if (!currentPeriodEnd || currentPeriodEnd < ~~(Date.now() / 1000)) {
+      return interaction.reply(
+        v2(
+          notice(
+            "You currently don't have any active subscriptions to sync!",
+            "warning",
+          ),
+          true,
+        ),
+      );
     }
 
-    await GuildModel.findOneAndUpdate(
-      { guildID: interaction.guildId },
-      {
-        premiumUser: subscription?.data[0]?.metadata.userId,
-        premium: 1,
-        premiumExpiration: new Date(
-          subscription.data[0].current_period_end * 1000,
-        ),
-      },
-    );
+    await client.database.updateGuild(interaction.guildId as string, {
+      premiumUser: subscription?.data[0]?.metadata.userId,
+      premium: 1,
+      premiumExpiration: new Date(currentPeriodEnd * 1000),
+    });
 
-    await interaction
-      .reply({
-        content: "Successfully synced your premium subscription data!",
-        ephemeral: true,
-      })
-      .catch((err) => {
-        captureException(err);
-      });
+    await interaction.reply(
+      v2(
+        notice(
+          "Successfully synced your premium subscription data!",
+          "success",
+        ),
+        true,
+      ),
+    );
   },
 };
 

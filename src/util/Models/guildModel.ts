@@ -55,6 +55,7 @@ export interface IGuildModel {
   }>;
   debugMode: boolean;
   classicMode: boolean;
+  wyrSplit: boolean;
   autoPin: boolean;
   premium: number;
   pending: boolean;
@@ -244,6 +245,10 @@ const guildProfileSchema = new Schema<IGuildModel>(
       default: false,
     },
     classicMode: {
+      type: Boolean,
+      default: false,
+    },
+    wyrSplit: {
       type: Boolean,
       default: false,
     },

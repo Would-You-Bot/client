@@ -26,7 +26,7 @@ export function generateWYR(
     it_IT: "Preferiresti",
   };
 
-  const guildLanguage = guilddb.language as string;
+  const guildLanguage = wyrRegexes[guilddb.language] ? guilddb.language : "en_EN";
   const wyrRegexPattern = wyrRegexes[guildLanguage];
   const responsePhrase = wyrMap[guildLanguage];
 
@@ -67,7 +67,9 @@ export function generateWWYD(
     it_IT: "Cosa faresti",
   };
 
-  const guildLanguage = guilddb.language as string;
+  const guildLanguage = languageRegex[guilddb.language]
+    ? guilddb.language
+    : "en_EN";
   const languageRegexPattern = languageRegex[guildLanguage];
   const responsePhrase = languageMap[guildLanguage];
   if (languageRegexPattern.test(text.toLowerCase())) {
@@ -107,7 +109,9 @@ export function generateNHIE(
     it_IT: "Non ho mai",
   };
 
-  const guildLanguage = guilddb.language as string;
+  const guildLanguage = nhieRegexes[guilddb.language]
+    ? guilddb.language
+    : "en_EN";
   const nhieRegexPattern = nhieRegexes[guildLanguage];
   const responsePhrase = nhieMap[guildLanguage];
 

@@ -80,8 +80,13 @@ export default class TranslationHandler {
    * @private
    */
   getLanguage(language: string): object {
-    if (!this.checkRegex(language)) return this.translations.en_EN;
-    return this.translations[language];
+    if (
+      language &&
+      Object.prototype.hasOwnProperty.call(this.translations, language)
+    ) {
+      return this.translations[language];
+    }
+    return this.translations.en_EN;
   }
 
   /**
@@ -133,50 +138,34 @@ export default class TranslationHandler {
       language ?? "en_EN",
     );
     const pathSegments = translationPath.split(".");
-    let currentTranslation = null;
+    let currentTranslation: any = languageData;
 
-    if (pathSegments.length > 0) {
-      for (const segment of pathSegments) {
-        try {
-          if (currentTranslation) {
-            if (!currentTranslation.hasOwnProperty(segment)) break;
-            currentTranslation = currentTranslation[segment];
-          } else {
-            if (!languageData.hasOwnProperty(segment)) break;
-            currentTranslation = languageData[segment];
-          }
-        } catch (err) {
-          captureException(err);
-          break;
-        }
+    if (pathSegments.length === 0) return translationPath;
+
+    for (const segment of pathSegments) {
+      if (
+        currentTranslation == null ||
+        typeof currentTranslation !== "object" ||
+        !Object.prototype.hasOwnProperty.call(currentTranslation, segment)
+      ) {
+        currentTranslation = null;
+        break;
       }
-    } else if ((language ?? "en_EN") !== "en_EN") {
-      return this.get("en_EN", translationPath, placeholders);
-    } else {
-      return translationPath;
+      currentTranslation = currentTranslation[segment];
     }
 
-    if (!currentTranslation) {
+    if (typeof currentTranslation !== "string") {
       if ((language ?? "en_EN") !== "en_EN") {
-        // Check if "en_EN" also doesn't have the translation
         const enTranslation = this.get("en_EN", translationPath, placeholders);
-        if (enTranslation === translationPath) {
-          // If "en_EN" also doesn't have the translation, return the path
-          return translationPath;
-        }
-        // If "en_EN" has the translation, return it
+        if (enTranslation === translationPath) return translationPath;
         return enTranslation;
       }
       return translationPath;
     }
 
-    if (placeholders) {
-      return currentTranslation.replace(
-        /{(\w+)}/g,
-        (match: string, key: string) => placeholders[key] ?? match,
-      );
-    }
-
-    return currentTranslation;
+    return currentTranslation.replace(
+      /{(\w+)}/g,
+      (match: string, key: string) => placeholders[key] ?? match,
+    );
   }
 }

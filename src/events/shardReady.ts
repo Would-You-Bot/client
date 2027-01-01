@@ -14,7 +14,7 @@ const event: Event = {
       .findOneAndUpdate(
         { shard: id },
         { shard: id, cluster: client.cluster.id, pid: process.pid },
-        { upsert: true, new: true, setDefaultsOnInsert: true },
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
       )
       .catch((err: string) => captureException(err));
 

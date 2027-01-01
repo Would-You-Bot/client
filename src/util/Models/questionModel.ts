@@ -24,6 +24,8 @@ const questionModelSchema = new Schema({
   },
 });
 
+questionModelSchema.index({ id: 1 });
+
 const createModel = (modelName: string, schema: Schema) => {
   return model<IQuestionModel>(modelName, schema);
 };

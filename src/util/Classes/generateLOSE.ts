@@ -47,57 +47,48 @@ export default class LOSE {
    */
 
   async build(score: number, client: WouldYou) {
-    const user = await UserModel.findOne({
-      userID: this.game.creator,
-    });
     const guild = await client.database.getGuild(this.game.guild);
 
-    if (user && score > user.higherlower.highscore) {
-      user.higherlower.highscore = score;
-      await user.save();
+    if (score > 0) {
+      await UserModel.updateOne(
+        { userID: this.game.creator },
+        {
+          $max: { "higherlower.highscore": score },
+          $setOnInsert: { userID: this.game.creator },
+        },
+        { upsert: true, setDefaultsOnInsert: true },
+      );
     }
 
     if (guild) {
-      if (!guild?.gameScores.find((e: any) => e.userID === this.game.creator)) {
-        guild?.gameScores.push({
+      const existingScore = guild.gameScores.find(
+        (e: any) => e.userID === this.game.creator,
+      );
+
+      if (!existingScore) {
+        guild.gameScores.push({
           userID: this.game.creator,
           higherlower: score,
         });
 
-        await client.database.updateGuild(
-          this.game.guild || "",
-          {
-            ...guild,
-            gameScores: guild?.gameScores,
-          },
-          true,
-        );
-      } else if (
-        score >
-        guild?.gameScores.find((e: any) => e.userID === this.game.creator)
-          ?.higherlower!
-      ) {
-        guild.gameScores = (guild.gameScores || []).filter(
-          (gameScore: { userID: string }) =>
-            gameScore.userID !== this.game.creator,
-        );
-
+        await client.database.updateGuild(this.game.guild || "", {
+          gameScores: guild.gameScores,
+        });
+      } else if (score > existingScore.higherlower) {
         guild.gameScores = [
-          ...(guild.gameScores || []),
+          ...guild.gameScores.filter(
+            (gameScore: { userID: string }) =>
+              gameScore.userID !== this.game.creator,
+          ),
           {
             userID: this.game.creator,
             higherlower: score,
           },
         ];
 
-        await client.database.updateGuild(
-          this.game.guild || "",
-          {
-            ...guild,
-            gameScores: guild?.gameScores,
-          },
-          true,
-        );
+        await client.database.updateGuild(this.game.guild || "", {
+          gameScores: guild.gameScores,
+        });
       }
     }
 

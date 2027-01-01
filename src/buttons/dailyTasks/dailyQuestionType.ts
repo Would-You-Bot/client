@@ -5,12 +5,23 @@ import {
   StringSelectMenuOptionBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { v2 } from "../../util/Components";
+import { promptCard } from "../../util/Defaults/Components/SettingsCards";
+
+const types = [
+  { label: "Would You Rather", value: "wyrModel" },
+  { label: "What Would You Do", value: "wwydModel" },
+  { label: "Never Have I Ever", value: "nhieModel" },
+  { label: "Truth", value: "truthModel" },
+  { label: "Dare", value: "dareModel" },
+  { label: "Topics", value: "topicModel" },
+];
 
 const button: Button = {
   name: "dailyQuestionType",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const inter =
+    const row =
       new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
         new StringSelectMenuBuilder()
           .setCustomId("selectMenuQuestionType")
@@ -18,44 +29,26 @@ const button: Button = {
           .setMinValues(1)
           .setMaxValues(5)
           .addOptions(
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`Would You Rather`)
-              .setDefault(guildDb.dailyQuestionType.includes("wyrModel"))
-              .setValue("wyrModel"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`What Would You Do`)
-              .setDefault(guildDb.dailyQuestionType.includes("wwydModel"))
-              .setValue("wwydModel"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`Never Have I Ever`)
-              .setDefault(guildDb.dailyQuestionType.includes("nhieModel"))
-              .setValue("nhieModel"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`Truth`)
-              .setDefault(guildDb.dailyQuestionType.includes("truthModel"))
-              .setValue("truthModel"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`Dare`)
-              .setDefault(guildDb.dailyQuestionType.includes("dareModel"))
-              .setValue("dareModel"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(`Topics`)
-              .setDefault(guildDb.dailyQuestionType.includes("topicModel"))
-              .setValue("topicModel")
-          )
+            types.map((type) =>
+              new StringSelectMenuOptionBuilder()
+                .setLabel(type.label)
+                .setDefault(guildDb.dailyQuestionType.includes(type.value))
+                .setValue(type.value),
+            ),
+          ),
       );
 
-    interaction.update({
-      embeds: [],
-      content: client.translation.get(
-        guildDb?.language,
-        "Settings.dailyQuestionType"
+    await interaction.update(
+      v2(
+        promptCard(
+          client.translation.get(
+            guildDb?.language,
+            "Settings.dailyQuestionType",
+          ),
+          [row],
+        ),
       ),
-      components: [inter],
-      options: {
-        ephemeral: true,
-      },
-    });
+    );
   },
 };
 

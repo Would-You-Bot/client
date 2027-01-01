@@ -5,23 +5,30 @@ import {
   type MessageActionRowComponentBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { notice, v2 } from "../../util/Components";
+import { promptCard } from "../../util/Defaults/Components/SettingsCards";
 
 const button: Button = {
   name: "replayChannels",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
     if (guildDb.replayChannels.length >= 15) {
-      interaction.reply({
-        content: client.translation.get(
-          guildDb?.language,
-          "Settings.replayChannelLimit",
+      await interaction.reply(
+        v2(
+          notice(
+            client.translation.get(
+              guildDb?.language,
+              "Settings.replayChannelLimit",
+            ),
+            "warning",
+          ),
+          true,
         ),
-        ephemeral: true,
-      });
+      );
       return;
     }
 
-    const inter =
+    const row =
       new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
         new ChannelSelectMenuBuilder()
           .setCustomId("selectMenuReplay")
@@ -29,17 +36,14 @@ const button: Button = {
           .addChannelTypes(ChannelType.GuildText),
       );
 
-    interaction.update({
-      embeds: [],
-      content: client.translation.get(
-        guildDb?.language,
-        "Settings.replayChannel",
+    await interaction.update(
+      v2(
+        promptCard(
+          client.translation.get(guildDb?.language, "Settings.replayChannel"),
+          [row],
+        ),
       ),
-      components: [inter],
-      options: {
-        ephemeral: true,
-      },
-    });
+    );
   },
 };
 

@@ -4,12 +4,14 @@ import {
   StringSelectMenuBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { v2 } from "../../util/Components";
+import { promptCard } from "../../util/Defaults/Components/SettingsCards";
 
 const button: Button = {
   name: "welcomeType",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const inter =
+    const row =
       new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
         new StringSelectMenuBuilder()
           .setCustomId("selectMenuWelcomeType")
@@ -34,17 +36,14 @@ const button: Button = {
           ]),
       );
 
-    interaction.update({
-      embeds: [],
-      content: client.translation.get(
-        guildDb?.language,
-        "Settings.welcomeType",
+    await interaction.update(
+      v2(
+        promptCard(
+          client.translation.get(guildDb?.language, "Settings.welcomeType"),
+          [row],
+        ),
       ),
-      components: [inter],
-      options: {
-        ephemeral: true,
-      },
-    });
+    );
   },
 };
 

@@ -1,7 +1,7 @@
 import { Schema, model } from "mongoose";
 
 export interface IUserModel {
-  userID: { type: string; required: true };
+  userID: string;
   votePrivacy: boolean;
   language: string;
   wouldyourather: {
@@ -122,5 +122,7 @@ const userModelSchema = new Schema(
   },
   { timestamps: true },
 );
+
+userModelSchema.index({ "higherlower.highscore": -1 });
 
 export const UserModel = model<IUserModel>("userModel", userModelSchema);

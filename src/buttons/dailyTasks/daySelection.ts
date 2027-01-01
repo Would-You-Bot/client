@@ -5,12 +5,24 @@ import {
   StringSelectMenuOptionBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { v2 } from "../../util/Components";
+import { promptCard } from "../../util/Defaults/Components/SettingsCards";
+
+const days = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+];
 
 const button: Button = {
   name: "daySelection",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const inter =
+    const row =
       new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
         new StringSelectMenuBuilder()
           .setCustomId("selectMenuDays")
@@ -18,83 +30,28 @@ const button: Button = {
           .setMinValues(0)
           .setMaxValues(6)
           .addOptions(
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.monday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(0))
-              .setValue("0"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.tuesday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(1))
-              .setValue("1"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.wednesday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(2))
-              .setValue("2"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.thursday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(3))
-              .setValue("3"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.friday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(4))
-              .setValue("4"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.saturday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(5))
-              .setValue("5"),
-            new StringSelectMenuOptionBuilder()
-              .setLabel(
-                client.translation.get(
-                  guildDb?.language,
-                  "Settings.select.sunday",
-                ),
-              )
-              .setDefault(guildDb.excludedDays.includes(6))
-              .setValue("6"),
+            days.map((day, index) =>
+              new StringSelectMenuOptionBuilder()
+                .setLabel(
+                  client.translation.get(
+                    guildDb?.language,
+                    `Settings.select.${day}`,
+                  ),
+                )
+                .setDefault(guildDb.excludedDays.includes(index))
+                .setValue(String(index)),
+            ),
           ),
       );
 
-    interaction.update({
-      embeds: [],
-      content: client.translation.get(
-        guildDb?.language,
-        "Settings.daysSelection",
+    await interaction.update(
+      v2(
+        promptCard(
+          client.translation.get(guildDb?.language, "Settings.daysSelection"),
+          [row],
+        ),
       ),
-      components: [inter],
-      options: {
-        ephemeral: true,
-      },
-    });
+    );
   },
 };
 

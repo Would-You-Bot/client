@@ -1,12 +1,12 @@
-import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
   ButtonBuilder,
-  EmbedBuilder,
+  ButtonStyle,
   type MessageActionRowComponentBuilder,
   SlashCommandBuilder,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, panel, v2 } from "../../util/Components";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -24,33 +24,29 @@ const command: ChatInputCommand = {
     }),
 
   execute: async (interaction, client, guildDb) => {
-    const { topgg } = client.config.emojis.vote
-    
-    const voteEmbed = new EmbedBuilder()
-      .setAuthor({
-        name: client.translation.get(guildDb?.language, "Vote.embed.name"),
-        iconURL: `https://cdn.discordapp.com/emojis/${topgg}.webp?size=512&quality=lossless`,
-      })
-      .setColor("#FF3366")
-      .setDescription(client.translation.get(guildDb?.language, "Vote.embed.description"),)
+    const { topgg } = client.config.emojis.vote;
 
-    const button =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setLabel(client.translation.get(guildDb?.language, "Vote.button.label"),)
-          .setStyle(5)
-          .setEmoji(topgg)
-          .setURL("https://top.gg/bot/981649513427111957/vote/"),
-      );
-    await interaction
-      .reply({
-        embeds: [voteEmbed],
-        components: [button],
-        ephemeral: true,
-      })
-      .catch((err) => {
-        captureException(err);
-      });
+    const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+      new ButtonBuilder()
+        .setLabel(
+          client.translation.get(guildDb?.language, "Vote.button.label"),
+        )
+        .setStyle(ButtonStyle.Link)
+        .setEmoji(topgg)
+        .setURL("https://top.gg/bot/981649513427111957/vote/"),
+    );
+
+    const card = panel({
+      title: client.translation.get(guildDb?.language, "Vote.embed.name"),
+      description: client.translation.get(
+        guildDb?.language,
+        "Vote.embed.description",
+      ),
+      color: Colors.pink,
+      rows: [row],
+    });
+
+    await interaction.reply(v2(card, true));
   },
 };
 

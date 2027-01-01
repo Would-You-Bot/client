@@ -26,11 +26,11 @@ if (botId !== "981649513427111957" || process.env.STATUS === "DEVELOPMENT") {
   );
 }
 
-if (process.env.SENTRY_DSN) {
-  init({
-    dsn: process.env.SENTRY_DSN,
-  });
-}
+// if (process.env.SENTRY_DSN) {
+//   init({
+//     dsn: process.env.SENTRY_DSN,
+//   });
+// }
 
 global.wouldYouDevs = [
   "347077478726238228", // Dominik

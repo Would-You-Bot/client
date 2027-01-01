@@ -31,6 +31,7 @@ export default class Voting {
     channelId,
     op_one,
     op_two,
+    question,
   }: {
     guildId: string | null;
     type: string;
@@ -38,6 +39,7 @@ export default class Voting {
     channelId: string;
     op_one: string[];
     op_two: string[];
+    question?: string | null;
   }) {
     const id = uuidv4();
 
@@ -49,6 +51,7 @@ export default class Voting {
           channel: channelId,
           type: type,
           until: until,
+          question: question ?? null,
         },
         $setOnInsert: {
           votes: {
@@ -59,7 +62,7 @@ export default class Voting {
       },
       {
         upsert: true,
-        new: true,
+        returnDocument: "after",
         runValidators: true,
       },
     );
@@ -74,17 +77,16 @@ export default class Voting {
     channelId: string,
     until: Date,
     type: string,
+    question?: string,
     op_one?: string[],
     op_tow?: string[],
   ) {
-    if (guildId !== null && typeof guildId === "string")
-      this.client.database.getGuild(String(guildId));
-
     const voteId = await this.saveVoting({
       guildId,
       channelId,
       until,
       type,
+      question,
       op_one: op_one ? op_one : [],
       op_two: op_tow ? op_tow : [],
     });
@@ -96,7 +98,7 @@ export default class Voting {
           new ButtonBuilder()
             .setCustomId(`result_${voteId}`)
             .setLabel("Results")
-            .setDisabled(true)
+            .setEmoji("📊")
             .setStyle(ButtonStyle.Secondary),
           new ButtonBuilder()
             .setCustomId(`voting_${voteId}_${type}_0`)
@@ -113,7 +115,7 @@ export default class Voting {
           new ButtonBuilder()
             .setCustomId(`result_${voteId}`)
             .setLabel("Results")
-            .setDisabled(false)
+            .setEmoji("📊")
             .setStyle(ButtonStyle.Secondary),
           new ButtonBuilder()
             .setCustomId(`voting_${voteId}_${type}_0`)
@@ -171,8 +173,6 @@ export default class Voting {
   async getRawVotingResults(id: string) {
     const vote = await this.getVoting(id);
     if (!vote) return false;
-    if (vote.guildId !== null && typeof vote.guildId === "string")
-      this.client.database.getGuild(String(vote.guildId));
 
     const all_votes = Number(
       vote.votes.op_one?.length + vote.votes.op_two?.length,
@@ -182,18 +182,19 @@ export default class Voting {
 
     return {
       votes: vote.votes,
+      type: vote.type,
       all_votes,
       option_1,
       option_2,
     };
   }
 
-  async getVotingResults(id: string) {
+  async getVotingResults(
+    id: string,
+    getLabels?: (type: string) => { op_one: string; op_two: string },
+  ) {
     const vote = await this.getVoting(id);
     if (!vote) return false;
-
-    if (vote.guildId !== null && typeof vote.guildId === "string")
-      this.client.database.getGuild(String(vote.guildId));
 
     const all_votes = Number(
       vote.votes.op_one?.length + vote.votes.op_two?.length,
@@ -210,9 +211,12 @@ export default class Voting {
       Number(all_votes > 0 ? vote.votes[e].length : 1),
     );
 
-    const chartLabels = Object.keys(vote.votes).map((e) =>
-      vote.type === "neverhaveiever" ? numbers[e] : phrases[e],
-    );
+    const localizedLabels = getLabels?.(vote.type);
+    const chartLabels = localizedLabels
+      ? [localizedLabels.op_one, localizedLabels.op_two]
+      : Object.keys(vote.votes).map((e) =>
+          vote.type === "neverhaveiever" ? numbers[e] : phrases[e],
+        );
 
     chart.setConfig({
       type: "outlabeledPie",
@@ -244,6 +248,8 @@ export default class Voting {
 
     return {
       votes: vote.votes,
+      type: vote.type,
+      question: vote.question ?? null,
       all_votes,
       option_1,
       option_2,

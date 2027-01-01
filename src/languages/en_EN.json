@@ -120,7 +120,20 @@
         "descCatTRUTH": "**Category**: Truth",
         "descCatDARE": "**Category**: Dare",
         "descCatWWYD": "**Category**: What Would You Do",
-        "descCatTOPIC": "**Category**: Topic"
+        "descCatTOPIC": "**Category**: Topic",
+        "catNHIE": "Never Have I Ever",
+        "catWYR": "Would You Rather",
+        "catTRUTH": "Truth",
+        "catDARE": "Dare",
+        "catWWYD": "What Would You Do",
+        "catTOPIC": "Topic",
+        "all": "All Categories",
+        "selectPlaceholder": "Select a category",
+        "page": "Page {current} / {total}",
+        "first": "First",
+        "previous": "Previous",
+        "next": "Next",
+        "last": "Last"
       }
     }
   },
@@ -247,6 +260,7 @@
     "welcomeTestSuccess": "This is a test message of what welcome messages look like.",
     "premium": "To access this feature you will need to subscribe to [Would You Premium](https://wouldyoubot.gg/premium)",
     "invalidLink": "Please provide a valid PNG, JPG (JPEG), WEBP or GIF Discord attachment to set as the bot's avatar.",
+    "filter": "That username is not allowed. Please choose a different username.",
     "daysSelection": "Select every day you **don't** want daily messages to be on.",
     "customPerm": "Select a role that will be used for adding custom questions.",
     "embed": {
@@ -300,6 +314,7 @@
       "username": "<:crown:1256988872160710808> **QOTD Username**",
       "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
       "classicMode": "**Classic Mode**",
+      "wyrSplit": "**Split Would You Rather**:",
       "customPerm": "**Custom Permission Role**",
       "noChannel": "No specific channel settings",
       "globalType": "**Global Question Type**:",
@@ -362,6 +377,7 @@
       "avatar": "Set Avatar",
       "name": "Set Username",
       "classicMode": "Toggle Classic Mode",
+      "wyrSplit": "Toggle Split Display",
       "globalType": "Set Global Question Type",
       "channelType": "Configure Per-Channel Types",
       "setGlobal": "Click on the type you want to set globally.",
@@ -381,6 +397,139 @@
       "friday": "Friday",
       "saturday": "Saturday",
       "sunday": "Sunday"
+    },
+    "components": {
+      "nav": {
+        "settings": "Settings",
+        "daily": "Daily Messages",
+        "dailyDesc": "Channel, schedule, and toggles",
+        "buttons": "Button Cooldowns",
+        "buttonsDesc": "Replay cooldowns",
+        "commands": "Command Cooldowns",
+        "commandsDesc": "Command cooldowns",
+        "questions": "Question Types",
+        "questionsDesc": "Global and per-channel types",
+        "welcome": "Welcome",
+        "welcomeDesc": "Welcome messages and embeds",
+        "utility": "Utility",
+        "utilityDesc": "Permissions, webhook, classic mode"
+      },
+      "common": {
+        "quickActions": "Quick actions",
+        "quickEdit": "Quick Edit",
+        "quickEditDesc": "Edit daily messages in one form",
+        "overview": "Overview",
+        "actions": "Actions",
+        "removeField": "Remove field",
+        "daysAll": "all"
+      },
+      "daily": {
+        "overviewDesc": "Current daily message settings",
+        "channelType": "Channel & Type",
+        "channelTypeDesc": "Where and what to post",
+        "schedule": "Schedule",
+        "scheduleDesc": "{timezone} • {interval} • Days: {days}",
+        "toggles": "Toggles",
+        "togglesDesc": "Threads, auto pin, and daily messages"
+      },
+      "commands": {
+        "overviewDesc": "Current command cooldown settings",
+        "options": "Cooldown Options",
+        "optionsDesc": "Scope, type, and duration"
+      },
+      "replay": {
+        "overviewDesc": "Current replay cooldown settings"
+      },
+      "utility": {
+        "overviewDesc": "Current utility settings",
+        "permissions": "Permissions",
+        "permissionsDesc": "Role that can manage custom questions",
+        "webhook": "QOTD Webhook",
+        "webhookDesc": "Custom username and avatar",
+        "classic": "Classic Mode",
+        "classicDesc": "Use reactions instead of buttons"
+      },
+      "questions": {
+        "overviewDesc": "Current question type settings",
+        "global": "Global Type",
+        "globalDesc": "Type used by default",
+        "perChannel": "Per-Channel Types",
+        "perChannelDesc": "Override the question type in a channel",
+        "rather": "Would You Rather Display",
+        "ratherDesc": "Show the two choices on separate numbered lines",
+        "ratherExperimental": "⚠️ Experimental: this feature may not work 100% of the time."
+      },
+      "welcome": {
+        "overviewDesc": "Current welcome settings",
+        "delivery": "Delivery",
+        "deliveryDesc": "Enable welcomes, pings, and channel",
+        "message": "Message & Embed",
+        "messageDesc": "Welcome message, embed, and placeholders"
+      },
+      "welcomeEmbed": {
+        "currentValues": "Current Values",
+        "currentValuesDesc": "Live preview of the welcome embed",
+        "content": "Content",
+        "contentDesc": "Title, description, and message content",
+        "authorFooter": "Author & Footer",
+        "authorFooterDesc": "Author fields and footer",
+        "mediaStyle": "Media & Style",
+        "mediaStyleDesc": "Thumbnail, image, color, and timestamp",
+        "options": "Embed Options",
+        "optionsDesc": "Enable or disable the embed",
+        "removeFields": "Remove Fields",
+        "removeFieldsDesc": "Clear saved embed fields",
+        "quickEditTitle": "Welcome Embed Options",
+        "colorTitle": "Set Embed Color",
+        "colorLabel": "Embed Color",
+        "colorDesc": "Pick a color for the welcome embed",
+        "timestamp": "Include timestamp",
+        "timestampDesc": "Show the current time on the embed",
+        "enable": "Enable embed",
+        "enableDesc": "Send welcomes as an embed",
+        "clearFields": "Clear fields",
+        "clearFieldsDesc": "Fields to remove from the embed"
+      },
+      "dailyModal": {
+        "title": "Daily Message Options",
+        "thread": "Thread",
+        "threadDesc": "Post daily messages in a thread",
+        "message": "Daily message",
+        "messageDesc": "Enable daily messages",
+        "autoPin": "Auto pin",
+        "autoPinDesc": "Pin the daily message",
+        "questionTypes": "Question types",
+        "questionTypesDesc": "Types sent in daily messages",
+        "excludedDays": "Excluded days",
+        "excludedDaysDesc": "Days without daily messages"
+      },
+      "questionTypes": {
+        "wyr": "Would You Rather",
+        "wwyd": "What Would You Do",
+        "nhie": "Never Have I Ever",
+        "truth": "Truth",
+        "dare": "Dare",
+        "topics": "Topics"
+      },
+      "roleActions": {
+        "removeDailyRole": "Remove Daily Role",
+        "removeCustomPerm": "Remove Custom Permission Role"
+      },
+      "placeholders": {
+        "user": "User",
+        "userDesc": "Member placeholders",
+        "server": "Server",
+        "serverDesc": "Server placeholders",
+        "message": "Message",
+        "messageDesc": "Message placeholders"
+      },
+      "help": {
+        "links": "Links",
+        "website": "Website",
+        "support": "Support Server",
+        "vote": "Vote",
+        "premium": "Premium"
+      }
     }
   },
   "Debug": {
@@ -417,7 +566,31 @@
     "No": "No",
     "Vote": "Vote: ",
     "VotingResults": "Voting Results",
-    "VotingResultsError": "Unable to fetch results."
+    "VotingResultsError": "Unable to fetch results.",
+    "Results": {
+      "title": "Voting Results",
+      "overview": "Overview",
+      "selectPlaceholder": "Choose what to view",
+      "totalVotes": "Total votes: {count}",
+      "noVotes": "No votes have been cast yet.",
+      "option1": "Option 1",
+      "option2": "Option 2",
+      "have": "Have",
+      "haveNot": "Have not",
+      "vote": "vote",
+      "votes": "votes",
+      "leading": "Leading: {option}",
+      "tie": "It's a tie!",
+      "refresh": "Refresh",
+      "first": "First",
+      "previous": "Previous",
+      "next": "Next",
+      "last": "Last",
+      "page": "Page {current} / {total}",
+      "noVoters": "No one has voted for this option yet.",
+      "anonymous": "Anonymous",
+      "youVoted": "You voted for **{option}**."
+    }
   },
   "HigherLower": {
     "description": "Do you think that **[{keyword}]({source})** has higher or lower searches than **[{history}]({source2})**?",
@@ -439,5 +612,12 @@
     "tier1": "Premium",
     "tier2": "Premium + AI",
     "tier3": "Partner"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "An error occurred while running this action.",
+    "details": "Error details",
+    "footer": "Would You • Error logged",
+    "timeout": "You did not respond in time. Please try again."
   }
 }

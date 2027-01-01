@@ -1,83 +1,71 @@
-import { ButtonStyle, ColorResolvable } from "discord.js";
 import type { Button } from "../../../interfaces";
-import { Modal, type ModalData } from "../../../util/modalHandler";
+import { Colors, notice, v2 } from "../../../util/Components";
 import { welcomeEmbed } from "../../../util/Models/zod/welcomeEmbed";
+import { Modal, type ModalData } from "../../../util/modalHandler";
 import {
-  embed,
-  Button1,
-  Button2,
-  Button3,
-  Button4,
-  SelectMenu,
+  syncWelcomeEmbedPreview,
+  welcomeEmbedPayload,
 } from "../welcomeEmbedEdit";
+
+function defaultColor(value: unknown) {
+  const hex = typeof value === "string" ? value.trim() : "";
+  if (/^#[0-9a-f]{6}$/i.test(hex)) return Number.parseInt(hex.slice(1), 16);
+  return Colors.brand;
+}
+
 const button: Button = {
   name: "welcomeEmbedColor",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
+    const t = (key: string) =>
+      client.translation.get(guildDb?.language, key);
+
     const { data } = await new Modal({
-      title: "Set Embed Color",
-      customId: `WelcomeEmbedEdit-${Math.floor(Math.random() * (1000000 - 1 + 1)) + 1}`,
+      title: t("Settings.components.welcomeEmbed.colorTitle"),
+      customId: `WelcomeEmbedEdit-${Math.floor(Math.random() * 1000000) + 1}`,
       fields: [
         {
-          customId: "input",
-          style: "line",
-          label: "What should the embed color be?",
+          customId: "color",
+          type: "color",
+          label: t("Settings.components.welcomeEmbed.colorLabel"),
+          description: t("Settings.components.welcomeEmbed.colorDesc"),
           required: true,
-          placeholder: "#19CC9C",
+          defaultColor: defaultColor(guildDb.welcomeEmbedColor),
         },
       ],
     } as ModalData).getData(interaction);
 
-    const value = data?.fieldValues[0].value;
+    if (!data) return;
+    const picked = data.values.color;
+    const value =
+      typeof picked === "number"
+        ? `#${picked.toString(16).padStart(6, "0")}`
+        : guildDb.welcomeEmbedColor || "#ffffff";
 
-    const schema = welcomeEmbed({ guildDb: guildDb, color: value });
-
+    const schema = welcomeEmbed({ guildDb, color: value });
     if (
       guildDb.welcomeEmbed &&
       schema.error &&
-      schema?.error?.errors.length! > 0
+      schema.error.issues.length > 0
     ) {
-      const errors = schema?.error?.errors;
-      await (data?.modal as any).reply({
-        content: errors?.map((err) => `${err.path}: ${err.message}`).join("\n"),
-        ephemeral: true,
-      });
+      const errors = schema.error.issues
+        .map((err) => `${err.path}: ${err.message}`)
+        .join("\n");
+      await (data.modal as any).reply(v2(notice(errors, "danger"), true));
       return;
     }
 
-    const welcome = embed({
-      client: client,
-      guildDb: guildDb,
-      color: value as ColorResolvable,
-    });
-    const welcomeButtons = Button1({ client: client, guildDb: guildDb });
-    const welcomeButtons2 = Button2({ client: client, guildDb: guildDb });
-    const welcomeButtons3 = Button3({
-      client: client,
-      guildDb: guildDb,
-      color: ButtonStyle.Success,
-    });
-    const welcomeButtons4 = Button4({ client: client, guildDb: guildDb });
-    const welcomeButtons5 = SelectMenu(client, guildDb);
-
+    const overrides = { welcomeEmbedColor: value };
+    await (data.modal as any).deferUpdate();
     await client.database.updateGuild(interaction.guild?.id || "", {
       ...guildDb,
-      welcomeEmbedColor: value,
+      ...overrides,
     });
 
-    await (data?.modal as any).update({
-      embeds: [welcome],
-      components: [
-        welcomeButtons,
-        welcomeButtons2,
-        welcomeButtons3,
-        welcomeButtons4,
-        welcomeButtons5,
-      ],
-      options: {
-        ephemeral: true,
-      },
-    });
+    await (data.modal as any).editReply(
+      welcomeEmbedPayload(client, guildDb, overrides),
+    );
+    await syncWelcomeEmbedPreview(client, data.modal, guildDb, overrides);
   },
 };
 

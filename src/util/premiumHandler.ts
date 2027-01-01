@@ -1,26 +1,33 @@
-import type { Model } from "mongoose";
-import { GuildModel, type IGuildModel } from "./Models/guildModel";
 import type WouldYou from "./wouldYou";
 
 export default class PremiumHandler {
-  private guildModel: Model<IGuildModel>;
   private client: WouldYou;
   constructor(client: WouldYou) {
     this.client = client;
-    this.guildModel = GuildModel;
   }
 
   async check(guildId: string | null) {
-    const guild = await GuildModel.findOne({ guildID: guildId });
+    if (!guildId) {
+      return {
+        result: false,
+        type: ":x:",
+        rawType: 0,
+        expiration: null,
+        user: null,
+      };
+    }
 
-    if (
-      guild?.premiumExpiration &&
-      guild?.premiumExpiration.getTime() < Date.now()
-    ) {
-      guild.premium = 0;
-      guild.premiumExpiration = null;
-      guild.premiumUser = null;
-      await guild.save();
+    const guild = await this.client.database.getGuild(guildId, false);
+    const expiration = guild?.premiumExpiration
+      ? new Date(guild.premiumExpiration)
+      : null;
+
+    if (expiration && expiration.getTime() < Date.now()) {
+      await this.client.database.updateGuild(guildId, {
+        premium: 0,
+        premiumExpiration: null,
+        premiumUser: null,
+      });
 
       return {
         result: false,
@@ -35,11 +42,11 @@ export default class PremiumHandler {
       return {
         result: true,
         type: this.client.translation.get(
-          guildId!,
+          guild?.language ?? "en_EN",
           `Premium.tier${guild?.premium}`,
         ),
         rawType: guild?.premium,
-        expiration: guild?.premiumExpiration,
+        expiration,
         user: guild?.premiumUser,
       };
 
@@ -47,7 +54,7 @@ export default class PremiumHandler {
       result: false,
       type: ":x:",
       rawType: 0,
-      expiration: guild?.premiumExpiration,
+      expiration,
       user: guild?.premiumUser,
     };
   }

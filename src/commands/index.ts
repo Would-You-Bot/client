@@ -5,91 +5,97 @@ import type {
   Interaction,
 } from "discord.js";
 import type { Event } from "../interfaces";
+import { Colors, notice, panel, v2 } from "../util/Components";
+import { reportError } from "../util/errorHandler";
 import type { IGuildModel } from "../util/Models/guildModel";
 import { UserModel } from "../util/Models/userModel";
 import type WouldYou from "../util/wouldYou";
 
+const statsMap: Record<string, string> = {
+  wouldyourather: "wouldyourather.used.command",
+  neverhaveiever: "neverhaveiever.used.command",
+  higherlower: "higherlower.used.command",
+  wwyd: "whatwouldyoudo.used.command",
+  truth: "truth.used.command",
+  dare: "dare.used.command",
+  random: "random.used.command",
+  topic: "topic.used.command",
+};
+
+const allowedInDMs = new Set([
+  "dare",
+  "truth",
+  "random",
+  "wouldyourather",
+  "neverhaveiever",
+  "higherlower",
+  "whatwouldyoudo",
+  "topic",
+  "leaderboard",
+  "privacy",
+  "language",
+]);
+
 const commandInteractionEvent: Event = {
   event: "interactionCreate",
   execute: async (client: WouldYou, interaction: Interaction) => {
-    const user = await UserModel.findOne({ userID: interaction.user?.id });
-    if (!user) {
-      await UserModel.create({
-        userID: interaction.user?.id,
-      });
-    }
+    if (!interaction.isChatInputCommand()) return;
 
-    if (interaction.isCommand()) {
+    const command = client.commands.get(interaction.commandName);
+    if (!command) return;
+
+    let guildDb: IGuildModel | null = null;
+
+    try {
       console.log(
-        `[INFO] INTERACTION ${interaction.id} RUN BY (${interaction.user.id}, ${interaction.user.username}) COMMAND ${interaction.commandName}`
+        `[INFO] INTERACTION ${interaction.id} RUN BY (${interaction.user.id}, ${interaction.user.username}) COMMAND ${interaction.commandName}`,
       );
-      const command = client.commands.get(interaction.commandName);
-
-      let guildDb: IGuildModel | null;
 
       if (interaction.guildId !== null) {
-        guildDb = await client.database.getGuild(
-          interaction.guildId as string,
-          true
-        );
+        guildDb = await client.database.getGuild(interaction.guildId, true);
         client.database
-          .updateGuild(interaction.guildId as string, {
+          .updateGuild(interaction.guildId, {
             lastUsageTimestamp: Date.now(),
           })
-          .then(() => {});
-      } else {
-        guildDb = null;
+          .catch((err) => captureException(err));
       }
 
-      if (!command) return;
-      // Cooldown handling
       let cooldownKey: string | undefined;
-      let cooldown: number;
+      let cooldown = 0;
 
       if (
         guildDb != null &&
-        command?.cooldown &&
-        guildDb?.commandCooldown != 0
+        command.cooldown &&
+        guildDb.commandCooldown !== 0
       ) {
-        if (guildDb?.commandBy == "Guild") {
-          if (guildDb.commandType == "Command") {
-            cooldownKey = `${interaction.guild?.id}-${interaction.commandName}`;
-            cooldown = Number(
-              guildDb?.commandCooldown != null ? guildDb.commandCooldown : 0
-            );
-          } else if (guildDb.commandType == "User") {
-            cooldownKey = `${interaction.guild?.id}`;
-            cooldown = Number(
-              guildDb?.commandCooldown != null ? guildDb.commandCooldown : 0
-            );
-          }
-        } else if (guildDb?.commandBy == "User") {
-          if (guildDb.commandType == "Command") {
-            cooldownKey = `${interaction.user?.id}-${interaction.commandName}`;
-            cooldown = Number(
-              guildDb?.commandCooldown != null ? guildDb.commandCooldown : 0
-            );
-          } else if (guildDb.commandType == "User") {
-            cooldownKey = `${interaction.guild?.id}`;
-            cooldown = Number(
-              guildDb?.commandCooldown != null ? guildDb.commandCooldown : 0
-            );
-          }
+        cooldown = Number(guildDb.commandCooldown ?? 0);
+
+        if (guildDb.commandBy === "Guild") {
+          cooldownKey =
+            guildDb.commandType === "Command"
+              ? `${interaction.guild?.id}-${interaction.commandName}`
+              : `${interaction.guild?.id}`;
+        } else if (guildDb.commandBy === "User") {
+          cooldownKey =
+            guildDb.commandType === "Command"
+              ? `${interaction.user.id}-${interaction.commandName}`
+              : interaction.user.id;
         }
 
-        if (cooldownKey && cooldown!) {
+        if (cooldownKey && cooldown) {
           if (
             client.used.has(cooldownKey) &&
             client.used.get(cooldownKey)! > Date.now()
           ) {
-            interaction
-              .reply({
-                content: `${guildDb.commandType == "Command" ? `You can use this command again` : `You can use commands again`} <t:${Math.floor(client.used.get(cooldownKey) / 1000)}:R>!`,
-                ephemeral: true,
-              })
-              .catch((err) => {
-                captureException(err);
-              });
+            await interaction.reply(
+              v2(
+                notice(
+                  `${guildDb.commandType === "Command" ? "You can use this command again" : "You can use commands again"} <t:${Math.floor(client.used.get(cooldownKey) / 1000)}:R>!`,
+                  "warning",
+                ),
+                true,
+              ),
+            );
             return;
           }
           client.used.set(cooldownKey, Date.now() + cooldown);
@@ -97,84 +103,56 @@ const commandInteractionEvent: Event = {
         }
       }
 
-      const statsMap = {
-        wouldyourather: "wouldyourather.used.command",
-        neverhaveiever: "neverhaveiever.used.command",
-        higherlower: "higherlower.used.command",
-        wwyd: "whatwouldyoudo.used.command",
-        truth: "truth.used.command",
-        dare: "dare.used.command",
-        random: "random.used.command",
-        topic: "topic.used.command",
-      } as Record<string, string>;
-      // Get the field path based on the command name
       const fieldPath = statsMap[interaction.commandName];
-      if (fieldPath) {
-        // Increment the specified field using $inc
-        await UserModel.updateOne(
-          { userID: interaction.user?.id }, // Specify the query to find the user
-          { $inc: { [fieldPath]: 1 } } // Use computed fieldPath
-        );
-      }
+      const userUpdate: Record<string, any> = {
+        $setOnInsert: { userID: interaction.user.id },
+      };
+      if (fieldPath) userUpdate.$inc = { [fieldPath]: 1 };
+      UserModel.updateOne(
+        { userID: interaction.user.id },
+        userUpdate,
+        { upsert: true, setDefaultsOnInsert: true },
+      ).catch((err) => captureException(err));
 
-      // Check if the command is only allowed in guilds
-      const allowedInDMs = [
-        "dare",
-        "truth",
-        "random",
-        "wouldyourather",
-        "neverhaveiever",
-        "higherlower",
-        "whatwouldyoudo",
-        "topic",
-        "leaderboard",
-        "privacy",
-        "language",
-      ];
-      if (
-        !interaction.guild &&
-        !allowedInDMs.includes(interaction.commandName)
-      ) {
-        interaction.reply({
-          content:
-            "This command is only usable on a Discord Server!\nYou want to test Would You? Join the support server!\nhttps://discord.gg/vMyXAxEznS",
-          ephemeral: true,
-        });
+      if (!interaction.guild && !allowedInDMs.has(interaction.commandName)) {
+        await interaction.reply(
+          v2(
+            notice(
+              "This command is only usable on a Discord Server!\nYou want to test Would You? Join the support server!\nhttps://discord.gg/vMyXAxEznS",
+              "warning",
+            ),
+            true,
+          ),
+        );
         return;
       }
 
-      await command
-        .execute(
-          interaction as ChatInputCommandInteraction<CacheType>,
-          client,
-          guildDb as IGuildModel
-        )
-        .then(async () => {
-          if (guildDb && guildDb?.dmsError) {
-            const repliedMessage = await interaction.fetchReply();
-            await repliedMessage
-              .reply({
-                embeds: [
-                  {
-                    title:
-                      "Hello, sorry to bother you, but Would You encountered an error in its Daily Message system.",
-                    description: `The error is as follows:\n${guildDb.dmsError}\n\nIf you aren't an administrator for this server, please contact them and send them this message for them to fix.\n**Support Server**: https://discord.gg/vMyXAxEznS`,
-                    color: 0xffcc00,
-                  },
-                ],
-              })
-              .catch(() => {}); 
+      await command.execute(
+        interaction as ChatInputCommandInteraction<CacheType>,
+        client,
+        guildDb as IGuildModel,
+      );
 
-            client.database.updateGuild(guildDb.guildID, { dmsError: null });
-          }
-        })
-        .catch((err: Error) => {
-          captureException(err);
-          return interaction.reply({
-            content: "An error occurred while trying to execute that command.",
-            ephemeral: true,
-          });
+      if (guildDb && guildDb.dmsError) {
+        const repliedMessage = await interaction.fetchReply();
+        const card = panel({
+          title: "Daily Message Error",
+          description: `Hello, sorry to bother you, but Would You encountered an error in its Daily Message system.\n\nThe error is as follows:\n${guildDb.dmsError}\n\nIf you aren't an administrator for this server, please contact them and send them this message for them to fix.\n**Support Server**: https://discord.gg/vMyXAxEznS`,
+          color: Colors.warning,
+          footer: "Would You",
         });
+        await repliedMessage
+          .reply(v2(card))
+          .catch((err) => captureException(err));
+        client.database
+          .updateGuild(guildDb.guildID, { dmsError: null })
+          .catch((err) => captureException(err));
+      }
+    } catch (err) {
+      await reportError(client, interaction, err, {
+        language: guildDb?.language,
+        context: `command ${interaction.commandName}`,
+      });
     }
   },
 };

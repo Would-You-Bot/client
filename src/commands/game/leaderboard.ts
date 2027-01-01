@@ -1,5 +1,6 @@
-import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
+import { SlashCommandBuilder } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
+import { Colors, notice, v2 } from "../../util/Components";
 import { assignRanks } from "../../util/Functions/number";
 import { UserModel } from "../../util/Models/userModel";
 import Paginator from "../../util/pagination";
@@ -39,15 +40,12 @@ const command: ChatInputCommand = {
     ),
 
   execute: async (interaction, client, guildDb) => {
-    const userDb = await UserModel.findOne({
-      userID: interaction.user?.id,
-    });
+    const userDb = await client.database.getUser(interaction.user.id);
 
     if (!userDb) {
-      interaction.reply({
-        content: "An error occurred while fetching your data",
-        ephemeral: true,
-      });
+      await interaction.reply(
+        v2(notice("An error occurred while fetching your data", "danger"), true),
+      );
       return;
     }
 
@@ -66,89 +64,84 @@ const command: ChatInputCommand = {
           timeout: 180000,
         });
 
-        let data: any;
+        async function formatScores(entries: any[]) {
+          const ranked = assignRanks(entries);
+          return ranked.map(
+            (s: any) =>
+              `${s.rank}․ ${s.user === "Anonymous" ? s.user : `<@${s.user}>`} • **${s.score}** ${client.translation.get(
+                language,
+                "Leaderboard.points",
+              )}`,
+          );
+        }
 
         switch (interaction.options.getString("for")) {
           case "global": {
-            // Using the index on "higherlower.highscore" to speed up the query
             const data2 = await UserModel.find({
               "higherlower.highscore": { $gt: 1 },
             })
               .sort({ "higherlower.highscore": -1 })
               .limit(10)
-              .lean(); // `.lean()` makes the query faster as it skips hydration
+              .lean();
 
-            data = await Promise.all(
+            let data = await Promise.all(
               data2.map(async (u: any) => {
                 const user = await client.database.getUser(u.userID, true);
                 return user?.votePrivacy
-                  ? {
-                      user: "Anonymous",
-                      score: u.higherlower.highscore,
-                    }
-                  : {
-                      user: u.userID,
-                      score: u.higherlower.highscore,
-                    };
+                  ? { user: "Anonymous", score: u.higherlower.highscore }
+                  : { user: u.userID, score: u.higherlower.highscore };
               }),
             );
 
             if (data.length === 0) {
-              interaction.reply({
-                content: client.translation.get(language, "Leaderboard.none"),
-                ephemeral: true,
-              });
+              await interaction.reply(
+                v2(
+                  notice(
+                    client.translation.get(language, "Leaderboard.none"),
+                    "info",
+                  ),
+                  true,
+                ),
+              );
               return;
             }
 
-            data = assignRanks(data);
-            data = data.map(
-              (s: typeof data) =>
-                `${s.rank}․ ${s.user === "Anonymous" ? s.user : `<@${s.user}>`} • **${s.score}** ${client.translation.get(
-                  language,
-                  "Leaderboard.points",
-                )}`,
-            );
+            const lines = await formatScores(data);
+            page.add({
+              title: client.translation.get(language, "Leaderboard.global"),
+              description: lines.join("\n"),
+              color: Colors.brand,
+            });
 
-            page.add(
-              new EmbedBuilder()
-                .setTitle(
-                  client.translation.get(language, "Leaderboard.global"),
-                )
-                .setDescription(data.join("\n"))
-                .setColor("#0598F6"),
-            );
-
-            // Fetch the total count for pagination using the index
             const totalDocs = await UserModel.countDocuments({
               "higherlower.highscore": { $gt: 1 },
             });
-
             const totalPages = Math.ceil(totalDocs / 10) - 1;
 
             for (let i = 0; i < totalPages; i++) {
-              page.add(
-                new EmbedBuilder()
-                  .setTitle(
-                    client.translation.get(language, "Leaderboard.global"),
-                  )
-                  .setColor("#0598F6"),
-              );
+              page.add({
+                title: client.translation.get(language, "Leaderboard.global"),
+                color: Colors.brand,
+              });
             }
             break;
           }
 
           case "local": {
             if (!interaction.guild) {
-              interaction.reply({
-                ephemeral: true,
-                content: `If you would like to check a server's leaderboard, run this in a server you and the bot share!`,
-              });
+              await interaction.reply(
+                v2(
+                  notice(
+                    "If you would like to check a server's leaderboard, run this in a server you and the bot share!",
+                    "warning",
+                  ),
+                  true,
+                ),
+              );
               return;
             }
 
-            // Use caching and optimize data handling for local scores
-            data = await Promise.all(
+            const data = await Promise.all(
               guildDb.gameScores
                 .filter((u: any) => u.higherlower >= 1)
                 .sort((a: any, b: any) => b.higherlower - a.higherlower)
@@ -161,38 +154,30 @@ const command: ChatInputCommand = {
             );
 
             if (data.length === 0) {
-              interaction.reply({
-                content: client.translation.get(language, "Leaderboard.none"),
-                ephemeral: true,
-              });
+              await interaction.reply(
+                v2(
+                  notice(
+                    client.translation.get(language, "Leaderboard.none"),
+                    "info",
+                  ),
+                  true,
+                ),
+              );
               return;
             }
 
-            data = assignRanks(data);
-            data = data.map(
-              (s: typeof data) =>
-                `${s.rank}․ ${s.user === "Anonymous" ? s.user : `<@${s.user}>`} • **${s.score}** ${client.translation.get(
-                  language,
-                  "Leaderboard.points",
-                )}`,
-            );
-
+            const lines = await formatScores(data);
             const paginatedData = Array.from(
-              {
-                length: Math.ceil(data.length / 10),
-              },
-              (_a, r) => data.slice(r * 10, r * 10 + 10),
+              { length: Math.ceil(lines.length / 10) },
+              (_a, r) => lines.slice(r * 10, r * 10 + 10),
             );
 
-            for (let i = 0; i < paginatedData.length; i++) {
-              page.add(
-                new EmbedBuilder()
-                  .setTitle(
-                    client.translation.get(language, "Leaderboard.guild"),
-                  )
-                  .setDescription(paginatedData[i].join("\n"))
-                  .setColor("#0598F6"),
-              );
+            for (const entries of paginatedData) {
+              page.add({
+                title: client.translation.get(language, "Leaderboard.guild"),
+                description: entries.join("\n"),
+                color: Colors.brand,
+              });
             }
             break;
           }

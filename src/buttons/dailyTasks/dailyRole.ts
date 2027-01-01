@@ -1,39 +1,57 @@
 import {
-  ActionRowBuilder,
-  ButtonBuilder,
   ButtonStyle,
-  type MessageActionRowComponentBuilder,
   RoleSelectMenuBuilder,
 } from "discord.js";
 import type { Button } from "../../interfaces";
+import { actionRow, overflowMenu, v2, type Row } from "../../util/Components";
+import { promptCard } from "../../util/Defaults/Components/SettingsCards";
 
 const button: Button = {
   name: "dailyRole",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
-    const inter =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+    const rows: Row[] = [
+      actionRow(
         new RoleSelectMenuBuilder()
           .setCustomId("selectMenuRole")
           .setPlaceholder("Select a role"),
-      );
+      ),
+    ];
 
-    const inter2 =
-      new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
-        new ButtonBuilder()
-          .setCustomId("deleteDailyRole")
-          .setLabel("Delete Daily Role")
-          .setStyle(ButtonStyle.Danger),
+    if (guildDb?.dailyRole) {
+      rows.push(
+        actionRow(
+          overflowMenu([
+            {
+              label: client.translation.get(
+                guildDb?.language,
+                "Settings.components.common.actions",
+              ),
+              items: [
+                {
+                  label: client.translation.get(
+                    guildDb?.language,
+                    "Settings.components.roleActions.removeDailyRole",
+                  ),
+                  customId: "deleteDailyRole",
+                  danger: true,
+                  emoji: "🗑️",
+                },
+              ],
+            },
+          ]),
+        ),
       );
+    }
 
-    interaction.update({
-      embeds: [],
-      content: client.translation.get(guildDb?.language, "Settings.dailyRole"),
-      components: guildDb?.dailyRole ? [inter, inter2] : [inter],
-      options: {
-        ephemeral: true,
-      },
-    });
+    await interaction.update(
+      v2(
+        promptCard(
+          client.translation.get(guildDb?.language, "Settings.dailyRole"),
+          rows,
+        ),
+      ),
+    );
   },
 };
 

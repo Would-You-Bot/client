@@ -53,6 +53,8 @@ const higherlowerModelSchema = new Schema<IHigherLowerModel>(
   { timestamps: true },
 );
 
+higherlowerModelSchema.index({ id: 1 });
+
 export const HigherlowerModel = model<IHigherLowerModel>(
   "higherlowerModel",
   higherlowerModelSchema,

@@ -1,7 +1,5 @@
-import { captureException } from "@sentry/node";
 import {
   type ChatInputCommandInteraction,
-  EmbedBuilder,
   PermissionFlagsBits,
   type PermissionsBitField,
   SlashCommandBuilder,
@@ -9,6 +7,8 @@ import {
 import type { ChatInputCommand } from "../../interfaces";
 import type { IGuildModel } from "../../util/Models/guildModel";
 import type WouldYou from "../../util/wouldYou";
+import { v2 } from "../../util/Components";
+import { permissionErrorCard } from "../../util/Defaults/Components/SettingsCards";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -58,7 +58,7 @@ const command: ChatInputCommand = {
           de: "Ändere Einstellungen bezüglich der Willkommensnachrichten",
           "es-ES": "Cambiar la configuración de los mensajes de bienvenida",
           fr: "Modifier les paramètres des messages de bienvenue",
-          it: "Cambia le impostazioni dei messaggi di benvenuto",
+          it: "Cambia le impostazioni relative ai messaggi di benvenuto",
         });
 
       return cmd;
@@ -83,7 +83,7 @@ const command: ChatInputCommand = {
         .setDescriptionLocalizations({
           de: "Ändere Einstellungen bezüglich der Fragetypen",
           "es-ES": "Cambiar la configuración de los tipos de preguntas",
-          fr: "Modifier les paramètres des types de questions",
+          fr: "Modifier les paramètres concernant les types de questions",
           it: "Cambia le impostazioni relative ai tipi di domande",
         });
 
@@ -92,22 +92,15 @@ const command: ChatInputCommand = {
   execute: async (interaction, client, guildDb) => {
     const perms = interaction.member?.permissions as Readonly<PermissionsBitField>;
     const hasManage = perms.has(PermissionFlagsBits.ManageGuild);
-    const hasCustom = guildDb.customPerm && (interaction?.member?.roles as Readonly<any>).cache.has(guildDb.customPerm);
-    
+    const hasCustom =
+      guildDb.customPerm &&
+      (interaction?.member?.roles as Readonly<any>).cache.has(
+        guildDb.customPerm,
+      );
+
     if (guildDb.customPerm ? !(hasManage || hasCustom) : !hasManage) {
-        const errorembed = new EmbedBuilder()
-            .setColor("#F00505")
-            .setTitle("Error!")
-            .setDescription(
-                guildDb.customPerm
-                    ? client.translation.get(guildDb?.language, "Language.embed.errorRole", {
-                        role: `<@&${guildDb.customPerm}>`,
-                      })
-                    : client.translation.get(guildDb?.language, "Language.embed.error"),
-            );
-    
-        return interaction.reply({ embeds: [errorembed], ephemeral: true })
-            .catch((err) => captureException(err));
+      await interaction.reply(v2(permissionErrorCard(client, guildDb), true));
+      return;
     }
 
     const subCommands = {

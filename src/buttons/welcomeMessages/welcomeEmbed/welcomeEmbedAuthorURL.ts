@@ -1,22 +1,19 @@
-import { ButtonStyle } from "discord.js";
 import type { Button } from "../../../interfaces";
-import { Modal, type ModalData } from "../../../util/modalHandler";
+import { notice, v2 } from "../../../util/Components";
 import { welcomeEmbed } from "../../../util/Models/zod/welcomeEmbed";
+import { Modal, type ModalData } from "../../../util/modalHandler";
 import {
-  embed,
-  Button1,
-  Button2,
-  Button3,
-  Button4,
-  SelectMenu,
+  syncWelcomeEmbedPreview,
+  welcomeEmbedPayload,
 } from "../welcomeEmbedEdit";
+
 const button: Button = {
   name: "welcomeEmbedAuthorURL",
   cooldown: false,
   execute: async (interaction, client, guildDb) => {
     const { data } = await new Modal({
       title: "Set Author URL",
-      customId: `WelcomeEmbedEdit-${Math.floor(Math.random() * (1000000 - 1 + 1)) + 1}`,
+      customId: `WelcomeEmbedEdit-${Math.floor(Math.random() * 1000000) + 1}`,
       fields: [
         {
           customId: "input",
@@ -28,56 +25,34 @@ const button: Button = {
       ],
     } as ModalData).getData(interaction);
 
-    const value = data?.fieldValues[0].value;
+    if (!data) return;
 
-    const schema = welcomeEmbed({ guildDb: guildDb, authorURL: value });
+    const value = data.fieldValues[0].value;
 
+    const schema = welcomeEmbed({ guildDb, authorURL: value });
     if (
       guildDb.welcomeEmbed &&
       schema.error &&
-      schema?.error?.errors.length! > 0
+      schema.error.issues.length > 0
     ) {
-      const errors = schema?.error?.errors;
-      await (data?.modal as any).reply({
-        content: errors?.map((err) => `${err.path}: ${err.message}`).join("\n"),
-        ephemeral: true,
-      });
+      const errors = schema.error.issues
+        .map((err) => `${err.path}: ${err.message}`)
+        .join("\n");
+      await (data?.modal as any).reply(v2(notice(errors, "danger"), true));
       return;
     }
 
-    const welcome = embed({
-      client: client,
-      guildDb: guildDb,
-      authorURL: value,
-    });
-    const welcomeButtons = Button1({
-      client: client,
-      guildDb: guildDb,
-      authorURL: ButtonStyle.Success,
-    });
-    const welcomeButtons2 = Button2({ client: client, guildDb: guildDb });
-    const welcomeButtons3 = Button3({ client: client, guildDb: guildDb });
-    const welcomeButtons4 = Button4({ client: client, guildDb: guildDb });
-    const welcomeButtons5 = SelectMenu(client, guildDb);
-
+    const overrides = { welcomeEmbedAuthorURL: value };
+    await (data.modal as any).deferUpdate();
     await client.database.updateGuild(interaction.guild?.id || "", {
       ...guildDb,
-      welcomeEmbedAuthorURL: value,
+      ...overrides,
     });
 
-    await (data?.modal as any).update({
-      embeds: [welcome],
-      components: [
-        welcomeButtons,
-        welcomeButtons2,
-        welcomeButtons3,
-        welcomeButtons4,
-        welcomeButtons5,
-      ],
-      options: {
-        ephemeral: true,
-      },
-    });
+    await (data.modal as any).editReply(
+      welcomeEmbedPayload(client, guildDb, overrides),
+    );
+    await syncWelcomeEmbedPreview(client, data.modal, guildDb, overrides);
   },
 };
 

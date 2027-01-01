@@ -1,7 +1,9 @@
 import { captureException, withScope } from "@sentry/node";
 import amqplib, { type MessageProperties } from "amqplib";
-import { EmbedBuilder, bold } from "discord.js";
+import type { ContainerBuilder } from "discord.js";
 import type { IQueueMessage, Result } from "../global";
+import { Colors, panel, v2 } from "./Components";
+import { formatRatherQuestion } from "./Functions/ratherFormat";
 import QueueError from "./Error/QueueError";
 import type { WebHookCompatibleChannel } from "./webhookHandler";
 import type WouldYou from "./wouldYou";
@@ -98,13 +100,28 @@ export default class DailyMessage {
     }
 
     const channel = await this.getDailyMessageChannel(message.channelId);
-    const embed = this.buildEmbed(
+    const guildDb = await this.client.database
+      .getGuild(message.guildId, false)
+      .catch(() => null);
+    const language = guildDb?.language ?? "en_EN";
+    const type = message.type.toLowerCase();
+    const formatted =
+      guildDb?.wyrSplit && (type.includes("rather") || type.includes("wyr"))
+        ? formatRatherQuestion(
+            message.message[0],
+            language,
+            this.client.translation.get(language, "Rather.embed.uselessname2"),
+          )
+        : null;
+    const card = this.buildEmbed(
       message.message[0],
       message.message[1],
       message.type,
       properties.messageId,
+      message.role ?? undefined,
+      formatted ?? undefined,
     );
-    if (!embed) {
+    if (!card) {
       return {
         success: false,
         error: new Error(
@@ -123,7 +140,7 @@ export default class DailyMessage {
         ),
       };
     }
-    const result = await this.sendWebhook(channel.result, embed, message);
+    const result = await this.sendWebhook(channel.result, card, message);
     if (result.success) {
       // console.log("Sent webhook, first try");
       return { success: true, result: "I have send the webhook" };
@@ -164,7 +181,7 @@ export default class DailyMessage {
    */
   private async sendWebhook(
     channel: WebHookCompatibleChannel,
-    embed: EmbedBuilder,
+    card: ContainerBuilder,
     message: IQueueMessage,
   ): Promise<Result<string>> {
     const premium: boolean = (await this.client.premium.check(channel.guildId))
@@ -175,8 +192,7 @@ export default class DailyMessage {
         /// mhmmmm I'm in general btw @ debug // one sec
         channel,
         {
-          embeds: [embed],
-          content: message.role ? `<@&${message.role}>` : undefined,
+          ...v2(card),
           allowedMentions: message.role ? { roles: [message.role] } : undefined,
           avatarURL:
             message.webhook.avatar ||
@@ -210,18 +226,19 @@ export default class DailyMessage {
     id: number,
     type: string,
     qid: string,
-  ): EmbedBuilder {
+    role?: string,
+    formatted?: string,
+  ): ContainerBuilder {
     console.log(
       `Building embed for daily message: ${question} | ID: ${id} | Type: ${type} | QID: ${qid}`,
     );
-    return new EmbedBuilder()
-      .setColor("#0598F6")
-      .setFooter({
-        text: `Daily Message | Type: ${type.replace(/^\w/, (content) =>
-          content.toUpperCase(),
-        )} | ID: ${id}`,
-      })
-      .setDescription(bold(question) as string);
+    return panel({
+      description: `${role ? `<@&${role}>\n` : ""}${formatted ?? `**${question}**`}`,
+      color: Colors.brand,
+      footer: `Daily Message | Type: ${type.replace(/^\w/, (content) =>
+        content.toUpperCase(),
+      )} | ID: ${id}`,
+    });
   }
   /**
    *

@@ -1,15 +1,15 @@
-import { captureException } from "@sentry/node";
 import {
   ActionRowBuilder,
   ButtonBuilder,
-  type InteractionReplyOptions,
   type MessageActionRowComponentBuilder,
   SlashCommandBuilder,
+  ButtonStyle,
 } from "discord.js";
 import type { ChatInputCommand } from "../../interfaces";
-import { DefaultGameEmbed } from "../../util/Defaults/Embeds/Games/DefaultGameEmbed";
+import { v2 } from "../../util/Components";
+import { gameCard, promoButton } from "../../util/Defaults/Components/GameCards";
 import { getQuestionsByType } from "../../util/Functions/jsonImport";
-import { UserModel } from "../../util/Models/userModel";
+import { formatRatherQuestion } from "../../util/Functions/ratherFormat";
 
 const command: ChatInputCommand = {
   requireGuild: true,
@@ -28,57 +28,36 @@ const command: ChatInputCommand = {
 
   execute: async (interaction, client, guildDb) => {
     const premium = await client.premium.check(interaction?.guildId);
-    const userDb = await UserModel.findOne({
-      userID: interaction.user?.id,
-    });
-
+    const language =
+      guildDb?.language ??
+      (await client.database.getUser(interaction.user.id))?.language ??
+      "en_EN";
     const WYR = await getQuestionsByType(
       interaction.channelId,
       "wouldyourather",
       guildDb,
-      guildDb?.language != null
-        ? guildDb.language
-        : userDb?.language
-          ? userDb.language
-          : "en_EN",
+      language,
       premium.result,
     );
-
-    const ratherEmbed = new DefaultGameEmbed(
-      interaction,
-      WYR.id,
-      WYR.question,
-      "wyr",
-    );
+    const splitQuestion = guildDb?.wyrSplit
+      ? formatRatherQuestion(
+          WYR.question,
+          language,
+          client.translation.get(language, "Rather.embed.uselessname2"),
+        )
+      : null;
 
     const mainRow = new ActionRowBuilder<MessageActionRowComponentBuilder>();
-
-    const randomValue = Math.round(Math.random() * 15);
-
-    if (!premium.result && randomValue < 3) {
-      mainRow.addComponents([
-        new ButtonBuilder()
-          .setLabel("Invite")
-          .setStyle(5)
-          .setEmoji("1009964111045607525")
-          .setURL(
-            "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=275415247936&scope=bot%20applications.commands",
-          ),
-      ]);
-    } else if (!premium.result && randomValue >= 3 && randomValue < 5) {
-      mainRow.addComponents([
-        new ButtonBuilder()
-          .setLabel("Premium")
-          .setStyle(5)
-          .setEmoji("1256988872160710808")
-          .setURL("https://wouldyoubot.gg/premium"),
-      ]);
-    }
+    const promo = promoButton(
+      premium.result,
+      Math.round(Math.random() * 15),
+    );
+    if (promo) mainRow.addComponents(promo);
 
     mainRow.addComponents([
       new ButtonBuilder()
         .setLabel("New Question")
-        .setStyle(1)
+        .setStyle(ButtonStyle.Primary)
         .setDisabled(guildDb?.replay != null ? !guildDb.replay : false)
         .setEmoji("1073954835533156402")
         .setCustomId("wouldyourather"),
@@ -94,24 +73,43 @@ const command: ChatInputCommand = {
         ? new Date(0)
         : new Date(~~((Date.now() + time) / 1000)),
       "wouldyourather",
+      splitQuestion ?? WYR.question,
     );
 
-    const classicData: InteractionReplyOptions = guildDb?.classicMode
-      ? { content: WYR.question, fetchReply: true }
-      : {
-          embeds: [ratherEmbed],
-          components: [row, mainRow],
-        };
-
-    interaction
-      .reply(classicData)
-      .then(async (msg: any) => {
-        if (!guildDb?.classicMode) return;
-        await msg.react("🅰"), await msg.react("🇧");
-      })
-      .catch((err: Error) => {
-        captureException(err);
+    if (guildDb?.classicMode) {
+      const response = await interaction.reply({
+        ...v2(
+          gameCard(
+            interaction,
+            WYR.id,
+            WYR.question,
+            "wyr",
+            [],
+            splitQuestion ?? undefined,
+          ),
+        ),
+        withResponse: true,
       });
+      const msg = response.resource?.message;
+      if (msg) {
+        await msg.react("🅰");
+        await msg.react("🇧");
+      }
+      return;
+    }
+
+    await interaction.reply(
+      v2(
+        gameCard(
+          interaction,
+          WYR.id,
+          WYR.question,
+          "wyr",
+          [row, mainRow],
+          splitQuestion ?? undefined,
+        ),
+      ),
+    );
   },
 };
 
