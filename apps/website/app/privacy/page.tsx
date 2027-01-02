@@ -256,6 +256,12 @@ export default function Privacy() {
             /privacy command.
           </li>
           <li>
+            - Most Likely To: when you vote for someone, we store your Discord user ID, the question and the
+            Discord user ID of the person you chose, even if that person has never used the Bot. Results show
+            how many votes each person got, but not who voted for them. If you turn on /privacy, nobody can
+            vote for you, and votes you already have are shown as &quot;Anonymous&quot;.
+          </li>
+          <li>
             - Higher or Lower: the Discord user ID of the person who started the game, the score, the items
             shown and the answers given.
           </li>
@@ -282,9 +288,9 @@ export default function Privacy() {
           <br />
           <br />
           About 12 months after a question was sent or a finished Higher or Lower game was started, we replace
-          the user IDs of its votes or its player with a random value. The results stay, but we can no longer
-          tell who voted or played. If you want your data deleted earlier, contact us as described at the end
-          of this policy.
+          the user IDs of its voters, of the people they voted for, or of its player with a random value. The
+          results stay, but we can no longer tell who voted, who was voted for or who played. If you want your
+          data deleted earlier, contact us as described at the end of this policy.
         </p>
 
         <h3 className="my-4 text-lg font-bold text-foreground">User-Generated Content</h3>
