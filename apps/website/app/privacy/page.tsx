@@ -260,6 +260,12 @@ export default function Privacy() {
             shown and the answers given.
           </li>
           <li>
+            - Two Truths and a Lie: the Discord user ID of the person who started the round, its language,
+            which statement is the lie, the channel and message ID in servers, and who guessed what. We do not
+            store the statements themselves. We delete all of this about one day after the answer is revealed,
+            and after about seven days at the latest.
+          </li>
+          <li>
             - Sent questions: which question was sent, when, in which language, the kind of place (for example
             a server or a direct message) and the server ID, if there is one. For daily messages and questions
             with reactions we also store the channel and message ID. We do not store who asked for the
