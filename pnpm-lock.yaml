@@ -218,6 +218,9 @@ importers:
 
   apps/website:
     dependencies:
+      '@paper-design/shaders-react':
+        specifier: ~0.0.84
+        version: 0.0.84(@types/react@19.3.4)(react@19.3.1)
       '@radix-ui/react-avatar':
         specifier: ^1.1.0
         version: 1.3.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1173,6 +1176,18 @@ packages:
 
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
@@ -3876,6 +3891,15 @@ snapshots:
       '@node-rs/bcrypt-win32-x64-msvc': 1.9.0
 
   '@oxc-project/types@0.164.0': {}
+
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.4)(react@19.3.1)':
+    dependencies:
+      '@paper-design/shaders': 0.0.84
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.4
+
+  '@paper-design/shaders@0.0.84': {}
 
   '@quansync/fs@1.1.0':
     dependencies:

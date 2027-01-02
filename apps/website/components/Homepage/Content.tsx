@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DailyPreview } from "@/components/Discord/DailyPreview";
 import { HigherLowerPreview } from "@/components/Discord/HigherLowerPreview";
 import { VotePreview } from "@/components/Discord/VotePreview";
+import { DitherPanel } from "@/components/DitherPanel";
 import { Button } from "@/components/ui/button";
 import { PROFILES } from "@/constants/discord-preview";
 import { dailyQuestion, previewQuestions } from "@/lib/preview-questions";
@@ -45,14 +46,17 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
             <span className="text-sm text-muted-foreground">Trusted by your favorite servers!</span>
           </div>
         </div>
-        <div className="flex min-w-0 animate-rise justify-center rounded-3xl bg-split p-3 [animation-delay:80ms] xs:p-6 sm:p-10">
+        <DitherPanel
+          tone="split"
+          className="flex min-w-0 animate-rise justify-center p-3 [animation-delay:80ms] xs:p-6 sm:px-10 sm:py-20"
+        >
           <VotePreview
             game="wouldyourather"
             questions={previewQuestions("wouldyourather")}
             requester={PROFILES.dominik}
             username="dominikdev"
           />
-        </div>
+        </DitherPanel>
       </section>
       <section id="slider" className="mt-24 sm:mt-32">
         <div className="px-5 text-center">
@@ -71,7 +75,7 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
           <Feature
             title="Increase user engagement"
             description='Keep your community engaged and active with daily "Would You Rather" messages!'
-            panel="bg-red-tint"
+            tone="red"
           >
             <DailyPreview question={dailyQuestion()} threadName={threadName} />
           </Feature>
@@ -79,14 +83,14 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
             reverse
             title="Entertain your server"
             description="Entertain your Discord server with fun and interactive games like Would You Rather, Truth or Dare, Never Have I Ever, Higher or Lower, and What Would You Do!"
-            panel="bg-blue-tint"
+            tone="blue"
           >
             <HigherLowerPreview />
           </Feature>
           <Feature
             title="Upgrade your server"
             description="Upgrade your server with Would You, featuring a wide variety of games and customized questions."
-            panel="bg-split"
+            tone="split"
           >
             <VotePreview
               game="neverhaveiever"
@@ -98,17 +102,17 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
         </div>
       </section>
       <section className="mx-auto mt-24 w-full max-w-6xl px-5 sm:mt-32 lg:px-8">
-        <div className="flex flex-col items-center rounded-3xl bg-split px-6 py-16 text-center sm:py-24">
+        <DitherPanel tone="split" className="flex flex-col items-center px-6 py-16 text-center sm:py-24">
           <h2 className="max-w-xl text-4xl leading-[1.1] sm:text-5xl">
             Keep Your Server Active with Would You
           </h2>
-          <p className="mt-4 text-muted-foreground sm:text-lg">Invite To Your Server Now!</p>
+          <p className="mt-4 text-foreground/80 sm:text-lg">Invite To Your Server Now!</p>
           <Button asChild size="lg" className="mt-8">
             <Link href="/invite" target="_blank" prefetch={false}>
               Invite
             </Link>
           </Button>
-        </div>
+        </DitherPanel>
       </section>
     </>
   );

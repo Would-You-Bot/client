@@ -4,6 +4,7 @@ import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { ApplePay, GooglePay, Link, MasterCard, PayPal, Stripe, Visa } from "@/app/premium/_components/icons";
 import DiscordLoginButton from "@/components/DiscordLoginButton";
+import { DitherPanel } from "@/components/DitherPanel";
 import { PageHeading } from "@/components/Page";
 import { PREMIUM_FEATURES, PREMIUM_PRICE } from "@/constants/premium";
 import { useIdToken } from "@/helpers/hooks";
@@ -28,7 +29,7 @@ export default function Content() {
           <BillingToggle isMonthly={isMonthly} onChange={setIsMonthly} />
         </div>
         <div className="flex flex-col gap-6">
-          <div className="rounded-3xl bg-split p-2 sm:p-3">
+          <DitherPanel tone="split" className="p-3 sm:p-6">
             <div className="rounded-2xl border bg-background p-6 sm:p-8">
               <div className="flex h-8 items-center justify-between gap-4">
                 <h2 className="flex items-center gap-2 text-2xl">
@@ -72,7 +73,7 @@ export default function Content() {
                 <DiscordLoginButton className="h-11 w-full" redirect="/premium" />
               )}
             </div>
-          </div>
+          </DitherPanel>
           <a
             href="https://stripe.com/"
             target="_blank"

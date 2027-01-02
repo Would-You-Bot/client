@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
+import { DitherPanel } from "@/components/DitherPanel";
 import { cn } from "@/lib/utils";
+import type { DitherTone } from "@/types/dither";
 
 interface FeatureProps {
   title: string;
   description: string;
-  panel: string;
+  tone: DitherTone;
   reverse?: boolean;
   children: ReactNode;
 }
 
-export const Feature = ({ children, description, panel, reverse, title }: FeatureProps) => (
+export const Feature = ({ children, description, reverse, title, tone }: FeatureProps) => (
   <div
     className={cn(
       "grid items-center gap-8 lg:gap-16",
@@ -20,8 +22,8 @@ export const Feature = ({ children, description, panel, reverse, title }: Featur
       <h3 className="text-2xl sm:text-3xl">{title}</h3>
       <p className="text-pretty text-muted-foreground">{description}</p>
     </div>
-    <div className={cn("flex min-w-0 justify-center rounded-3xl p-3 xs:p-6 sm:p-12", panel)}>
+    <DitherPanel tone={tone} className="flex min-w-0 justify-center p-3 xs:p-6 sm:p-12">
       <div className="w-full max-w-lg">{children}</div>
-    </div>
+    </DitherPanel>
   </div>
 );
