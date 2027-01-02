@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { CookieDialog, useCookieContext } from "@/components/cookies";
 import { Button } from "@/components/ui/button";
+import { readCookies } from "@/lib/cookieUtils";
 
 export function CookieBanner() {
   const { setShowBanner, state, setPreferences } = useCookieContext();
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    const cookieString = document.cookie;
+    const cookieString = readCookies();
     const isCookiesSet = cookieString.includes("cookiePreferences=");
     setShowBanner(!isCookiesSet);
   }, [setShowBanner]);

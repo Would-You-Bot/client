@@ -4,6 +4,7 @@ import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useReducer } from "react";
 import { CookieBanner, CookieDialog } from "@/components/cookies";
 import type { CookiePreferences } from "@/helpers/hooks/useCookies";
+import { readCookies, writeCookie } from "@/lib/cookieUtils";
 
 const actionTypes = {
   SHOW_DIALOG: "SHOW_DIALOG",
@@ -72,7 +73,7 @@ export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const setPreferences = useCallback((preferences: CookiePreferences) => {
     dispatch({ type: actionTypes.SET_PREFERENCES, payload: preferences });
-    document.cookie = `cookiePreferences=${JSON.stringify(preferences)}; path=/`;
+    writeCookie(`cookiePreferences=${JSON.stringify(preferences)}; path=/`);
   }, []);
 
   const setShowBanner = useCallback((show: boolean) => {
@@ -80,7 +81,7 @@ export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   useEffect(() => {
-    const cookieString = document.cookie;
+    const cookieString = readCookies();
     const cookiePreferencesMatch = cookieString.match(/cookiePreferences=([^;]+)/);
 
     if (cookiePreferencesMatch) {

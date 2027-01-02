@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useIsClient } from "@/helpers/hooks/useIsClient";
+import { readCookies, writeCookie } from "@/lib/cookieUtils";
 
 export function useCookies() {
   const isClient = useIsClient();
-  const cookies_ = isClient ? window?.document?.cookie : "";
+  const cookies_ = isClient ? readCookies() : "";
 
   return useMemo(() => {
     return cookies_.split(";").reduce((acc, cookie) => {
@@ -40,7 +41,7 @@ export const useCookiePreferences = () => {
   const savePreferences = (preferences: typeof data) => {
     setData(preferences);
     const expires = new Date(Date.now() + 31 * 864e5).toUTCString();
-    document.cookie = `cookiePreferences=${JSON.stringify(preferences)}; expires=${expires}; path=/`;
+    writeCookie(`cookiePreferences=${JSON.stringify(preferences)}; expires=${expires}; path=/`);
   };
 
   const hasAnalytics = () => {
