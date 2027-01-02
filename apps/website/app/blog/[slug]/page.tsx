@@ -53,7 +53,7 @@ const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { author, date, description, tags, thumbnail, title, toc = [] } = frontmatter;
 
   return (
-    <Page className="max-w-5xl">
+    <Page>
       <Link
         href="/blog"
         data-ai-ignore

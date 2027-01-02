@@ -18,7 +18,7 @@ export async function BlogList() {
               href={`/blog/${filePath.replace(/\.mdx?$/, "")}`}
               className="group flex flex-col-reverse gap-5 py-8 sm:flex-row sm:justify-between sm:gap-10"
             >
-              <div className="flex min-w-0 flex-col gap-3">
+              <div className="flex max-w-2xl min-w-0 flex-col gap-3">
                 <h2 className="flex items-start gap-2 text-2xl leading-snug transition-colors group-hover:text-link">
                   {data.title}
                   {data.pinned && <Pin className="mt-2 size-4 shrink-0 text-muted-foreground" />}

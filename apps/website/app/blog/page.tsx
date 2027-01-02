@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 };
 
 const BlogPosts = () => (
-  <Page className="max-w-4xl">
+  <Page>
     <PageHeading>
       <span className="text-brand-red">Would</span> <span className="text-brand-blue">You</span> Blog
     </PageHeading>
