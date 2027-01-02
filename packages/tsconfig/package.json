@@ -1,0 +1,8 @@
+{
+  "name": "@would-you/tsconfig",
+  "private": true,
+  "version": "0.0.0",
+  "files": [
+    "*.json"
+  ]
+}

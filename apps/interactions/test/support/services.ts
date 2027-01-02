@@ -1,0 +1,83 @@
+import { memoryQueue, memoryReceipts, memoryStore, Webhooks } from "@webhook-sdk/core";
+import { nodeHttpClient } from "@webhook-sdk/core/node";
+import { Questions, RepositoriesLive } from "@would-you/database";
+import { TestDatabase } from "@would-you/database/testing";
+import type { Question } from "@would-you/domain";
+import { ConfigProvider, Effect, Layer } from "effect";
+import { FetchHttpClient } from "effect/http";
+import { AppConfig } from "../../src/config/app-config.ts";
+import { AvatarStorage } from "../../src/services/avatar-storage.ts";
+import { DailyMessages } from "../../src/services/daily-messages.ts";
+import { Discord } from "../../src/services/discord.ts";
+import { GatewayEvents } from "../../src/services/gateway-events.ts";
+import { HigherLowerImages } from "../../src/services/higher-lower-images.ts";
+import { Interactions } from "../../src/services/interactions.ts";
+import { ServerLogs } from "../../src/services/server-logs.ts";
+import { Subscriptions } from "../../src/services/subscriptions.ts";
+import { Welcomes } from "../../src/services/welcomes.ts";
+import { FakeDiscord } from "./fake-discord.ts";
+
+export const APPLICATION_ID = "100000000000000001";
+
+const question = (type: Question["type"]): Question => ({
+  id: `${type}-1`,
+  type,
+  question: type === "wouldyourather" ? "Would you rather fly or swim?" : `A ${type} question?`,
+  translations: {},
+});
+
+const ConfigLive = Layer.unwrap(
+  FakeDiscord.pipe(
+    Effect.map(({ url }) =>
+      AppConfig.layer.pipe(
+        Layer.provide(
+          ConfigProvider.layer(
+            ConfigProvider.fromUnknown({
+              DISCORD_APPLICATION_ID: APPLICATION_ID,
+              DISCORD_PUBLIC_KEY: "00".repeat(32),
+              DISCORD_TOKEN: "token",
+              DISCORD_API_URL: url,
+              GATEWAY_FORWARD_SECRET: "whsec_c2VjcmV0LXNlY3JldC1zZWNyZXQtc2VjcmV0",
+              LOG_PRIVATE: "https://discord.com/api/webhooks/600000000000000001/private",
+              LOG_GUILDS: "https://discord.com/api/webhooks/600000000000000002/public",
+            }),
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+const SeedLive = Layer.effectDiscard(
+  Effect.gen(function* () {
+    const questions = yield* Questions;
+    yield* questions.seed(
+      (["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic"] as const).map(question),
+    );
+  }),
+);
+
+const IntegrationsLive = Layer.mergeAll(
+  AvatarStorage.layer,
+  HigherLowerImages.layer,
+  ServerLogs.layer,
+  Subscriptions.layer,
+  Welcomes.layer,
+).pipe(Layer.provideMerge(Discord.layer));
+
+const WebhooksLive = Webhooks.layer.pipe(
+  Layer.provideMerge(Layer.mergeAll(memoryQueue, memoryStore, memoryReceipts)),
+  Layer.provide(nodeHttpClient),
+);
+
+export const TestServices = Layer.mergeAll(DailyMessages.layer, GatewayEvents.layer).pipe(
+  Layer.provideMerge(Interactions.layer),
+  Layer.provideMerge(WebhooksLive),
+  Layer.provideMerge(IntegrationsLive),
+  Layer.provideMerge(SeedLive),
+  Layer.provideMerge(RepositoriesLive),
+  Layer.provideMerge(TestDatabase),
+  Layer.provideMerge(FetchHttpClient.layer),
+  Layer.provideMerge(ConfigLive),
+  Layer.provideMerge(FakeDiscord.layer),
+);

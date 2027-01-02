@@ -1,0 +1,17 @@
+name: would-you-dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: would_you
+      POSTGRES_PASSWORD: would_you
+      POSTGRES_DB: would_you
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "would_you"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+volumes:
+  postgres:

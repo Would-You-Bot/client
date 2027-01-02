@@ -1,0 +1,2923 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "7bc3b412-6ca6-453e-8a42-6c747306c77f",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "higher_lower_games"],
+      "writes": [
+        "s|tbl|public.higher_lower_games",
+        "n|tbl|public.higher_lower_games",
+        "e|tbl|public.higher_lower_games",
+        "n|rel|public.higher_lower_games",
+        "n|type|public.higher_lower_games",
+        "n|rel|public.higher_lower_games_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "vote_entries"],
+      "writes": [
+        "s|tbl|public.vote_entries",
+        "n|tbl|public.vote_entries",
+        "e|tbl|public.vote_entries",
+        "n|rel|public.vote_entries",
+        "n|type|public.vote_entries",
+        "n|rel|public.vote_entries_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "votes"],
+      "writes": [
+        "s|tbl|public.votes",
+        "n|tbl|public.votes",
+        "e|tbl|public.votes",
+        "n|rel|public.votes",
+        "n|type|public.votes",
+        "n|rel|public.votes_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "channel_webhooks"],
+      "writes": [
+        "s|tbl|public.channel_webhooks",
+        "n|tbl|public.channel_webhooks",
+        "e|tbl|public.channel_webhooks",
+        "n|rel|public.channel_webhooks",
+        "n|type|public.channel_webhooks",
+        "n|rel|public.channel_webhooks_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "guild_channel_modes"],
+      "writes": [
+        "s|tbl|public.guild_channel_modes",
+        "n|tbl|public.guild_channel_modes",
+        "e|tbl|public.guild_channel_modes",
+        "n|rel|public.guild_channel_modes",
+        "n|type|public.guild_channel_modes",
+        "n|rel|public.guild_channel_modes_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "guild_replay_channels"],
+      "writes": [
+        "s|tbl|public.guild_replay_channels",
+        "n|tbl|public.guild_replay_channels",
+        "e|tbl|public.guild_replay_channels",
+        "n|rel|public.guild_replay_channels",
+        "n|type|public.guild_replay_channels",
+        "n|rel|public.guild_replay_channels_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "guild_scores"],
+      "writes": [
+        "s|tbl|public.guild_scores",
+        "n|tbl|public.guild_scores",
+        "e|tbl|public.guild_scores",
+        "n|rel|public.guild_scores",
+        "n|type|public.guild_scores",
+        "n|rel|public.guild_scores_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "guilds"],
+      "writes": [
+        "s|tbl|public.guilds",
+        "n|tbl|public.guilds",
+        "e|tbl|public.guilds",
+        "n|rel|public.guilds",
+        "n|type|public.guilds",
+        "n|rel|public.guilds_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "guild_questions"],
+      "writes": [
+        "s|tbl|public.guild_questions",
+        "n|tbl|public.guild_questions",
+        "e|tbl|public.guild_questions",
+        "n|rel|public.guild_questions",
+        "n|type|public.guild_questions",
+        "n|rel|public.guild_questions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "pending_questions"],
+      "writes": [
+        "s|tbl|public.pending_questions",
+        "n|tbl|public.pending_questions",
+        "e|tbl|public.pending_questions",
+        "n|rel|public.pending_questions",
+        "n|type|public.pending_questions",
+        "n|rel|public.pending_questions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "questions"],
+      "writes": [
+        "s|tbl|public.questions",
+        "n|tbl|public.questions",
+        "e|tbl|public.questions",
+        "n|rel|public.questions",
+        "n|type|public.questions",
+        "n|rel|public.questions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "used_questions"],
+      "writes": [
+        "s|tbl|public.used_questions",
+        "n|tbl|public.used_questions",
+        "e|tbl|public.used_questions",
+        "n|rel|public.used_questions",
+        "n|type|public.used_questions",
+        "n|rel|public.used_questions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cooldowns"],
+      "writes": [
+        "s|tbl|public.cooldowns",
+        "n|tbl|public.cooldowns",
+        "e|tbl|public.cooldowns",
+        "n|rel|public.cooldowns",
+        "n|type|public.cooldowns",
+        "n|rel|public.cooldowns_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "daily_runs"],
+      "writes": [
+        "s|tbl|public.daily_runs",
+        "n|tbl|public.daily_runs",
+        "e|tbl|public.daily_runs",
+        "n|rel|public.daily_runs",
+        "n|type|public.daily_runs",
+        "n|rel|public.daily_runs_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gateway_shards"],
+      "writes": [
+        "s|tbl|public.gateway_shards",
+        "n|tbl|public.gateway_shards",
+        "e|tbl|public.gateway_shards",
+        "n|rel|public.gateway_shards",
+        "n|type|public.gateway_shards",
+        "n|rel|public.gateway_shards_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "user_game_stats"],
+      "writes": [
+        "s|tbl|public.user_game_stats",
+        "n|tbl|public.user_game_stats",
+        "e|tbl|public.user_game_stats",
+        "n|rel|public.user_game_stats",
+        "n|type|public.user_game_stats",
+        "n|rel|public.user_game_stats_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "users"],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "channel_webhooks", "channel_webhooks_guild_idx"],
+      "writes": [
+        "s|idx|public.channel_webhooks_guild_idx",
+        "n|idx|public.channel_webhooks_guild_idx",
+        "e|idx|public.channel_webhooks_guild_idx",
+        "n|rel|public.channel_webhooks_guild_idx"
+      ],
+      "reads": ["n|tbl|public.channel_webhooks", "n|sch|public", "n|col|public.channel_webhooks.guild_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "guild_scores", "guild_scores_rank_idx"],
+      "writes": [
+        "s|idx|public.guild_scores_rank_idx",
+        "n|idx|public.guild_scores_rank_idx",
+        "e|idx|public.guild_scores_rank_idx",
+        "n|rel|public.guild_scores_rank_idx"
+      ],
+      "reads": [
+        "n|tbl|public.guild_scores",
+        "n|sch|public",
+        "n|col|public.guild_scores.guild_id",
+        "n|col|public.guild_scores.score"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "guilds", "guilds_daily_idx"],
+      "writes": [
+        "s|idx|public.guilds_daily_idx",
+        "n|idx|public.guilds_daily_idx",
+        "e|idx|public.guilds_daily_idx",
+        "n|rel|public.guilds_daily_idx"
+      ],
+      "reads": [
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guilds.daily_timezone",
+        "n|col|public.guilds.daily_time"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "guild_questions", "guild_questions_type_idx"],
+      "writes": [
+        "s|idx|public.guild_questions_type_idx",
+        "n|idx|public.guild_questions_type_idx",
+        "e|idx|public.guild_questions_type_idx",
+        "n|rel|public.guild_questions_type_idx"
+      ],
+      "reads": [
+        "n|tbl|public.guild_questions",
+        "n|sch|public",
+        "n|col|public.guild_questions.guild_id",
+        "n|col|public.guild_questions.type",
+        "n|col|public.guild_questions.position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "questions", "questions_type_idx"],
+      "writes": [
+        "s|idx|public.questions_type_idx",
+        "n|idx|public.questions_type_idx",
+        "e|idx|public.questions_type_idx",
+        "n|rel|public.questions_type_idx"
+      ],
+      "reads": [
+        "n|tbl|public.questions",
+        "n|sch|public",
+        "n|col|public.questions.type",
+        "n|col|public.questions.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cooldowns", "cooldowns_expiry_idx"],
+      "writes": [
+        "s|idx|public.cooldowns_expiry_idx",
+        "n|idx|public.cooldowns_expiry_idx",
+        "e|idx|public.cooldowns_expiry_idx",
+        "n|rel|public.cooldowns_expiry_idx"
+      ],
+      "reads": ["n|tbl|public.cooldowns", "n|sch|public", "n|col|public.cooldowns.expires_at"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "daily_runs", "daily_runs_unqueued_idx"],
+      "writes": [
+        "s|idx|public.daily_runs_unqueued_idx",
+        "n|idx|public.daily_runs_unqueued_idx",
+        "e|idx|public.daily_runs_unqueued_idx",
+        "n|rel|public.daily_runs_unqueued_idx"
+      ],
+      "reads": ["n|tbl|public.daily_runs", "n|sch|public", "n|col|public.daily_runs.scheduled_at"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "users", "users_highscore_idx"],
+      "writes": [
+        "s|idx|public.users_highscore_idx",
+        "n|idx|public.users_highscore_idx",
+        "e|idx|public.users_highscore_idx",
+        "n|rel|public.users_highscore_idx"
+      ],
+      "reads": ["n|tbl|public.users", "n|sch|public", "n|col|public.users.higher_lower_highscore"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "vote_entries"],
+      "writes": [
+        "s|fk|public.vote_entries.vote_entries_vote_id_votes_id_fkey",
+        "n|fk|public.vote_entries.vote_entries_vote_id_votes_id_fkey",
+        "e|fk|public.vote_entries.vote_entries_vote_id_votes_id_fkey",
+        "n|con|public.vote_entries.vote_entries_vote_id_votes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vote_entries",
+        "n|sch|public",
+        "n|tbl|public.votes",
+        "n|sch|public",
+        "n|col|public.vote_entries.vote_id",
+        "n|col|public.votes.id",
+        "e|uniqueness|public.votes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "guild_channel_modes"],
+      "writes": [
+        "s|fk|public.guild_channel_modes.guild_channel_modes_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.guild_channel_modes.guild_channel_modes_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.guild_channel_modes.guild_channel_modes_guild_id_guilds_guild_id_fkey",
+        "n|con|public.guild_channel_modes.guild_channel_modes_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.guild_channel_modes",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guild_channel_modes.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "guild_replay_channels"],
+      "writes": [
+        "s|fk|public.guild_replay_channels.guild_replay_channels_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.guild_replay_channels.guild_replay_channels_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.guild_replay_channels.guild_replay_channels_guild_id_guilds_guild_id_fkey",
+        "n|con|public.guild_replay_channels.guild_replay_channels_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.guild_replay_channels",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guild_replay_channels.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "guild_scores"],
+      "writes": [
+        "s|fk|public.guild_scores.guild_scores_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.guild_scores.guild_scores_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.guild_scores.guild_scores_guild_id_guilds_guild_id_fkey",
+        "n|con|public.guild_scores.guild_scores_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.guild_scores",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guild_scores.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "guild_questions"],
+      "writes": [
+        "s|fk|public.guild_questions.guild_questions_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.guild_questions.guild_questions_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.guild_questions.guild_questions_guild_id_guilds_guild_id_fkey",
+        "n|con|public.guild_questions.guild_questions_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.guild_questions",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guild_questions.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "pending_questions"],
+      "writes": [
+        "s|fk|public.pending_questions.pending_questions_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.pending_questions.pending_questions_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.pending_questions.pending_questions_guild_id_guilds_guild_id_fkey",
+        "n|con|public.pending_questions.pending_questions_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pending_questions",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.pending_questions.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "used_questions"],
+      "writes": [
+        "s|fk|public.used_questions.used_questions_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.used_questions.used_questions_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.used_questions.used_questions_guild_id_guilds_guild_id_fkey",
+        "n|con|public.used_questions.used_questions_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.used_questions",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.used_questions.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "daily_runs"],
+      "writes": [
+        "s|fk|public.daily_runs.daily_runs_guild_id_guilds_guild_id_fkey",
+        "n|fk|public.daily_runs.daily_runs_guild_id_guilds_guild_id_fkey",
+        "e|fk|public.daily_runs.daily_runs_guild_id_guilds_guild_id_fkey",
+        "n|con|public.daily_runs.daily_runs_guild_id_guilds_guild_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.daily_runs",
+        "n|sch|public",
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.daily_runs.guild_id",
+        "n|col|public.guilds.guild_id",
+        "e|uniqueness|public.guilds.guild_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "user_game_stats"],
+      "writes": [
+        "s|fk|public.user_game_stats.user_game_stats_user_id_users_user_id_fkey",
+        "n|fk|public.user_game_stats.user_game_stats_user_id_users_user_id_fkey",
+        "e|fk|public.user_game_stats.user_game_stats_user_id_users_user_id_fkey",
+        "n|con|public.user_game_stats.user_game_stats_user_id_users_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_game_stats",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_game_stats.user_id",
+        "n|col|public.users.user_id",
+        "e|uniqueness|public.users.user_id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "higher_lower_games",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "vote_entries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "votes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "channel_webhooks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guild_channel_modes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guild_replay_channels",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guild_scores",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guilds",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "guild_questions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "pending_questions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "questions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "used_questions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cooldowns",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "daily_runs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "gateway_shards",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_game_stats",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "creator_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "score",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "current_item_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "previous_item_ids",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "finished",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "vote_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "option",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "position",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "vote_entries_position_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "question",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "webhook_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "webhook_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "question_mode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "cooldown_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "score",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "language",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'en_EN'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "joined_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "last_used_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_ping",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'mixed'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_title_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_author_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_author_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_thumbnail",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_image",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_footer_text",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_footer_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_color",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_timestamp",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "welcome_embed_content",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_channel_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_role_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_question_types",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": "'{wouldyourather,wwyd,neverhaveiever}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_timezone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'America/Chicago'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_time",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'12:00'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_thread",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_auto_pin",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_excluded_days",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "daily_error",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "replay_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "replay_cooldown_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "30000",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "replay_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Guild'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "replay_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Guild'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "command_cooldown_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "3000",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "command_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Guild'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "command_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Command'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "question_mode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'mixed'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "classic_mode",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "wyr_split",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "settings_role_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "premium",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "premium_pending",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "premium_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "premium_user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "webhook_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "webhook_avatar",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "position",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "guild_questions_position_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "question",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "original",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "suggestion",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "question",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "translations",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "custom",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "question_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cooldowns",
+      "name": "key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cooldowns",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "guild_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "local_date",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "scheduled_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "queued_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "message_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "shard_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "ping",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "guild_count",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "member_count",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "featured_guilds",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "game",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "command_uses",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "replay_uses",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "yes_votes",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "no_votes",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "language",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'en_EN'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "vote_privacy",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "higher_lower_highscore",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "channel_webhooks_guild_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "guild_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "guild_scores_rank_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "guild_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "score",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_daily_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "daily_timezone",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "daily_time",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"daily_enabled\"",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "guild_questions_type_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "guild_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "questions_type_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cooldowns",
+      "name": "cooldowns_expiry_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "daily_runs_unqueued_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "scheduled_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"queued_at\" IS NULL",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_highscore_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "higher_lower_highscore",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"higher_lower_highscore\" > 0",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "vote_entries_vote_id_votes_id_fkey",
+      "nameExplicit": false,
+      "columns": ["vote_id"],
+      "schemaTo": "public",
+      "tableTo": "votes",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "guild_channel_modes_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "guild_replay_channels_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "guild_scores_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "guild_questions_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "pending_questions_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "used_questions_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "daily_runs_guild_id_guilds_guild_id_fkey",
+      "nameExplicit": false,
+      "columns": ["guild_id"],
+      "schemaTo": "public",
+      "tableTo": "guilds",
+      "columnsTo": ["guild_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "user_game_stats_user_id_users_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": ["user_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "vote_entries_pkey",
+      "columns": ["vote_id", "user_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "guild_channel_modes_pkey",
+      "columns": ["guild_id", "channel_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_replay_channels",
+      "name": "guild_replay_channels_pkey",
+      "columns": ["guild_id", "channel_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_scores",
+      "name": "guild_scores_pkey",
+      "columns": ["guild_id", "user_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "guild_questions_pkey",
+      "columns": ["guild_id", "id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "used_questions_pkey",
+      "columns": ["guild_id", "type", "custom", "question_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "daily_runs",
+      "name": "daily_runs_pkey",
+      "columns": ["guild_id", "local_date"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "user_game_stats_pkey",
+      "columns": ["user_id", "game"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "higher_lower_games",
+      "name": "higher_lower_games_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "votes_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "channel_webhooks",
+      "name": "channel_webhooks_pkey",
+      "columns": ["channel_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_pkey",
+      "columns": ["guild_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "pending_questions_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "questions_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cooldowns",
+      "name": "cooldowns_pkey",
+      "columns": ["key"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_shards",
+      "name": "gateway_shards_pkey",
+      "columns": ["shard_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": ["user_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "vote_entries",
+      "name": "vote_entries_option_check",
+      "value": "\"option\" IN ('one', 'two')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "votes",
+      "name": "votes_type_check",
+      "value": "\"type\" IN ('wouldyourather', 'neverhaveiever')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_channel_modes",
+      "name": "guild_channel_modes_mode_check",
+      "value": "\"question_mode\" IN ('regular', 'mixed', 'custom')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_language_check",
+      "value": "\"language\" IN ('en_EN', 'de_DE', 'es_ES', 'fr_FR', 'it_IT')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_welcome_type_check",
+      "value": "\"welcome_type\" IN ('regular', 'mixed', 'custom')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_question_mode_check",
+      "value": "\"question_mode\" IN ('regular', 'mixed', 'custom')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_daily_question_types_check",
+      "value": "\"daily_question_types\" <@ ARRAY['wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic']::text[]",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_daily_time_check",
+      "value": "\"daily_time\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_daily_excluded_days_check",
+      "value": "\"daily_excluded_days\" <@ ARRAY[0, 1, 2, 3, 4, 5, 6]",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_replay_by_check",
+      "value": "\"replay_by\" IN ('Guild', 'User')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_replay_type_check",
+      "value": "\"replay_type\" IN ('Guild', 'Channels')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_command_by_check",
+      "value": "\"command_by\" IN ('Guild', 'User')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_command_type_check",
+      "value": "\"command_type\" IN ('Command', 'Guild')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guilds",
+      "name": "guilds_cooldowns_check",
+      "value": "\"replay_cooldown_ms\" >= 0 AND \"command_cooldown_ms\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guild_questions",
+      "name": "guild_questions_type_check",
+      "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pending_questions",
+      "name": "pending_questions_type_check",
+      "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "questions",
+      "name": "questions_type_check",
+      "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "used_questions",
+      "name": "used_questions_type_check",
+      "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "user_game_stats",
+      "name": "user_game_stats_game_check",
+      "value": "\"game\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'random', 'higherlower')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_language_check",
+      "value": "\"language\" IN ('en_EN', 'de_DE', 'es_ES', 'fr_FR', 'it_IT')",
+      "entityType": "checks"
+    }
+  ]
+}
