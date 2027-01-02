@@ -43,14 +43,14 @@ export class FakeDiscord extends Context.Service<
   {
     readonly url: string;
     readonly requests: Array<DiscordRequest>;
-    readonly failures: Map<RegExp, { readonly status: number; readonly code: number }>;
+    readonly failures: Map<RegExp, { readonly status: number; readonly code?: number }>;
   }
 >()("@would-you/interactions/test/FakeDiscord") {
   static readonly layer = Layer.effect(
     FakeDiscord,
     Effect.gen(function* () {
       const requests: Array<DiscordRequest> = [];
-      const failures = new Map<RegExp, { status: number; code: number }>();
+      const failures = new Map<RegExp, { status: number; code?: number }>();
       const server = createServer(async (request, response) => {
         const method = request.method ?? "GET";
         const path = (request.url ?? "").replace(/\?.*$/, "");
