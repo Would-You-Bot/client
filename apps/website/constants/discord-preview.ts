@@ -30,7 +30,6 @@ export const VOTE_GAMES: Readonly<
   },
 };
 
-export const REPLY_PANEL = "px-3 pt-12 pb-3 xs:px-6 sm:pt-24 sm:pb-5";
 export const PREVIEW_QUESTIONS = 4;
 export const MAX_PREVIEW_LENGTH = 110;
 export const DAILY_QUESTION_ID = "554af800-ac0a-43ee-b7e5-3e1cb0acb1ec";

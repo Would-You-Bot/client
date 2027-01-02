@@ -8,11 +8,10 @@ interface FeatureProps {
   description: string;
   tone: DitherTone;
   reverse?: boolean;
-  panelClassName?: string;
   children: ReactNode;
 }
 
-export const Feature = ({ children, description, panelClassName, reverse, title, tone }: FeatureProps) => (
+export const Feature = ({ children, description, reverse, title, tone }: FeatureProps) => (
   <div
     className={cn(
       "grid items-center gap-8 lg:gap-16",
@@ -23,7 +22,7 @@ export const Feature = ({ children, description, panelClassName, reverse, title,
       <h3 className="text-2xl sm:text-3xl">{title}</h3>
       <p className="text-pretty text-muted-foreground">{description}</p>
     </div>
-    <DitherPanel tone={tone} className={cn("flex min-w-0 justify-center p-3 xs:p-6 sm:p-12", panelClassName)}>
+    <DitherPanel tone={tone} className="flex min-w-0 justify-center p-3 xs:p-6 sm:p-12">
       <div className="w-full max-w-lg">{children}</div>
     </DitherPanel>
   </div>
