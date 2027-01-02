@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { BlogList, BlogListSkeleton } from "@/app/blog/_components";
+import { Page, PageHeading } from "@/components/Page";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wouldyoubot.gg"),
@@ -28,20 +29,17 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-const BlogPosts = async () => {
-  return (
-    <main className="w-full mx-auto max-w-8xl px-8">
-      <h1 className="text-4xl font-bold text-foreground">
-        <span className="text-brand-red-100 drop-shadow-red-glow">Would</span>{" "}
-        <span className="text-brand-blue-100 drop-shadow-blue-glow">You</span> Blog
-      </h1>
-      <div className="mt-8 flex flex-col gap-4">
-        <Suspense fallback={<BlogListSkeleton />}>
-          <BlogList />
-        </Suspense>
-      </div>
-    </main>
-  );
-};
+const BlogPosts = () => (
+  <Page className="max-w-4xl">
+    <PageHeading>
+      <span className="text-brand-red">Would</span> <span className="text-brand-blue">You</span> Blog
+    </PageHeading>
+    <div className="mt-10">
+      <Suspense fallback={<BlogListSkeleton />}>
+        <BlogList />
+      </Suspense>
+    </div>
+  </Page>
+);
 
 export default BlogPosts;

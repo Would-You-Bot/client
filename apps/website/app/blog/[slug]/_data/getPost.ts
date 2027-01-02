@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { notFound } from "next/navigation";
 import { type CompileMDXResult, compileMDX } from "next-mdx-remote/rsc";
 import { cache } from "react";
 import { mdxComponents } from "@/app/blog/[slug]/_data/mdxComponents";
-import { POST_PATH } from "@/utils/mdx";
+import { POST_PATH, postPaths } from "@/utils/mdx";
 
 export interface FrontMatter {
   title: string;
@@ -25,6 +26,7 @@ export interface FrontMatter {
 }
 
 export const getPost = cache(async (slug: string): Promise<CompileMDXResult<FrontMatter>> => {
+  if (!postPaths.includes(`${slug}.mdx`)) notFound();
   const postFilePath = path.join(POST_PATH, `${slug}.mdx`);
   const source = await readFile(postFilePath);
 

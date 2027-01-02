@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { HomeContent } from "@/components/Homepage/Content";
 import { HomeSchemaMetadata } from "@/components/Homepage/SchemaMetadata";
-import { getRandomQuestion } from "@/helpers/getRandomQuestion";
 import { botReach } from "@/lib/bot-status";
 
 export const metadata: Metadata = {
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "/apple-icon.png",
+    apple: "/apple-touch-icon.png",
     shortcut: "/favicon-16x16.png",
   },
 };
@@ -47,13 +46,8 @@ const Home = async () => {
 
   return (
     <>
-      <main className="flex w-full flex-col items-center overflow-x-hidden">
-        <HomeContent
-          initialRatherQuestion={getRandomQuestion("rather")}
-          initialNhieQuestion={getRandomQuestion("nhie")}
-          serverCount={serverCount}
-          servers={servers}
-        />
+      <main className="w-full overflow-x-clip">
+        <HomeContent serverCount={serverCount} servers={servers} />
       </main>
       <HomeSchemaMetadata />
     </>

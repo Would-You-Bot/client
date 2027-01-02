@@ -1,5 +1,7 @@
 "use client";
+
 import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import Discord from "@/icons/Discord";
 
 interface DiscordLoginButtonProps {
@@ -10,13 +12,12 @@ interface DiscordLoginButtonProps {
 export default function DiscordLoginButton({ className, redirect }: DiscordLoginButtonProps) {
   const pathname = usePathname();
   return (
-    <a
-      href={`/login?redirect=${encodeURIComponent(redirect ?? pathname)}&prompt=yes`}
-      className={`flex min-w-fit items-center justify-center gap-2 bg-indigo-500 px-4 py-2 leading-loose text-white transition-all duration-300 hover:bg-indigo-500/90 ${className}`}
-    >
-      <span className="hidden lg:flex">Login with Discord</span>
-      <span className="flex lg:hidden">Login</span>
-      <Discord className="h-6 w-6" />
-    </a>
+    <Button asChild variant="discord" className={className}>
+      <a data-ai-ignore href={`/login?redirect=${encodeURIComponent(redirect ?? pathname)}&prompt=yes`}>
+        <span className="hidden lg:inline">Login with Discord</span>
+        <span className="lg:hidden">Login</span>
+        <Discord className="size-5" />
+      </a>
+    </Button>
   );
 }

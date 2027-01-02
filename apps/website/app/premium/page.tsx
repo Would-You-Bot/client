@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Page } from "@/components/Page";
 import Content from "@/components/Premium/Content";
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wouldyoubot.gg"),
@@ -26,8 +28,9 @@ export const viewport: Viewport = {
 
 export default function Premium() {
   return (
-    <main className="relative mb-40 flex w-full justify-center">
+    <Page>
       <Content />
-    </main>
+      <Toaster />
+    </Page>
   );
 }

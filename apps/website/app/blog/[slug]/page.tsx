@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MainContent } from "@/app/blog/[slug]/_components";
+import { Tags } from "@/app/blog/_components/Tags";
+import { TableOfContents } from "@/app/blog/[slug]/_components/TableOfContents";
 import { getPost } from "@/app/blog/[slug]/_data";
+import { Page } from "@/components/Page";
 import { postPaths } from "@/utils/mdx";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -47,53 +49,50 @@ export function generateStaticParams() {
 
 const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { slug } = await params;
-  const result = await getPost(slug);
-  const { frontmatter: frontMatter } = result;
+  const { content, frontmatter } = await getPost(slug);
+  const { author, date, description, tags, thumbnail, title, toc = [] } = frontmatter;
 
   return (
-    <>
-      <div className="w-full max-w-8xl mx-auto px-8 text-foreground/70">
-        <Link href="/blog" className="text-foreground/70 transition-all hover:text-foreground">
-          <p className="mb-4">&larr; Back</p>
-        </Link>
-        {frontMatter.thumbnail?.banner && (
+    <Page className="max-w-5xl">
+      <Link
+        href="/blog"
+        data-ai-ignore
+        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+      >
+        &larr; Back
+      </Link>
+      {thumbnail?.banner && (
+        <Image
+          src={thumbnail.banner}
+          alt={`${title}- Would You Bot`}
+          width={1000}
+          height={200}
+          className="mt-6 h-auto w-full rounded-2xl"
+        />
+      )}
+      <header className="mt-6 flex max-w-3xl flex-col gap-5">
+        <h1 className="text-4xl leading-[1.1] sm:text-5xl">{title}</h1>
+        <p className="text-pretty text-muted-foreground sm:text-lg">{description}</p>
+        <div className="flex items-center gap-3">
           <Image
-            src={frontMatter.thumbnail.banner}
-            alt={`${frontMatter.title}- Would You Bot`}
-            width={1000}
-            height={200}
-            className="mb-4 h-auto w-full rounded-lg"
+            src={author.avatar}
+            alt={author.name}
+            width={80}
+            height={80}
+            className="size-10 rounded-full"
           />
-        )}
-        <h1 className="text-4xl font-bold text-foreground">{frontMatter.title}</h1>
-        <p className="mt-4">{frontMatter.description}</p>
-        <div className="mt-4 flex items-center">
-          <Image
-            src={frontMatter.author.avatar}
-            alt={frontMatter.author.name}
-            width={30}
-            height={30}
-            className="h-10 w-10 rounded-full"
-          />
-          <div className="ml-4">
-            <p className="text-foreground/70">{frontMatter.author.name}</p>
-            <p className="text-sm text-foreground/40">{frontMatter.date}</p>
+          <div className="text-sm">
+            <p className="font-medium">{author.name}</p>
+            <p className="text-muted-foreground">{date}</p>
           </div>
         </div>
-        <div className="my-4 flex flex-wrap gap-1 border-b border-b-foreground/50 pb-4">
-          {frontMatter.tags.map((tag) => (
-            <p
-              key={tag}
-              className="min-w-fit rounded-full border border-foreground/50 px-2 py-1 text-xs text-foreground/70"
-            >
-              {tag}
-            </p>
-          ))}
-        </div>
+        <Tags tags={tags} />
+      </header>
+      <div className="mt-10 grid gap-10 border-t pt-10 lg:grid-cols-[minmax(0,1fr)_14rem]">
+        <TableOfContents toc={toc} />
+        <div className="prose prose-post max-w-3xl min-w-0 first:col-start-1">{content}</div>
       </div>
-
-      <MainContent source={result} toc={frontMatter.toc ?? []} />
-    </>
+    </Page>
   );
 };
 

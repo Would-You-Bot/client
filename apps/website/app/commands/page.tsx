@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Content from "@/components/Commands/Content";
+import { Page } from "@/components/Page";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wouldyoubot.gg"),
@@ -26,8 +27,8 @@ export const viewport: Viewport = {
 
 export default function Commands() {
   return (
-    <main className="w-full mx-auto max-w-8xl px-8">
+    <Page className="max-w-4xl">
       <Content />
-    </main>
+    </Page>
   );
 }

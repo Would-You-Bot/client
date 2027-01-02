@@ -46,14 +46,14 @@ export function CookieDialog({ preferences, onSave, onClose, open }: CookieDialo
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] rounded-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Cookie Preferences</DialogTitle>
           <DialogDescription>
             Customize your cookie preferences here. You can enable or disable different categories of cookies.
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="grid gap-5">
           {Object.entries(localPreferences).map(([key, value]: [string, boolean]) => (
             <div key={key} className="flex gap-2 items-center justify-between">
               <div className="flex flex-col gap-2">
@@ -74,16 +74,15 @@ export function CookieDialog({ preferences, onSave, onClose, open }: CookieDialo
                   }))
                 }
                 disabled={key === "necessary"}
-                className="data-[state=checked]:bg-brand-customPrimary"
               />
             </div>
           ))}
         </div>
-        <DialogFooter className="gap-2">
+        <DialogFooter>
           <Button variant="outline" className="order-last sm:order-first" onClick={handleReset}>
             Reset
           </Button>
-          <Button variant="secondary" className="order-first sm:order-last" onClick={handleSavePreferences}>
+          <Button className="order-first sm:order-last" onClick={handleSavePreferences}>
             Save Preferences
           </Button>
         </DialogFooter>

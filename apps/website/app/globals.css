@@ -1,173 +1,190 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-@layer base {
-  :root {
-    --background: 210 1% 98%;
-    --background-dark: 0 0% 93.75%;
-    --background-darker: 0 0% 90%;
-    --background-light: 0 0% 95%;
-    --foreground: 0 0% 3.9%;
+@custom-variant dark (&:where(.dark, .dark *));
 
-    --hover: 0 0% 90%;
-    --hover-light: 0 0% 93.5%;
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #15181d;
+  --muted: #f4f6f8;
+  --muted-foreground: #5d6570;
+  --border: #e4e8ec;
+  --popover: #ffffff;
+  --primary: #0598f4;
+  --link: #0471b8;
+  --brand-red: #e10a09;
+  --brand-blue: #0479c6;
+  --red-tint: #fde6e4;
+  --blue-tint: #dceffd;
+  --destructive: #c8201c;
+  --status-green: #1a8a3c;
+  --status-yellow: #b45c00;
+  --status-red: #c8201c;
+}
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+.dark {
+  color-scheme: dark;
+  --background: #0d0f12;
+  --foreground: #f3f5f7;
+  --muted: #171a1f;
+  --muted-foreground: #9aa3ae;
+  --border: #262b32;
+  --popover: #14171b;
+  --link: #5bbcfb;
+  --brand-red: #ff5148;
+  --brand-blue: #36aef9;
+  --red-tint: #2c1314;
+  --blue-tint: #0c2435;
+  --destructive: #d53a33;
+  --status-green: #5ed37e;
+  --status-yellow: #f5a845;
+  --status-red: #ff6a61;
+}
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-satoshi), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-link: var(--link);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-brand-red: var(--brand-red);
+  --color-brand-blue: var(--brand-blue);
+  --color-red-tint: var(--red-tint);
+  --color-blue-tint: var(--blue-tint);
+  --color-status-green: var(--status-green);
+  --color-status-yellow: var(--status-yellow);
+  --color-status-red: var(--status-red);
+}
 
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
+@theme {
+  --breakpoint-xs: 30rem;
+  --color-discord: #1a1a1e;
+  --color-discord-embed: #242429;
+  --color-discord-line: #34343b;
+  --color-discord-text: #e3e5e8;
+  --color-discord-muted: #a0a3aa;
+  --color-discord-blurple: #5865f2;
+  --color-discord-accent: #0598f6;
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-rise: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ring: ring 2s ease-in-out infinite;
 
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-
-    --radius: 0.5rem;
-
-    --scrollbar: 0 0% 75%;
-
-    --status-green: 112 100% 35%;
-    --status-yellow: 29 100% 50%;
-    --status-red: 0 97% 40%;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
-
-  .dark {
-    --background: 0 0% 9%;
-    --background-dark: 0 0% 6%;
-    --background-darker: 0 0% 13%;
-    --background-light: 0 0% 15%;
-    --foreground: 0 0% 98%;
-
-    --hover: 0 0% 10%;
-    --hover-light: 0 0% 13%;
-
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-
-    --scrollbar: 0 0% 25%;
-
-    --status-green: 112 100% 72%;
-    --status-yellow: 29 100% 60%;
-    --status-red: 0 97% 48%;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  @keyframes ring {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 30%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 0.875rem transparent;
+    }
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply scroll-pt-24 scroll-smooth antialiased;
   }
   body {
-    @apply scroll-smooth bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
   }
-  @media screen and (max-width: 500px) {
-    .discord-message:first-child {
-      @apply w-[95%] !important;
-    }
-    .smalldevice {
-      @apply mx-auto my-[0.5rem] w-[100%] !important;
-    }
-    .order-last {
-      @apply mx-auto w-[100%] !important;
-    }
-    .discord-messages {
-      @apply min-w-0 !important;
-    }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium tracking-[-0.02em] text-balance;
   }
-  @media screen and (max-width: 350px) {
-    .discord-thread-message .discord-thread-message-content {
-      @apply text-xs;
-    }
-    .discord-thread-message .discord-thread-message-timestamp {
-      @apply text-xs !important;
-    }
-    .discord-thread {
-      @apply max-w-full !important;
-    }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  align-items: center;
-  font-family: "Inter", sans-serif;
-  overflow-x: hidden;
-  overflow-y: auto;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none;
+    transition: none;
+  }
 }
 
-body::-webkit-scrollbar {
-  width: 0.5rem;
-  border-radius: 20px;
+@utility bg-split {
+  background-image: linear-gradient(90deg, var(--red-tint) 50%, var(--blue-tint) 50%);
 }
 
-body::-webkit-scrollbar-thumb {
-  width: 0.5rem;
-  background-color: hsl(var(--scrollbar));
-  border-radius: 20px;
-}
-body::-webkit-scrollbar-track {
-  width: 0.5rem;
-  background-color: transparent;
-}
+@layer components {
+  .prose {
+    @apply leading-7 text-muted-foreground;
 
-.discord-button span {
-  display: flex;
-  align-items: center;
-}
-
-.discord-embed-footer {
-  color: #999999;
-}
-
-.ring-pulse {
-  animation: 2s pulse infinite ease-in-out;
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0px hsl(var(--foreground) / 0.15);
+    h2 {
+      @apply mt-12 mb-4 text-2xl leading-snug text-foreground first:mt-0;
+    }
+    h3 {
+      @apply mt-10 mb-3 text-xl leading-snug text-foreground first:mt-0;
+    }
+    h4 {
+      @apply mt-6 mb-2 font-medium text-foreground;
+    }
+    b,
+    strong {
+      @apply font-semibold text-foreground;
+    }
+    a {
+      @apply text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link;
+    }
   }
 
-  100% {
-    box-shadow: 0 0 0 14px hsl(var(--secondary) / 0);
+  .prose-post {
+    p,
+    ul,
+    ol,
+    blockquote,
+    pre {
+      @apply my-5;
+    }
+    ul {
+      @apply list-disc pl-5 marker:text-muted-foreground/60;
+    }
+    ol {
+      @apply list-decimal pl-5 marker:text-muted-foreground/60;
+    }
+    img {
+      @apply h-auto max-w-full rounded-xl border;
+    }
+    pre {
+      @apply overflow-x-auto rounded-xl border bg-muted p-4 text-sm;
+    }
+    :not(pre) > code {
+      @apply rounded-md border bg-muted px-1.5 py-0.5 text-[0.875em] text-foreground;
+    }
+    blockquote {
+      @apply border-l-2 pl-4;
+    }
   }
 }

@@ -1,11 +1,12 @@
 "use client";
-import { LayoutDashboardIcon, Moon, Sun } from "lucide-react";
-import { useAnimationControls } from "motion/react";
+
+import { LayoutDashboardIcon, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { useState } from "react";
 import DiscordLoginButton from "@/components/DiscordLoginButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
 import { useIdToken } from "@/helpers/hooks/useIdToken";
 import type { IdTokenJWT } from "@/helpers/oauth/types";
 import { Crown } from "@/icons/Crown";
@@ -13,6 +14,11 @@ import UserDropdown from "./UserDropdown";
 
 interface NavbarProps {
   idToken: IdTokenJWT | null;
+}
+
+interface NavLinksProps {
+  className: string;
+  onNavigate?: () => void;
 }
 
 const menuItems = [
@@ -23,131 +29,80 @@ const menuItems = [
   },
 ];
 
-const Navbar = ({ idToken: idToken_ }: NavbarProps) => {
-  const { setTheme, theme } = useTheme();
-  const [_mobileMenu, _setMobileMenu] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const idToken = useIdToken(idToken_);
-  const _lineOneControls = useAnimationControls();
-  const _lineTwoControls = useAnimationControls();
-  const _lineThreeControls = useAnimationControls();
-  const _menuControls = useAnimationControls();
+const NavLinks = ({ className, onNavigate }: NavLinksProps) => (
+  <>
+    <Link href="/commands" className={className} onClick={onNavigate}>
+      Commands
+    </Link>
+    <Link href="/blog" className={className} onClick={onNavigate}>
+      Blog
+    </Link>
+    <Link href="/premium" className={className} onClick={onNavigate}>
+      Premium
+      <Crown />
+    </Link>
+  </>
+);
 
-  const handleIsOpen = () => {
-    if (window.innerWidth < 768) setIsOpen(!isOpen);
-  };
+const Navbar = ({ idToken: initialIdToken }: NavbarProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const idToken = useIdToken(initialIdToken);
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="sticky left-0 top-[1px] z-50 mb-8 flex h-auto w-full items-center justify-center py-6">
-      <div className="flex h-full w-full max-w-8xl items-center justify-between px-8 transition-all duration-300">
-        <div className="flex h-16 min-w-fit items-center justify-center rounded-[10px] border-2 border-foreground/5 bg-background-light/90 px-6 backdrop-blur">
-          <Link href="/" className="flex items-center gap-6">
-            <Image
-              src="/Logo.svg"
-              className="rounded-full"
-              alt="Would You Logo"
-              width="30"
-              height="30"
-              priority
-            />
-            <p className="text-xl font-bold text-foreground">Would You</p>
-          </Link>
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-5 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5" onClick={closeMenu}>
+          <Image
+            src="/Logo.svg"
+            className="rounded-full"
+            alt="Would You Logo"
+            width="28"
+            height="28"
+            priority
+          />
+          <span className="font-display text-lg font-medium tracking-[-0.02em]">Would You</span>
+        </Link>
+        <div className="hidden items-center gap-1 md:flex">
+          <NavLinks className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground" />
         </div>
-        <div
-          className={`absolute flex items-center justify-center gap-6 rounded-[10px] border-2 border-foreground/5 bg-background-light/90 backdrop-blur md:static ${isOpen ? "right-0 top-0 z-10 h-screen w-screen rounded-none" : "right-7 top-6 h-16 w-16 md:w-min"} transition-all duration-300`}
-        >
-          <div className="hidden w-max gap-6 px-6 lg:px-10 md:flex items-center">
-            <Link
-              href="/commands"
-              className="text-lg text-foreground/70 transition-all hover:text-foreground/90"
-            >
-              Commands
-            </Link>
-            <Link href="/blog" className="text-lg text-foreground/70 transition-all hover:text-foreground/90">
-              Blog
-            </Link>
-            <Link
-              href="/premium"
-              className="flex items-center gap-2 text-lg text-yellow-500 dark:text-yellow-500 transition-all hover:text-yellow-600 dark:hover:text-yellow-400"
-            >
-              Premium
-              <Crown />
-            </Link>
+        <div className="ml-auto flex items-center gap-1.5">
+          <ThemeToggle />
+          <div className="hidden md:block">
+            {idToken ? <UserDropdown idToken={idToken} items={menuItems} /> : <DiscordLoginButton />}
           </div>
-          <button
-            type="button"
-            className={`absolute right-[1.05rem] top-[1.35rem] z-50 flex flex-col gap-[5px] md:hidden`}
-            onClick={handleIsOpen}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-label="Menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen(!isOpen)}
           >
-            <div
-              className={`h-[2px] w-[25px] rounded-[10px] bg-foreground ${isOpen ? "translate-y-[7px] rotate-45" : ""} transition-all duration-300`}
-            />
-            <div
-              className={`h-[2px] w-[25px] rounded-[10px] bg-foreground ${isOpen ? "opacity-0" : ""} transition-all`}
-            />
-            <div
-              className={`h-[2px] w-[25px] rounded-[10px] bg-foreground ${isOpen ? "-translate-y-[7px] -rotate-45" : ""} transition-all duration-300`}
-            />
-          </button>
-          <div
-            className={`mb-auto flex h-full w-full flex-col items-center justify-center gap-8 p-4 text-foreground md:hidden ${isOpen ? "pointer-events-auto opacity-100 transition-all delay-150 duration-300" : "pointer-events-none opacity-0"}`}
-          >
-            <button
-              type="button"
-              className="flex items-center justify-center text-foreground/70 hover:text-foreground/90"
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            >
-              {theme === "light" ? <Moon className="w-6 h-6" /> : <Sun className="w-6 h-6" />}
-            </button>
-            <Link
-              href="/commands"
-              onClick={handleIsOpen}
-              className="text-2xl text-foreground/70 transition-all hover:text-foreground/90"
-            >
-              Commands
-            </Link>
-            <Link
-              href="/blog"
-              onClick={handleIsOpen}
-              className="text-2xl text-foreground/70 transition-all hover:text-foreground/90"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/premium"
-              onClick={handleIsOpen}
-              className="flex items-center gap-2 text-2xl text-yellow-500 dark:text-yellow-500 transition-all hover:text-yellow-600 dark:hover:text-yellow-400"
-            >
-              Premium
-              <Crown />
-            </Link>
+            {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
+        </div>
+      </nav>
+      {isOpen && (
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full flex flex-col border-b bg-background px-5 pt-2 pb-6 shadow-lg md:hidden"
+        >
+          <NavLinks
+            className="flex items-center gap-2 border-b py-3.5 text-base text-foreground"
+            onNavigate={closeMenu}
+          />
+          <div className="pt-5">
             {idToken ? (
               <UserDropdown idToken={idToken} items={menuItems} />
             ) : (
-              <DiscordLoginButton className="h-16 rounded-[10px] px-6" />
+              <DiscordLoginButton className="h-11 w-full" />
             )}
           </div>
         </div>
-        <div className="hidden h-16 min-w-fit items-center justify-center md:flex gap-1 p-1 rounded-xl border-2 border-foreground/5 bg-background-light/90 backdrop-blur">
-          <button
-            type="button"
-            className="flex h-full w-auto aspect-square rounded-[8px] items-center justify-center text-foreground/70 hover:text-foreground/90 hover:bg-foreground/5 transition"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-          >
-            {theme === "light" ? (
-              <Moon className="w-6 h-6 sm:w-7 sm:h-7" />
-            ) : (
-              <Sun className="w-6 h-6 sm:w-7 sm:h-7" />
-            )}
-          </button>
-          {idToken ? (
-            <UserDropdown idToken={idToken} items={menuItems} />
-          ) : (
-            <DiscordLoginButton className="h-full rounded-[8px] px-6" />
-          )}
-        </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

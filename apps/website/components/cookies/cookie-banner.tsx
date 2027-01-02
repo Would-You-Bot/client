@@ -36,29 +36,18 @@ export function CookieBanner() {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 bg-hover-light shadow-md z-50">
-        <div className="max-w-8xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-8">
-          <div className="text-sm">
-            We use cookies to enhance your browsing experience and analyze our traffic.
-          </div>
-          <div className="flex flex-wrap justify-center sm:flex-nowrap gap-4">
-            <Button variant="ghost" className="h-10 hover:bg-foreground/5" onClick={() => setShowModal(true)}>
-              Customize
-            </Button>
-            <Button
-              variant="secondary"
-              className="h-10 bg-foreground/10 hover:bg-foreground/5"
-              onClick={handleRequiredOnly}
-            >
-              Required Only
-            </Button>
-            <Button
-              className="h-10 bg-brand-blue-100 hover:bg-brand-blue-200 text-white"
-              onClick={handleAcceptAll}
-            >
-              Accept All
-            </Button>
-          </div>
+      <div className="fixed inset-x-4 bottom-4 z-50 flex flex-col gap-4 rounded-2xl border bg-popover p-5 text-popover-foreground shadow-xl sm:left-auto sm:w-96">
+        <p className="text-sm text-muted-foreground">
+          We use cookies to enhance your browsing experience and analyze our traffic.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={handleAcceptAll}>Accept All</Button>
+          <Button variant="outline" onClick={handleRequiredOnly}>
+            Required Only
+          </Button>
+          <Button variant="ghost" onClick={() => setShowModal(true)}>
+            Customize
+          </Button>
         </div>
       </div>
 

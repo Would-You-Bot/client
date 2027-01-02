@@ -1,1 +1,0 @@
-export { getRandomQuestion } from "./getRandomQuestion";

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wouldyoubot.gg"),
@@ -26,10 +27,9 @@ export const viewport: Viewport = {
 
 export default function Privacy() {
   return (
-    <main className="flex mx-auto w-full max-w-8xl flex-col gap-8 px-8 text-foreground/70">
-      <h1 className="text-4xl font-bold text-brand-red-100 drop-shadow-red-glow">Privacy Policy</h1>
+    <LegalPage title="Privacy Policy">
       <div>
-        <h2 className="mb-4 text-lg font-bold text-foreground">
+        <h2>
           Last updated and effective <strong>January 02, 2027</strong>
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function Privacy() {
         <ul>
           <li>
             - Visit our website at{" "}
-            <Link href="https://wouldyoubot.gg" target={"_blank"} className="text-foreground underline">
+            <Link href="https://wouldyoubot.gg" target={"_blank"}>
               https://wouldyoubot.gg
             </Link>
             .{" "}
@@ -57,7 +57,7 @@ export default function Privacy() {
         <ul>
           <li>
             - &quot;Website,&quot; we are referring to{" "}
-            <Link href="https://wouldyoubot.gg" target={"_blank"} className="text-foreground underline">
+            <Link href="https://wouldyoubot.gg" target={"_blank"}>
               https://wouldyoubot.gg
             </Link>{" "}
             and all its links and extensions.
@@ -92,7 +92,7 @@ export default function Privacy() {
           discontinue use of our Services immediately.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Privacy Statement</h3>
+        <h3>Privacy Statement</h3>
         <p>
           We respect the privacy of your information. We provide this explanation about our information
           practices as a show of our commitment to protect your privacy. This policy describes the types of
@@ -147,7 +147,7 @@ export default function Privacy() {
           make changes is deemed to be acceptance of those changes, so please check the policy every once in a
           while for updates.
         </p>
-        <h3 className="my-4 text-lg font-bold text-foreground">What are your Privacy rights?</h3>
+        <h3>What are your Privacy rights?</h3>
         <p>
           Depending on your region (like the EEA and UK), you have certain rights under applicable data
           protection laws as described in the EU Regulation 2016/679. These may include the right (i) to
@@ -169,23 +169,18 @@ export default function Privacy() {
           <Link
             href="https://ec.europa.eugustice/data-protectun/bodies/authontlesfindex_en.htm"
             target={"_blank"}
-            className="text-foreground underline"
           >
             https://ec.europa.eugustice/data-protectun/bodies/authontlesfindex_en.htm
           </Link>
           . If you are a resident in Switzerland, the contact details for the data protection authorities are
           available here:{" "}
-          <Link
-            href="https://www.edoeb.admin.ch/edoebtenfhome.html"
-            target={"_blank"}
-            className="text-foreground underline"
-          >
+          <Link href="https://www.edoeb.admin.ch/edoebtenfhome.html" target={"_blank"}>
             https://www.edoeb.admin.ch/edoebtenfhome.html
           </Link>
           .
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Age Limit</h3>
+        <h3>Age Limit</h3>
         <p>
           The Bot is not intended for use by individuals under the age of 13. The Creator does not knowingly
           collect personal information from children under 13 years of age. If you are a parent or guardian
@@ -196,7 +191,7 @@ export default function Privacy() {
           paragraph 1, other regions may vary.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Cookie Usage</h3>
+        <h3>Cookie Usage</h3>
         <p>
           To ensure that our app functions as intended, we use cookies. These cookies are necessary for the
           core functionality of the app and cannot be disabled. Additionally, we may use optional analytics
@@ -205,21 +200,15 @@ export default function Privacy() {
           data without tracking or collecting any personally identifiable information, and they do not use
           cookies or store any personal information. However you may opt out of Rybbit and Databuddy Analytics
           tracking by disabling the checkbox in the cookie settings.{" "}
-          <Link href="https://www.rybbit.io/privacy" target={"_blank"} className="text-foreground underline">
+          <Link href="https://www.rybbit.io/privacy" target={"_blank"}>
             See the Rybbit Analytics Data Policy.
           </Link>
-          <Link
-            href="https://www.databuddy.cc/privacy"
-            target={"_blank"}
-            className="text-foreground underline"
-          >
+          <Link href="https://www.databuddy.cc/privacy" target={"_blank"}>
             See the Databuddy Analytics Data Policy.
           </Link>
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">
-          Information We Collect and How We Collect It
-        </h3>
+        <h3>Information We Collect and How We Collect It</h3>
         <p>
           Personally Identifiable Information. On our website, we only collect personally identifiable
           information from individuals that they provide to us voluntarily. This means we do not require you
@@ -232,11 +221,7 @@ export default function Privacy() {
         </p>
         <ul>
           <li>
-            <Link
-              href="https://en.wikipedia.org/wiki/HTTP_cookie"
-              target={"_blank"}
-              className="text-foreground underline"
-            >
+            <Link href="https://en.wikipedia.org/wiki/HTTP_cookie" target={"_blank"}>
               Cookies (or browser cookies)
             </Link>
             . You may refuse to accept browser cookies by activating the appropriate setting on your browser.
@@ -246,7 +231,7 @@ export default function Privacy() {
           </li>
         </ul>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Votes, Answers and Usage Statistics</h3>
+        <h3>Votes, Answers and Usage Statistics</h3>
         <p>When you play with our Bot in a server, a group chat or a direct message, we store:</p>
         <ul>
           <li>
@@ -287,7 +272,7 @@ export default function Privacy() {
           of this policy.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">User-Generated Content</h3>
+        <h3>User-Generated Content</h3>
         <p>
           We collect and store content you create or upload on our platform, such as question packs for
           &quot;Would You Rather,&quot; &quot;Truth or Dare,&quot; and other custom question types. This may
@@ -308,27 +293,27 @@ export default function Privacy() {
           <li>- To ensure compliance with our content guidelines.</li>
         </ul>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Public Access to Content:</h3>
+        <h3>Public Access to Content:</h3>
         <p>
           If you choose to make your question packs public, they will be accessible to other users on our
           platform and may also be shared with third-party services that integrate with our platform (e.g.,
           our Discord bot or APIs) and therefor you are solely responsible for making them public.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Retention and Deletion:</h3>
+        <h3>Retention and Deletion:</h3>
         <p>
           User-generated content is retained as long as necessary to fulfill the purposes outlined in this
           privacy policy. If you delete a question pack or request its removal, we will delete the associated
           data unless required to retain it for legal or compliance purposes when applicable.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Imported Files:</h3>
+        <h3>Imported Files:</h3>
         <p>
           If you upload files, such as JSON files, to create question packs, the same rules and policies apply
           to this content as outlined above
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Third-Party Websites Disclaimer</h3>
+        <h3>Third-Party Websites Disclaimer</h3>
         <p>
           This website or messages distributed by our bot may contain links to third-party websites. These
           linked websites are not under our control, and we are not responsible for the privacy practices or
@@ -342,7 +327,7 @@ export default function Privacy() {
           practices of any third party website or tool.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">The Way We Use Information</h3>
+        <h3>The Way We Use Information</h3>
         <p>
           This Privacy Statement governs use of the information that you provide to us through the website or
           bot. It does not govern the manner in which we may use information obtained from other sources (such
@@ -376,7 +361,7 @@ export default function Privacy() {
         <p>
           <br />
           We may also use or disclose information to resolve disputes, investigate problems or enforce our{" "}
-          <Link href="/terms" target={"_blank"} className="text-foreground underline">
+          <Link href="/terms" target={"_blank"}>
             Terms of Service
           </Link>
           . At times, we may review status or activity of multiple users to do so. We may disclose or access
@@ -386,9 +371,7 @@ export default function Privacy() {
           enhance our site based on the usage pattern we receive.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">
-          Do California residents have specific privacy rights?
-        </h3>
+        <h3>Do California residents have specific privacy rights?</h3>
         <p>
           California Civil Code Section 1798.83, also known as the &quot;Shine The Light&quot; law, permits
           our users who are California residents to request and obtain from us, once a year and free of
@@ -404,7 +387,7 @@ export default function Privacy() {
           Website, but please be aware that the data may not be completely or comprehensively removed from all
           our systems (e.g. backups etc.).
         </p>
-        <h3 className="my-4 text-lg font-bold text-foreground">Do we make updates to this notice?</h3>
+        <h3>Do we make updates to this notice?</h3>
         <p>
           We may update this privacy notice at any given time. The updated version will be indicated by an
           updated &quot;Revised&quot; date and the updated version will be effective as soon as it is
@@ -414,39 +397,35 @@ export default function Privacy() {
           information.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">In case of a data breach</h3>
+        <h3>In case of a data breach</h3>
         <p>
           As applicable by EU law if a personal data breach occurs by no fault of our own and it results to
           high risk to the rights and freedoms of the user we shall take every reasonable step to communicate
           to you about the data breach without undue delay and the proper law enforcement authorities.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">Governing law and jurisdiction</h3>
+        <h3>Governing law and jurisdiction</h3>
         <p>
           For any legal disputes related to this privacy policy the laws of the Federal Republic of Germany
           are applicable and the courts of the Federal Republic of Germany have jurisdiction.
         </p>
 
-        <h3 className="my-4 text-lg font-bold text-foreground">
-          How can you contact us about this privacy policy?
-        </h3>
+        <h3>How can you contact us about this privacy policy?</h3>
         <p>
           If you have any questions or comments about this notice, you may email us at
           dominik@wouldyoubot.com.
         </p>
-        <h3 className="my-4 text-lg font-bold text-foreground">
-          How can you review, update, or delete the data we collect from you?
-        </h3>
+        <h3>How can you review, update, or delete the data we collect from you?</h3>
         <p>
           Based on the applicable laws of your country, you may have the right to request access to the
           personal information we collect from you, change that information, or delete it in some
           circumstances. To request to review, update, or delete your personal Information, please visit:{" "}
-          <Link href="/discord" target={"_blank"} className="text-foreground underline">
+          <Link href="/discord" target={"_blank"} prefetch={false}>
             https://wouldyoubot.gg/discord
           </Link>
           .
         </p>
       </div>
-    </main>
+    </LegalPage>
   );
 }
