@@ -13,6 +13,7 @@ const MENTIONED_COMMANDS = [
   "whatwouldyoudo",
   "mostlikelyto",
   "higherlower",
+  "twotruths",
   "truth",
   "dare",
   "privacy",

@@ -8,7 +8,7 @@ export const QUESTION_TYPES = [
   "mostlikelyto",
 ] as const;
 
-export const GAMES = [...QUESTION_TYPES, "random", "higherlower"] as const;
+export const GAMES = [...QUESTION_TYPES, "random", "higherlower", "twotruths"] as const;
 
 export const VOTE_TYPES = ["wouldyourather", "neverhaveiever", "mostlikelyto"] as const;
 

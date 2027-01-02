@@ -14,6 +14,7 @@ import {
   QuestionMessages,
   Questions,
   RepositoriesLive,
+  TwoTruthsRounds,
   Users,
   VoterPrivacy,
   Votes,
@@ -23,6 +24,8 @@ import {
   higherLowerStats,
   memberVoteEntries,
   questionStats,
+  twoTruthsGuesses,
+  twoTruthsRounds,
   votes as votesTable,
 } from "../src/schema/index.ts";
 import { TestDatabase } from "../src/testing/index.ts";
@@ -267,6 +270,61 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
           total: 4,
           leaders: [{ targetId: "anna", votePrivacy: false, votes: 3, rank: 1 }],
         });
+      }),
+    );
+
+    it.effect("keeps guesses of a round until it is revealed and forgets them soon", () =>
+      Effect.gen(function* () {
+        const db = yield* Database;
+        const rounds = yield* TwoTruthsRounds;
+        const users = yield* Users;
+        const round = {
+          id: "round",
+          authorId: "author",
+          language: "de_DE",
+          lie: 2,
+          revealsAt: new Date(Date.now() - 1000),
+          revealedAt: null,
+        } as const;
+        yield* rounds.create(round);
+        assert.deepStrictEqual(yield* rounds.find("round"), round);
+        assert.strictEqual(yield* rounds.guess("round", "g1", 1), 1);
+        assert.strictEqual(yield* rounds.guess("round", "g1", 2), 1);
+        assert.strictEqual(yield* rounds.guess("round", "g2", 2), 2);
+        assert.strictEqual(yield* rounds.guess("round", "g3", 3), 3);
+        assert.isNull(yield* rounds.guess("missing", "g1", 1));
+        yield* users.toggleVotePrivacy("g2");
+
+        assert.deepStrictEqual(yield* rounds.due(new Date(), 10), []);
+        yield* rounds.locate("round", { channelId: "c", messageId: "m" });
+        assert.deepStrictEqual(yield* rounds.due(new Date(), 10), [
+          { id: "round", channelId: "c", messageId: "m" },
+        ]);
+
+        const result = { guesses: [0, 2, 1] as const, winnerIds: ["g1"] };
+        assert.deepStrictEqual(yield* rounds.reveal(round), result);
+        assert.deepStrictEqual(yield* rounds.reveal(round), result);
+        assert.isNull(yield* rounds.guess("round", "g4", 1));
+        yield* rounds.forgetMessage("round");
+        assert.deepStrictEqual(yield* rounds.due(new Date(), 10), []);
+
+        yield* rounds.create({ ...round, id: "open" });
+        yield* rounds.create({ ...round, id: "abandoned" });
+        yield* rounds.removeOld;
+        assert.isNotNull(yield* rounds.find("round"));
+        yield* db
+          .update(twoTruthsRounds)
+          .set({ revealedAt: sql`now() - interval '25 hours'` })
+          .where(eq(twoTruthsRounds.id, "round"));
+        yield* db
+          .update(twoTruthsRounds)
+          .set({ createdAt: sql`now() - interval '8 days'` })
+          .where(eq(twoTruthsRounds.id, "abandoned"));
+        yield* rounds.removeOld;
+        assert.isNull(yield* rounds.find("round"));
+        assert.isNull(yield* rounds.find("abandoned"));
+        assert.isNotNull(yield* rounds.find("open"));
+        assert.isEmpty(yield* db.select().from(twoTruthsGuesses));
       }),
     );
 

@@ -9,6 +9,7 @@ import { HigherLowerGames } from "./higher-lower-games.ts";
 import { MemberVotes } from "./member-votes.ts";
 import { QuestionMessages } from "./question-messages.ts";
 import { Questions } from "./questions.ts";
+import { TwoTruthsRounds } from "./two-truths-rounds.ts";
 import { Users } from "./users.ts";
 import { VoterPrivacy } from "./voter-privacy.ts";
 import { Votes } from "./votes.ts";
@@ -24,6 +25,7 @@ export const RepositoriesLive = Layer.mergeAll(
   MemberVotes.layer,
   QuestionMessages.layer,
   Questions.layer,
+  TwoTruthsRounds.layer,
   Users.layer,
   VoterPrivacy.layer,
   Votes.layer,

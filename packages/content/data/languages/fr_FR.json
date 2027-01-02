@@ -50,7 +50,7 @@
     "turnOff": "Désactiver",
     "on": "Activé",
     "off": "Désactivé",
-    "desc": "Quand l'anonymat est activé, ton nom d'utilisateur n'apparaît plus dans les résultats des votes ! Tes votes sont alors complètement anonymes. Personne ne peut non plus voter pour toi dans Qui est le plus susceptible."
+    "desc": "Quand l'anonymat est activé, ton nom d'utilisateur n'apparaît plus dans les résultats des votes ! Tes votes sont alors complètement anonymes. Personne ne peut non plus voter pour toi dans Qui est le plus susceptible. Ton nom reste aussi caché dans Deux vérités, un mensonge."
   },
   "Leaderboard": {
     "none": "Aucune donnée trouvée pour le classement.",
@@ -172,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## Qu'est-ce que Would You ? \n\n **Would You** est un bot qui te permet de jouer avec tes amis sur Discord, de t'amuser et d'apprendre à mieux connaître les autres. \n## Principaux modes de jeu \n Les modes de jeu de <:roundyou:1009964111045607525> **Would You** sont </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}> et bien sûr </truth:{truth}> ou </dare:{dare}> ! \n## Configurer le bot \n Avec les commandes **/settings**, tu peux modifier les **temps d'attente** des boutons et activer ou désactiver la **question du jour** et les **messages de bienvenue**. \n## Confidentialité \n Si tu ne veux pas apparaître dans les classements ou les votes, tu peux modifier tes paramètres de confidentialité avec </privacy:{privacy}>. Pour savoir quelles données nous stockons, consulte notre [**politique de confidentialité**](https://wouldyoubot.gg/privacy)"
+      "description": "## Qu'est-ce que Would You ? \n\n **Would You** est un bot qui te permet de jouer avec tes amis sur Discord, de t'amuser et d'apprendre à mieux connaître les autres. \n## Principaux modes de jeu \n Les modes de jeu de <:roundyou:1009964111045607525> **Would You** sont </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}>, </twotruths:{twotruths}> et bien sûr </truth:{truth}> ou </dare:{dare}> ! \n## Configurer le bot \n Avec les commandes **/settings**, tu peux modifier les **temps d'attente** des boutons et activer ou désactiver la **question du jour** et les **messages de bienvenue**. \n## Confidentialité \n Si tu ne veux pas apparaître dans les classements ou les votes, tu peux modifier tes paramètres de confidentialité avec </privacy:{privacy}>. Pour savoir quelles données nous stockons, consulte notre [**politique de confidentialité**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Support Would You",
@@ -258,9 +258,9 @@
             "text": "</wouldyourather:{wouldyourather}> Choisis une option sur deux\n</neverhaveiever:{neverhaveiever}> Dis si tu l'as déjà fait\n</whatwouldyoudo:{whatwouldyoudo}> Dis ce que tu ferais\n</truth:{truth}>, </dare:{dare}> ou </random:{random}> Action ou vérité\n</mostlikelyto:{mostlikelyto}> Vote pour la personne qui correspond le mieux\n</topic:{topic}> Lance une conversation"
           },
           "2": {
-            "label": "Plus ou moins",
-            "hint": "Devine ce qui est le plus recherché",
-            "text": "Commence avec </higherlower:{higherlower}> et devine lequel des deux sujets est le plus recherché. Regarde les meilleurs scores avec </leaderboard:{leaderboard}>."
+            "label": "Autres jeux",
+            "hint": "Plus ou moins et Deux vérités, un mensonge",
+            "text": "Commence avec </higherlower:{higherlower}> et devine lequel des deux sujets est le plus recherché. Regarde les meilleurs scores avec </leaderboard:{leaderboard}>.\n\nÉcris deux vérités et un mensonge avec </twotruths:{twotruths}> et laisse les autres deviner lequel est faux."
           },
           "3": {
             "label": "Tes propres questions",
@@ -491,7 +491,8 @@
       "channelType": "Configurer les types par salon",
       "setGlobal": "Clique sur le type à définir pour tout le serveur.",
       "setChannel": "Choisis un salon auquel ajouter un type de question.",
-      "typeRegex": "Tu dois fournir un type valide : `regular`, `custom` ou `mixed`."
+      "typeRegex": "Tu dois fournir un type valide : `regular`, `custom` ou `mixed`.",
+      "twoTruths": "Activer Deux vérités, un mensonge"
     },
     "modal": {
       "dailyIntervalTitle": "Heure de publication quotidienne",
@@ -555,7 +556,8 @@
         "webhook": "Webhook de la question du jour",
         "webhookDesc": "Nom d'utilisateur et avatar personnalisés",
         "style": "Style des messages",
-        "styleDesc": "L'apparence des questions et des jeux"
+        "styleDesc": "L'apparence des questions et des jeux",
+        "twoTruthsDesc": "Permet de publier ses propres phrases"
       },
       "questions": {
         "overviewDesc": "Paramètres actuels des types de questions",
@@ -728,6 +730,43 @@
     },
     "error": {
       "user": "Cette partie n'est pas la tienne, c'est celle de **{user}**. Lance ta propre partie avec </higherlower:1153718305903890554> !"
+    }
+  },
+  "TwoTruths": {
+    "title": "Deux vérités, un mensonge",
+    "form": {
+      "first": "Première vérité",
+      "second": "Deuxième vérité",
+      "lie": "Ton mensonge",
+      "firstHint": "Tout le monde ici pourra lire ce que tu écris. Les liens ne marchent pas.",
+      "lieHint": "Rends-le crédible. Le bot mélange l'ordre.",
+      "firstExample": "Je suis déjà passé à la télé",
+      "secondExample": "Je ne sais pas siffler",
+      "lieExample": "J'ai croisé un lama dans un ascenseur"
+    },
+    "question": "{user} a écrit trois phrases. Laquelle est le mensonge ?",
+    "guesses": "Réponses : {count}",
+    "timer": "{user} peut révéler la réponse à tout moment, les autres {time}.",
+    "reveal": "Révéler",
+    "guessed": "Tu as choisi le numéro **{number}**. Tu peux changer d'avis jusqu'à la révélation.",
+    "answer": "Le numéro **{number}** est le mensonge !",
+    "true": "Vrai",
+    "lie": "Mensonge",
+    "right": "**Bonne réponse :** {users}",
+    "fooled": "**Tombés dans le piège :** {count}",
+    "everyone": "{user} a piégé tout le monde !",
+    "nobody": "Personne n'a répondu.",
+    "mine": "À mon tour",
+    "writtenBy": "Écrit par {user}",
+    "error": {
+      "author": "Ce sont tes propres phrases. C'est aux autres de deviner.",
+      "onlyAuthor": "Pour l'instant, seul le compte {user} peut révéler la réponse. Les autres pourront le faire {time}.",
+      "gone": "Cette partie est terminée et la réponse n'est plus enregistrée.",
+      "disabled": "Deux vérités, un mensonge est désactivé sur ce serveur.",
+      "permission": "Pour jouer, il te faut la permission d'envoyer des messages dans ce salon.",
+      "different": "Écris trois phrases différentes. Voici ce que tu as écrit :",
+      "links": "Les liens ne sont pas autorisés dans tes phrases. Voici ce que tu as écrit :",
+      "hidden": "Cette partie n'est visible que par toi, car ce serveur masque les messages des applications qui n'y ont pas été ajoutées. Joue en message privé, dans un groupe ou sur un serveur où le bot est présent."
     }
   },
   "Premium": {

@@ -11,12 +11,14 @@ import { settingsPrompts } from "./settings/prompts.ts";
 import { settingsSelects } from "./settings/selects.ts";
 import { settingsToggles } from "./settings/toggles.ts";
 import { welcomeEmbedComponents, welcomeEmbedModals } from "./settings/welcome-embed.ts";
+import { twoTruthsComponents, twoTruthsModals } from "./two-truths.ts";
 import { votingComponents } from "./voting.ts";
 
 export const components: ReadonlyArray<ComponentHandler> = [
   ...questionButtons,
   ...votingComponents,
   ...higherLowerComponents,
+  ...twoTruthsComponents,
   leaderboardButton,
   ...customQuestionComponents,
   ...guidePages,
@@ -29,4 +31,8 @@ export const components: ReadonlyArray<ComponentHandler> = [
   ...welcomeEmbedComponents,
 ];
 
-export const modals: ReadonlyArray<ModalHandler> = [...settingsModals, ...welcomeEmbedModals];
+export const modals: ReadonlyArray<ModalHandler> = [
+  ...settingsModals,
+  ...twoTruthsModals,
+  ...welcomeEmbedModals,
+];

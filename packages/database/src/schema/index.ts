@@ -3,4 +3,5 @@ export { channelWebhooks, guildChannelModes, guildReplayChannels, guildScores, g
 export * from "./questions.ts";
 export * from "./runtime.ts";
 export * from "./stats.ts";
+export * from "./two-truths.ts";
 export * from "./users.ts";

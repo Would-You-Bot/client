@@ -13,9 +13,9 @@ const questionCommand = (
   game: QuestionGameId,
   description: string,
   localizations: LocalizationMap,
-  needsOthers = false,
+  withOthers = false,
 ): Command => ({
-  data: commandData(name, description, { localizations, everywhere: true, needsOthers }),
+  data: commandData(name, description, { localizations, everywhere: !withOthers, withOthers }),
   access: "anyone",
   cooldown: true,
   run: Effect.fn(`commands.${name}`)(function* (context) {

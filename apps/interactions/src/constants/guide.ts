@@ -24,6 +24,7 @@ export const GUIDE_COMMANDS = [
   "settings",
   "topic",
   "truth",
+  "twotruths",
   "whatwouldyoudo",
   "wouldyourather",
 ] as const;

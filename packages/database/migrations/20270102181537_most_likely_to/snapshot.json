@@ -2,8 +2,8 @@
   "type": "diff",
   "version": "10",
   "dialect": "postgres",
-  "id": "140249ff-352d-4b72-9a59-e8180b7ba200",
-  "prevIds": ["d7ae2f32-ae76-4fb3-92b0-fdacbb34cde0"],
+  "id": "16add9b9-b19a-4cfd-9bbe-69b24a8abbb0",
+  "prevIds": ["57fe88eb-e712-4129-8637-7dc5ccbd880d"],
   "footprints": [
     {
       "statementType": "create_table",
@@ -114,7 +114,7 @@
         "n|col|public.user_game_stats.game",
         "e|col|public.user_game_stats.game"
       ],
-      "sqlHash": "3150f205fb30c8e4"
+      "sqlHash": "bb3e70ea72538d06"
     },
     {
       "statementType": "alter_check",
@@ -285,7 +285,7 @@
       "op": "alter",
       "key": "checks\u0000[\"public\",\"user_game_stats\",\"user_game_stats_game_check\"]",
       "set": {
-        "value": "\"game\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto', 'random', 'higherlower')"
+        "value": "\"game\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto', 'random', 'higherlower', 'twotruths')"
       }
     },
     {

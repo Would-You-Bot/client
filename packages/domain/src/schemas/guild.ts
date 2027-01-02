@@ -51,6 +51,7 @@ export const Guild = Schema.Struct({
   messageStyle: MessageStyle,
   wyrSplit: Schema.Boolean,
   settingsRoleId: nullableText,
+  twoTruthsEnabled: Schema.Boolean,
 
   premium: Schema.Boolean,
   premiumPending: Schema.Boolean,

@@ -67,6 +67,7 @@ export const guilds = snakeCase.table(
     messageStyle: text({ enum: MESSAGE_STYLES }).notNull().default("embed"),
     wyrSplit: boolean().notNull().default(false),
     settingsRoleId: text(),
+    twoTruthsEnabled: boolean().notNull().default(true),
 
     premium: boolean().notNull().default(false),
     premiumPending: boolean().notNull().default(false),

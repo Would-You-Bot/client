@@ -29,3 +29,4 @@ GROUP BY question.id ORDER BY voters DESC LIMIT 20;
 - Reactions of classic questions and daily messages are read once, a day after sending, without the bot's own.
 - Item ids are the ids in `packages/content/data/higher-lower.json`.
 - Every night the user ids of votes and finished Higher or Lower games older than 12 months are replaced with random values. The numbers stay. The same happens to the people who got votes in Most Likely To.
+- Two Truths and a Lie has no statistics of its own. `user_game_stats` counts how often its form was opened with the command (`command_uses`) and the button (`replay_uses`). See [Two Truths and a Lie](two-truths.md) for what is stored.

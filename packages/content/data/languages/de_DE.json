@@ -50,7 +50,7 @@
     "turnOff": "Ausschalten",
     "on": "Ein",
     "off": "Aus",
-    "desc": "Wenn du den Privatsphäre-Modus einschaltest, wird dein Benutzername nicht mehr in den Abstimmungsergebnissen angezeigt! Deine Stimmen sind dann völlig anonym. Bei „Wer würde am ehesten“ kann dann auch niemand für dich stimmen."
+    "desc": "Wenn du den Privatsphäre-Modus einschaltest, wird dein Benutzername nicht mehr in den Abstimmungsergebnissen angezeigt! Deine Stimmen sind dann völlig anonym. Bei „Wer würde am ehesten“ kann dann auch niemand für dich stimmen. Auch bei „Zwei Wahrheiten, eine Lüge“ bleibt dein Name dann verborgen."
   },
   "Leaderboard": {
     "none": "Es wurden keine Daten für die Bestenliste gefunden.",
@@ -172,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## Was ist Would You? \n\n **Would You** ist ein Bot, mit dem du und deine Freunde auf Discord Spiele spielen, Spaß haben und euch besser kennenlernen könnt. \n## Die wichtigsten Spielmodi \n Zu den Spielmodi von <:roundyou:1009964111045607525> **Would You** gehören </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}> und natürlich </truth:{truth}> oder </dare:{dare}>! \n## Bot einrichten \n Mit den **/settings**-Befehlen kannst du die **Cooldowns** der Buttons ändern und die **Frage des Tages** oder die **Willkommensnachrichten** ein- und ausschalten. \n## Privatsphäre \n Wenn du nicht in Bestenlisten oder Abstimmungen auftauchen möchtest, kannst du deine Datenschutzeinstellungen mit </privacy:{privacy}> anpassen. Welche Daten wir speichern, erfährst du in unserer [**Datenschutzerklärung**](https://wouldyoubot.gg/privacy)"
+      "description": "## Was ist Would You? \n\n **Would You** ist ein Bot, mit dem du und deine Freunde auf Discord Spiele spielen, Spaß haben und euch besser kennenlernen könnt. \n## Die wichtigsten Spielmodi \n Zu den Spielmodi von <:roundyou:1009964111045607525> **Would You** gehören </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}>, </twotruths:{twotruths}> und natürlich </truth:{truth}> oder </dare:{dare}>! \n## Bot einrichten \n Mit den **/settings**-Befehlen kannst du die **Cooldowns** der Buttons ändern und die **Frage des Tages** oder die **Willkommensnachrichten** ein- und ausschalten. \n## Privatsphäre \n Wenn du nicht in Bestenlisten oder Abstimmungen auftauchen möchtest, kannst du deine Datenschutzeinstellungen mit </privacy:{privacy}> anpassen. Welche Daten wir speichern, erfährst du in unserer [**Datenschutzerklärung**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Would You Support",
@@ -258,9 +258,9 @@
             "text": "</wouldyourather:{wouldyourather}> Wähle eine von zwei Möglichkeiten\n</neverhaveiever:{neverhaveiever}> Sag, ob du es schon getan hast\n</whatwouldyoudo:{whatwouldyoudo}> Sag, was du tun würdest\n</truth:{truth}>, </dare:{dare}> oder </random:{random}> Wahrheit oder Pflicht\n</mostlikelyto:{mostlikelyto}> Stimme ab, zu wem es am besten passt\n</topic:{topic}> Starte ein Gespräch"
           },
           "2": {
-            "label": "Höher oder niedriger",
-            "hint": "Rate, wonach öfter gesucht wird",
-            "text": "Starte mit </higherlower:{higherlower}> und rate, welcher von zwei Begriffen öfter gesucht wird. Die besten Ergebnisse siehst du mit </leaderboard:{leaderboard}>."
+            "label": "Weitere Spiele",
+            "hint": "Höher oder niedriger und Zwei Wahrheiten, eine Lüge",
+            "text": "Starte mit </higherlower:{higherlower}> und rate, welcher von zwei Begriffen öfter gesucht wird. Die besten Ergebnisse siehst du mit </leaderboard:{leaderboard}>.\n\nSchreib mit </twotruths:{twotruths}> zwei Wahrheiten und eine Lüge und lass die anderen raten, was gelogen ist."
           },
           "3": {
             "label": "Eigene Fragen",
@@ -491,7 +491,8 @@
       "setGlobal": "Klicke auf den Typ, der überall gelten soll.",
       "customPerm": "Rolle für eigene Fragen festlegen",
       "setChannel": "Wähle einen Kanal, für den du einen Fragetyp festlegen möchtest.",
-      "typeRegex": "Du musst einen gültigen Typ angeben: `regular`, `custom` oder `mixed`."
+      "typeRegex": "Du musst einen gültigen Typ angeben: `regular`, `custom` oder `mixed`.",
+      "twoTruths": "Zwei Wahrheiten, eine Lüge umschalten"
     },
     "modal": {
       "dailyIntervalTitle": "Uhrzeit der täglichen Nachricht",
@@ -555,7 +556,8 @@
         "webhook": "QOTD-Webhook",
         "webhookDesc": "Eigener Benutzername und Avatar",
         "style": "Nachrichtenstil",
-        "styleDesc": "Wie Fragen und Spiele aussehen"
+        "styleDesc": "Wie Fragen und Spiele aussehen",
+        "twoTruthsDesc": "Hier schreiben Mitglieder eigene Aussagen"
       },
       "questions": {
         "overviewDesc": "Aktuelle Einstellungen für Fragetypen",
@@ -728,6 +730,43 @@
     },
     "error": {
       "user": "Das ist nicht dein Spiel, es gehört **{user}**. Starte dein eigenes Spiel mit </higherlower:1153718305903890554>!"
+    }
+  },
+  "TwoTruths": {
+    "title": "Zwei Wahrheiten, eine Lüge",
+    "form": {
+      "first": "Erste Wahrheit",
+      "second": "Zweite Wahrheit",
+      "lie": "Deine Lüge",
+      "firstHint": "Alle in diesem Chat können lesen, was du schreibst. Links gehen nicht.",
+      "lieHint": "Lass sie echt klingen. Der Bot mischt die Reihenfolge.",
+      "firstExample": "Ich war schon mal im Fernsehen",
+      "secondExample": "Ich kann nicht pfeifen",
+      "lieExample": "Ich habe mal ein Lama im Aufzug getroffen"
+    },
+    "question": "{user} hat drei Aussagen geschrieben. Welche ist gelogen?",
+    "guesses": "Tipps: {count}",
+    "timer": "{user} kann jederzeit auflösen, alle anderen {time}.",
+    "reveal": "Auflösen",
+    "guessed": "Du hast auf Nummer **{number}** getippt. Bis zur Auflösung kannst du deinen Tipp ändern.",
+    "answer": "Nummer **{number}** ist gelogen!",
+    "true": "Wahr",
+    "lie": "Lüge",
+    "right": "**Richtig getippt:** {users}",
+    "fooled": "**Reingefallen:** {count}",
+    "everyone": "{user} hat alle reingelegt!",
+    "nobody": "Niemand hat getippt.",
+    "mine": "Ich bin dran",
+    "writtenBy": "Geschrieben von {user}",
+    "error": {
+      "author": "Das sind deine eigenen Aussagen. Die anderen müssen raten.",
+      "onlyAuthor": "Jetzt kann nur {user} auflösen. Alle anderen können es {time}.",
+      "gone": "Diese Runde ist vorbei und die Lösung ist nicht mehr gespeichert.",
+      "disabled": "„Zwei Wahrheiten, eine Lüge“ ist auf diesem Server ausgeschaltet.",
+      "permission": "Zum Mitspielen brauchst du die Berechtigung, in diesem Kanal Nachrichten zu senden.",
+      "different": "Schreib drei verschiedene Aussagen. Das hast du geschrieben:",
+      "links": "Links sind in deinen Aussagen nicht erlaubt. Das hast du geschrieben:",
+      "hidden": "Nur du siehst diese Runde, weil dieser Server Nachrichten von Apps versteckt, die nicht zu ihm gehören. Spiel in einer Direktnachricht, einem Gruppenchat oder auf einem Server mit dem Bot."
     }
   },
   "Premium": {

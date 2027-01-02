@@ -118,6 +118,12 @@
     "usage": "/truth"
   },
   {
+    "name": "twotruths",
+    "category": "Games",
+    "description": "Starts a round of 'Two Truths and a Lie'.",
+    "usage": "/twotruths"
+  },
+  {
     "name": "type",
     "category": "Settings",
     "description": "Changes the kind of questions you get.",
