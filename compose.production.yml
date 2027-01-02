@@ -10,39 +10,41 @@ services:
 
   interactions:
     build:
-      context: ..
+      context: .
       target: interactions
     image: would-you/interactions
     restart: unless-stopped
-    env_file: ../.env
+    env_file: .env
     environment:
       DISCORD_API_URL: http://nirn-proxy:8080/api
-    ports: ["127.0.0.1:${INTERACTIONS_PORT:-3000}:3000"]
+      DATABASE_MAX_CONNECTIONS: "10"
+    expose: ["3000"]
     depends_on: [nirn-proxy]
     mem_limit: 512m
 
   gateway:
     build:
-      context: ..
+      context: .
       target: gateway
     image: would-you/gateway
     restart: unless-stopped
-    env_file: ../.env
+    env_file: .env
     environment:
       DISCORD_API_URL: http://nirn-proxy:8080/api
       INTERACTIONS_URL: http://interactions:3000
     depends_on:
       interactions:
         condition: service_healthy
+    profiles: [gateway]
     mem_limit: 256m
 
   website:
     build:
-      context: ..
+      context: .
       target: website
     image: would-you/website
     restart: unless-stopped
-    env_file: ../.env
+    env_file: .env
     environment:
       PORT: "2123"
     ports: ["127.0.0.1:${WEBSITE_PORT:-2123}:2123"]
@@ -51,8 +53,12 @@ services:
 
   migrate:
     build:
-      context: ..
+      context: .
       target: migrate
     image: would-you/migrate
-    env_file: ../.env
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_MAX_CONNECTIONS: "5"
+    command: ["sleep", "infinity"]
     profiles: [migrate]

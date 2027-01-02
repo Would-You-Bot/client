@@ -1,12 +1,14 @@
 # Deployment
 
-`deploy/docker-compose.yml` runs the gateway, the interactions service and [davfsa/nirn-proxy](https://github.com/davfsa/nirn-proxy), a maintained fork of the archived `germanoeich/nirn-proxy`. Every Discord API call goes through the proxy.
+`compose.production.yml` runs the gateway, the interactions service and [davfsa/nirn-proxy](https://github.com/davfsa/nirn-proxy), a maintained fork of the archived `germanoeich/nirn-proxy`. Every Discord API call goes through the proxy.
 
 ```sh
-docker compose -f deploy/docker-compose.yml up -d --build
+docker compose -f compose.production.yml --profile gateway up -d --build
 ```
 
-The interactions service listens on `127.0.0.1:3000`. Put your HTTPS proxy in front of it and expose these paths:
+It reads its settings from `.env` next to the file. Without `--profile gateway`, or `COMPOSE_PROFILES=gateway` in `.env`, the bot does not connect to Discord.
+
+The interactions service listens on port 3000 inside the Docker network. In Dokploy add the domain to the service `interactions` with port 3000. These paths must be reachable:
 
 | Path                                   | Caller                                    |
 | -------------------------------------- | ----------------------------------------- |
@@ -51,7 +53,7 @@ The website in this repo reads the same rows from Postgres.
 ## Website
 
 ```sh
-docker compose -f deploy/docker-compose.yml --profile website up -d --build website
+docker compose -f compose.production.yml --profile website up -d --build website
 ```
 
 It listens on `127.0.0.1:2123` and needs no secrets during the build. It reads these values when it runs:
@@ -72,19 +74,20 @@ The Stripe webhook needs the events `customer.subscription.created`, `customer.s
 
 The migration can be repeated. It writes the same rows again and never deletes from MongoDB.
 
-1. Create the Postgres database and deploy only the interactions service, without the gateway.
+1. Create the Postgres database and deploy without the gateway profile. Set `SCHEDULER=external`, so the new bot sends no daily messages yet.
 2. Run the first copy while the old bot is still live. Set `MONGODB_URI` and `ENCRYPTION_KEY` (the old bot's key, it decrypts saved webhooks).
 
    ```sh
-   docker compose -f deploy/docker-compose.yml run --rm --build migrate
+   docker compose -f compose.production.yml --profile migrate up -d --build migrate
+   docker compose -f compose.production.yml exec migrate pnpm --silent migrate:mongo
    ```
 
    It prints what it filled, repaired and skipped, then compares the counts. It fails when they differ.
 3. Deploy the website from this repo, see [website](#website). The old one writes purchases to MongoDB, so they do not reach the new bot. `/sync` can recover a single server.
 4. Stop the old bot and the separate daily message service, so nothing is sent twice.
 5. Run the copy again with the same command to pick up the last changes. It refuses to run once the new gateway has started, so that it cannot overwrite newer data.
-6. Run `pnpm commands:register` with the production token.
-7. Start the gateway. The bot works from here, because the gateway also forwards interactions.
+6. Run `node dist/register.mjs` in the interactions container to register the commands.
+7. Remove `SCHEDULER=external` and start the gateway. The bot works from here, because the gateway also forwards interactions.
 8. Set the Interactions Endpoint URL in the Discord developer portal to `https://<your domain>/interactions`. Commands then reach the service directly and keep working while the gateway restarts.
 
 Messages sent by the old bot keep working. Old embeds stay embeds, and Components V2 cards stay cards when a button updates them.
