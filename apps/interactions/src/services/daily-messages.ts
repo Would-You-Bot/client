@@ -33,7 +33,7 @@ export class DailyMessages extends Context.Service<
   static readonly layer = Layer.effect(
     DailyMessages,
     Effect.gen(function* () {
-      const { applicationId } = yield* AppConfig;
+      const { applicationId, dailyStartAt } = yield* AppConfig;
       const { call } = yield* Discord;
       const webhooks = yield* Webhooks;
       const channelWebhooks = yield* ChannelWebhooks;
@@ -43,7 +43,7 @@ export class DailyMessages extends Context.Service<
       const tenantId = TenantId.make(DAILY_TENANT);
 
       const schedule = Effect.gen(function* () {
-        const due = yield* runs.claimDue(new Date(yield* Clock.currentTimeMillis));
+        const due = yield* runs.claimDue(new Date(yield* Clock.currentTimeMillis), dailyStartAt);
         const queued = yield* Effect.forEach(
           due,
           (run) =>
