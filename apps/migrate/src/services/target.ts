@@ -1,9 +1,11 @@
 import { Database, DatabaseError } from "@would-you/database";
 import { gatewayShards, guilds } from "@would-you/database/schema";
 import { count, getColumns, inArray, type SQL, sql } from "drizzle-orm";
-import { Array, Context, Effect, Layer } from "effect";
+import { Array, Context, Effect, Layer, Schedule } from "effect";
+import { RETRYABLE_CODES, WRITE_ATTEMPTS } from "../constants/retry.ts";
 import { GUILD_CHILD_TABLES, MAX_QUERY_PARAMETERS, TABLES } from "../constants/tables.ts";
 import type { RowsByTable, TableName, Transformed } from "../types/rows.ts";
+import { rootCause } from "../utils/root-cause.ts";
 
 const failed = (operation: string) => (cause: unknown) => new DatabaseError({ operation, cause });
 
@@ -67,7 +69,14 @@ export class Target extends Context.Service<
                 }
               }),
             )
-            .pipe(Effect.mapError(failed("Target.write"))),
+            .pipe(
+              Effect.retry({
+                times: WRITE_ATTEMPTS,
+                schedule: Schedule.exponential("200 millis").pipe(Schedule.jittered),
+                while: (error) => RETRYABLE_CODES.has(rootCause(error).code),
+              }),
+              Effect.mapError(failed("Target.write")),
+            ),
         count: (name) =>
           db
             .select({ count: count() })
