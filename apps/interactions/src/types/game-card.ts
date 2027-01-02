@@ -10,5 +10,6 @@ export interface GameCardContent {
   readonly picture?: Buffer;
   readonly footer?: { readonly text: string; readonly icon?: string };
   readonly timestamp?: boolean;
+  readonly card?: { readonly title?: string; readonly thumbnail?: string };
   readonly rows?: ReadonlyArray<Row>;
 }

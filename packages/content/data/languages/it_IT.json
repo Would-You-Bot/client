@@ -310,7 +310,7 @@
       "error": "Hai bisogno del permesso `Gestire Server` per usare questo comando!",
       "username": "<:crown:1256988872160710808> **Nome Utente QOTD**",
       "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
-      "classicMode": "**Modalità classica **",
+      "messageStyle": "**Stile dei messaggi**",
       "wyrSplit": "**Dividi Would You Rather**:",
       "customPerm": "**Ruolo di autorizzazione personalizzato**",
       "utilityTitle": "Would You - Impostazioni utilità",
@@ -377,7 +377,7 @@
       "avatar": "Imposta Avatar",
       "name": "Imposta Nome Utente",
       "customPerm": "Impostare il ruolo di autorizzazione personalizzato",
-      "classicMode": "Alterna la modalità classica",
+      "messageStyle": "Cambia lo stile dei messaggi",
       "wyrSplit": "Attiva/disattiva visualizzazione divisa",
       "globalType": "Imposta tipo di domanda globale",
       "channelType": "Configura tipi per canale",
@@ -412,7 +412,7 @@
         "welcome": "Benvenuto",
         "welcomeDesc": "Messaggi ed embed di benvenuto",
         "utility": "Utilità",
-        "utilityDesc": "Permessi, webhook, modalità classica"
+        "utilityDesc": "Permessi, webhook, stile dei messaggi"
       },
       "common": {
         "quickActions": "Azioni rapide",
@@ -446,8 +446,8 @@
         "permissionsDesc": "Ruolo che può gestire le domande personalizzate",
         "webhook": "Webhook QOTD",
         "webhookDesc": "Nome utente e avatar personalizzati",
-        "classic": "Modalità classica",
-        "classicDesc": "Usa le reazioni invece dei pulsanti"
+        "style": "Stile dei messaggi",
+        "styleDesc": "L'aspetto delle domande e dei giochi"
       },
       "questions": {
         "overviewDesc": "Impostazioni attuali dei tipi di domande",
@@ -529,6 +529,15 @@
         "support": "Server di supporto",
         "vote": "Vota",
         "premium": "Premium"
+      },
+      "styles": {
+        "prompt": "Seleziona l'aspetto delle domande e dei giochi.",
+        "embed": "Normale",
+        "embedDesc": "Un embed con i pulsanti sotto",
+        "card": "Scheda",
+        "cardDesc": "Tutto in una scheda, con i pulsanti all'interno",
+        "classic": "Classico",
+        "classicDesc": "Solo testo con reazioni invece dei pulsanti"
       }
     }
   },

@@ -94,7 +94,7 @@ const guildRow = (guildId: string, document: MongoDocument): Rows["guilds"] => (
       ? "Guild"
       : oneOf(document.commandType, COMMAND_COOLDOWN_TYPES, "Command"),
   questionMode: oneOf(document.customTypes, QUESTION_MODES, "mixed"),
-  classicMode: booleanOf(document.classicMode),
+  messageStyle: booleanOf(document.classicMode) ? "classic" : "embed",
   wyrSplit: booleanOf(document.wyrSplit),
   settingsRoleId: textOrNull(document.customPerm),
   premium: integerOf(document.premium, 0) > 0,

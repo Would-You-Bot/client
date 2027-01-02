@@ -310,7 +310,7 @@
       "error": "¡Te falta el permiso `Manage guild` para usar este comando!",
       "username": "<:crown:1256988872160710808> **QOTD Username**",
       "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
-      "classicMode": "**Modo Clásico**",
+      "messageStyle": "**Estilo de mensaje**",
       "wyrSplit": "**Dividir Would You Rather**:",
       "customPerm": "**Rol de permiso personalizado**",
       "utilityTitle": "Would You - Ajustes de utilidades",
@@ -377,7 +377,7 @@
       "avatar": "Establecer avatar",
       "name": "Establecer nombre de usuario",
       "customPerm": "Establecer función de permisos personalizada",
-      "classicMode": "Activar el modo clásico",
+      "messageStyle": "Cambiar el estilo de mensaje",
       "wyrSplit": "Activar/desactivar vista dividida",
       "globalType": "Establecer tipo de pregunta global",
       "channelType": "Configurar tipos por canal",
@@ -412,7 +412,7 @@
         "welcome": "Bienvenida",
         "welcomeDesc": "Mensajes y embeds de bienvenida",
         "utility": "Utilidades",
-        "utilityDesc": "Permisos, webhook, modo clásico"
+        "utilityDesc": "Permisos, webhook, estilo de mensaje"
       },
       "common": {
         "quickActions": "Acciones rápidas",
@@ -446,8 +446,8 @@
         "permissionsDesc": "Rol que puede gestionar preguntas personalizadas",
         "webhook": "Webhook de QOTD",
         "webhookDesc": "Nombre de usuario y avatar personalizados",
-        "classic": "Modo clásico",
-        "classicDesc": "Usar reacciones en lugar de botones"
+        "style": "Estilo de mensaje",
+        "styleDesc": "Cómo se ven las preguntas y los juegos"
       },
       "questions": {
         "overviewDesc": "Ajustes actuales de tipos de preguntas",
@@ -529,6 +529,15 @@
         "support": "Servidor de soporte",
         "vote": "Votar",
         "premium": "Premium"
+      },
+      "styles": {
+        "prompt": "Selecciona cómo deben verse las preguntas y los juegos.",
+        "embed": "Normal",
+        "embedDesc": "Un embed con los botones debajo",
+        "card": "Tarjeta",
+        "cardDesc": "Todo en una tarjeta, con los botones dentro",
+        "classic": "Clásico",
+        "classicDesc": "Solo texto con reacciones en lugar de botones"
       }
     }
   },

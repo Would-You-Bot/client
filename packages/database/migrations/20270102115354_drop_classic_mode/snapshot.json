@@ -1,0 +1,25 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "80ad1803-8c9a-442f-b180-8268e9e7d65c",
+  "prevIds": ["0d74cb57-1f67-41f1-af8f-0d75f290048d"],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": ["column", "public", "guilds", "classic_mode"],
+      "writes": [
+        "s|col|public.guilds.classic_mode",
+        "n|col|public.guilds.classic_mode",
+        "e|col|public.guilds.classic_mode"
+      ],
+      "reads": ["n|tbl|public.guilds", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"guilds\",\"classic_mode\"]"
+    }
+  ]
+}

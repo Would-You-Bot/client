@@ -313,7 +313,7 @@
       "error": "You are missing the `Manage Guild` permission to use this command!",
       "username": "<:crown:1256988872160710808> **QOTD Username**",
       "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
-      "classicMode": "**Classic Mode**",
+      "messageStyle": "**Message Style**",
       "wyrSplit": "**Split Would You Rather**:",
       "customPerm": "**Custom Permission Role**",
       "noChannel": "No specific channel settings",
@@ -376,7 +376,7 @@
       "welcomePing": "Toggle User Ping",
       "avatar": "Set Avatar",
       "name": "Set Username",
-      "classicMode": "Toggle Classic Mode",
+      "messageStyle": "Change Message Style",
       "wyrSplit": "Toggle Split Display",
       "globalType": "Set Global Question Type",
       "channelType": "Configure Per-Channel Types",
@@ -412,7 +412,7 @@
         "welcome": "Welcome",
         "welcomeDesc": "Welcome messages and embeds",
         "utility": "Utility",
-        "utilityDesc": "Permissions, webhook, classic mode"
+        "utilityDesc": "Permissions, webhook, message style"
       },
       "common": {
         "quickActions": "Quick actions",
@@ -446,8 +446,8 @@
         "permissionsDesc": "Role that can manage custom questions",
         "webhook": "QOTD Webhook",
         "webhookDesc": "Custom username and avatar",
-        "classic": "Classic Mode",
-        "classicDesc": "Use reactions instead of buttons"
+        "style": "Message Style",
+        "styleDesc": "How questions and games look"
       },
       "questions": {
         "overviewDesc": "Current question type settings",
@@ -529,6 +529,15 @@
         "support": "Support Server",
         "vote": "Vote",
         "premium": "Premium"
+      },
+      "styles": {
+        "prompt": "Select how questions and games should look.",
+        "embed": "Regular",
+        "embedDesc": "An embed with the buttons below it",
+        "card": "Card",
+        "cardDesc": "Everything in one card, with the buttons inside",
+        "classic": "Classic",
+        "classicDesc": "Plain text with reactions instead of buttons"
       }
     }
   },

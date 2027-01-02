@@ -6,12 +6,19 @@ import { panel, v2 } from "../../utils/components.ts";
 import { defined } from "../../utils/defined.ts";
 import { isV2 } from "../../utils/interactions.ts";
 
+const SEPARATOR = / \| /g;
+const MARKDOWN = /[\\_*~`|]/g;
+
 const PICTURE_NAME = "game.jpg";
 
-interface RenderOptions {
+export interface RenderOptions {
   readonly format?: CardFormat;
   readonly ephemeral?: boolean;
 }
+
+const footerText = (text: string): string => text.replace(SEPARATOR, " • ").replace(MARKDOWN, "\\$&");
+
+export const formatOf = (message: APIMessage): CardFormat => (isV2(message) ? "v2" : "embed");
 
 export class GameCard {
   readonly content: GameCardContent;
@@ -38,11 +45,20 @@ export class GameCard {
   }
 
   toMessage({ ephemeral = false, format = "embed" }: RenderOptions = {}): OutgoingMessage {
-    const { color, description, footer, picture, rows = [], timestamp, title } = this.content;
+    const { card, color, description, footer, picture, rows = [], timestamp, title } = this.content;
     const body =
       format === "v2"
         ? v2(
-            panel({ title, description, color, rows, image: this.#image, footer: footer?.text, timestamp }),
+            panel({
+              title: title ?? card?.title,
+              thumbnail: card?.thumbnail,
+              description,
+              color,
+              rows,
+              image: this.#image,
+              footer: footer && footerText(footer.text),
+              timestamp,
+            }),
             { ephemeral },
           )
         : {
@@ -57,6 +73,6 @@ export class GameCard {
   }
 
   toUpdateOf(message: APIMessage): OutgoingMessage {
-    return this.toMessage({ format: isV2(message) ? "v2" : "embed" });
+    return this.toMessage({ format: formatOf(message) });
   }
 }

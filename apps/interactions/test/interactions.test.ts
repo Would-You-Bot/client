@@ -23,6 +23,37 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
       }),
   );
 
+  it.effect("switches between the three message styles", () =>
+    Effect.gen(function* () {
+      const { handle } = yield* Interactions;
+      const server = { guildId: "200000000000000022" };
+      const pick = (style: string) =>
+        handle(press("selectMenuMessageStyle", {}, { ...server, values: [style] }));
+
+      assert.include(textOf(yield* handle(press("messageStyle", {}, server))), "selectMenuMessageStyle");
+      assert.include(textOf(yield* pick("card")), "Card");
+      const card = bodyOf(yield* handle(command("wouldyourather", server)));
+      assert.isTrue(isComponentsV2(card.flags));
+      assert.isUndefined(card.embeds);
+      assert.match(
+        textOf(card),
+        /## Would You Rather.*"accessory":\{"type":11.*voting_.*Requested by player • Type: WYR/,
+      );
+
+      yield* pick("classic");
+      const classic = bodyOf(yield* handle(command("neverhaveiever", server)));
+      assert.isString(classic.content);
+      assert.isUndefined(classic.components);
+      yield* Effect.sleep("400 millis");
+      const { requests } = yield* FakeDiscord;
+      const reactions = requests.filter(({ path }) => path.includes("/reactions/")).map(({ path }) => path);
+      assert.isTrue(reactions.some((path) => path.endsWith(`/reactions/${encodeURIComponent("✅")}/@me`)));
+
+      yield* pick("embed");
+      assert.isDefined(bodyOf(yield* handle(command("topic", server))).embeds?.[0]);
+    }),
+  );
+
   it.effect("works in direct messages and where the app is only installed by a user", () =>
     Effect.gen(function* () {
       const { handle } = yield* Interactions;
@@ -64,7 +95,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
 
       yield* guilds.update(member.guildId, { settingsRoleId: "900000000000000001" });
       yield* handle(press("classicMode", {}, { ...member, roles: ["900000000000000001"] }));
-      assert.isTrue((yield* guilds.ensure(member.guildId)).classicMode);
+      assert.strictEqual((yield* guilds.ensure(member.guildId)).messageStyle, "classic");
     }),
   );
 
@@ -92,7 +123,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
     Effect.gen(function* () {
       const { handle } = yield* Interactions;
       const guilds = yield* Guilds;
-      yield* guilds.update("200000000000000071", { classicMode: true });
+      yield* guilds.update("200000000000000071", { messageStyle: "classic" });
       const response = yield* handle(command("truth", { guildId: "200000000000000071" }));
       assert.include(textOf(response), '"allowed_mentions":{"parse":[]');
     }),

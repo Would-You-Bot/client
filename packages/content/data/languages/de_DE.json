@@ -313,7 +313,7 @@
       "error": "Dir fehlen die `Manage Guild` rechte um diesen Befehl auszuführen!",
       "username": "<:crown:1256988872160710808> **QOTD Nutzername**",
       "avatar": "<:crown:1256988872160710808> **QOTD Profilbild**",
-      "classicMode": "**Klassik Modus **",
+      "messageStyle": "**Nachrichtenstil**",
       "wyrSplit": "**Would You Rather aufteilen**:",
       "customPerm": "**Benutzerdefinierte Berechtigungsrolle**",
       "noChannel": "Keine spezifischen Kanaleinstellungen",
@@ -376,7 +376,7 @@
       "welcomePing": "Nutzer Pings umschalten",
       "avatar": "Avatar festlegen",
       "name": "Benutzername festlegen",
-      "classicMode": "Klassik Modus umschalten",
+      "messageStyle": "Nachrichtenstil ändern",
       "wyrSplit": "Aufgeteilte Anzeige umschalten",
       "globalType": "Globalen Fragentyp setzen",
       "channelType": "Per-Channel-Typen konfigurieren",
@@ -412,7 +412,7 @@
         "welcome": "Willkommen",
         "welcomeDesc": "Willkommensnachrichten und Einbettungen",
         "utility": "Dienstprogramme",
-        "utilityDesc": "Berechtigungen, Webhook, klassischer Modus"
+        "utilityDesc": "Berechtigungen, Webhook, Nachrichtenstil"
       },
       "common": {
         "quickActions": "Schnellaktionen",
@@ -446,8 +446,8 @@
         "permissionsDesc": "Rolle, die benutzerdefinierte Fragen verwalten kann",
         "webhook": "QOTD-Webhook",
         "webhookDesc": "Benutzerdefinierter Benutzername und Avatar",
-        "classic": "Klassischer Modus",
-        "classicDesc": "Reaktionen statt Buttons verwenden"
+        "style": "Nachrichtenstil",
+        "styleDesc": "Wie Fragen und Spiele aussehen"
       },
       "questions": {
         "overviewDesc": "Aktuelle Einstellungen für Fragetypen",
@@ -529,6 +529,15 @@
         "support": "Support-Server",
         "vote": "Abstimmen",
         "premium": "Premium"
+      },
+      "styles": {
+        "prompt": "Wähle aus, wie Fragen und Spiele aussehen sollen.",
+        "embed": "Normal",
+        "embedDesc": "Ein Embed mit den Buttons darunter",
+        "card": "Karte",
+        "cardDesc": "Alles in einer Karte, mit den Buttons darin",
+        "classic": "Klassisch",
+        "classicDesc": "Nur Text mit Reaktionen statt Buttons"
       }
     }
   },

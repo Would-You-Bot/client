@@ -46,6 +46,7 @@ export const roundCard = Effect.fn("higherLower.roundCard")(function* (
 ) {
   const { current, previous } = round;
   return new HigherLowerCard(context, gameId, {
+    card: { title: "Higher or Lower" },
     description: context.t("HigherLower.description", {
       keyword: current.keyword,
       history: previous.keyword,

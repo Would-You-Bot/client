@@ -2,9 +2,15 @@ import { Votes } from "@would-you/database";
 import type { VoteType } from "@would-you/domain";
 import { type APIUser, ButtonStyle } from "discord-api-types/v10";
 import { Effect, Random } from "effect";
-import { CLASSIC_REACTIONS, QUESTION_GAMES, type QuestionGameId } from "../../constants/questions.ts";
+import {
+  CLASSIC_REACTIONS,
+  QUESTION_GAMES,
+  QUESTION_TITLES,
+  type QuestionGameId,
+} from "../../constants/questions.ts";
 import type { AnyContext } from "../../types/handler.ts";
 import type { MessageBody } from "../../types/message.ts";
+import { cardFormat } from "../../utils/card-format.ts";
 import { button, emojiButton, type Row, row } from "../../utils/components.ts";
 import { avatarUrl } from "../../utils/images.ts";
 import { channelIdOf } from "../../utils/interactions.ts";
@@ -69,6 +75,7 @@ class QuestionCard extends GameCard {
   constructor(user: APIUser, game: QuestionGameId, question: DrawnQuestion, rows: ReadonlyArray<Row>) {
     super({
       description: question.formatted,
+      card: { title: QUESTION_TITLES[question.type], thumbnail: avatarUrl(user) },
       footer: {
         text: `Requested by ${user.username} | Type: ${QUESTION_GAMES[game].label} | ID: ${question.id}`,
         icon: avatarUrl(user),
@@ -88,7 +95,7 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   const drawn = yield* drawQuestion({ type, guild, language, mode, avoidRepeats: premium });
   if (drawn === null) return null;
 
-  if (guild?.classicMode) {
+  if (guild?.messageStyle === "classic") {
     return {
       body: {
         content: drawn.formatted === `**${drawn.question}**` ? drawn.question : drawn.formatted,
@@ -99,7 +106,9 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   }
 
   return {
-    body: new QuestionCard(user, game, drawn, yield* gameRows(context, game, drawn.question)).toMessage(),
+    body: new QuestionCard(user, game, drawn, yield* gameRows(context, game, drawn.question)).toMessage({
+      format: cardFormat(guild),
+    }),
     reactions: [],
   } satisfies QuestionMessage;
 });
