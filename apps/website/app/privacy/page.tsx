@@ -30,7 +30,7 @@ export default function Privacy() {
       <h1 className="text-4xl font-bold text-brand-red-100 drop-shadow-red-glow">Privacy Policy</h1>
       <div>
         <h2 className="mb-4 text-lg font-bold text-foreground">
-          Last updated and effective <strong>June 03, 2025</strong>
+          Last updated and effective <strong>January 02, 2027</strong>
         </h2>
         <p>
           Thank you for choosing to be part of our community at Would You(&quot;we,&quot; &quot;us,&quot; or
@@ -245,6 +245,47 @@ export default function Privacy() {
             issue cookies when you direct your browser to our website.
           </li>
         </ul>
+
+        <h3 className="my-4 text-lg font-bold text-foreground">Votes, Answers and Usage Statistics</h3>
+        <p>When you play with our Bot in a server, a group chat or a direct message, we store:</p>
+        <ul>
+          <li>
+            - Votes: when you press a voting button, your Discord user ID, the question and the option you
+            chose. Each person has one vote per message and can change it. Other people who can see the
+            message can open its results, which show who voted for what. You can hide your name there with the
+            /privacy command.
+          </li>
+          <li>
+            - Higher or Lower: the Discord user ID of the person who started the game, the score, the items
+            shown and the answers given.
+          </li>
+          <li>
+            - Sent questions: which question was sent, when, in which language, the kind of place (for example
+            a server or a direct message) and the server ID, if there is one. For daily messages and questions
+            with reactions we also store the channel and message ID. We do not store who asked for the
+            question here.
+          </li>
+          <li>
+            - Reactions: about one day after a daily message or a question with reactions was sent, we read
+            how many reactions it has. We store only the numbers, not who reacted.
+          </li>
+          <li>
+            - How often you use each game, your high scores and your settings, such as your language, together
+            with your Discord user ID.
+          </li>
+        </ul>
+        <p>
+          <br />
+          We use this data to run the games, to show results and leaderboards, to prevent people from voting
+          more than once, and to find out which questions are popular. Statistics shown to others, such as how
+          many players picked the same option, contain only totals.
+          <br />
+          <br />
+          About 12 months after a question was sent or a finished Higher or Lower game was started, we replace
+          the user IDs of its votes or its player with a random value. The results stay, but we can no longer
+          tell who voted or played. If you want your data deleted earlier, contact us as described at the end
+          of this policy.
+        </p>
 
         <h3 className="my-4 text-lg font-bold text-foreground">User-Generated Content</h3>
         <p>
