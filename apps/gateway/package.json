@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
-    "start": "node --enable-source-maps dist/main.mjs",
+    "start": "node dist/main.mjs",
     "test": "vitest run",
     "check-types": "tsc --noEmit"
   },

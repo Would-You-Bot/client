@@ -14,23 +14,26 @@ RUN mkdir -p /canvas && cp -rL node_modules/.pnpm/@napi-rs+canvas@*/node_modules
 
 FROM node:24-slim AS runtime
 ENV NODE_ENV=production
+ENV MALLOC_ARENA_MAX=2
 ENV DISCORD_API_URL=http://nirn-proxy:8080/api
 WORKDIR /app
 USER node
 
 FROM runtime AS gateway
+ENV NODE_OPTIONS="--max-old-space-size=160 --max-semi-space-size=2"
 ENV INTERACTIONS_URL=http://interactions:3000
 COPY --from=build /repo/apps/gateway/dist ./dist
 EXPOSE 3001
-HEALTHCHECK --interval=15s --start-period=5m CMD ["node", "-e", "fetch('http://127.0.0.1:3001/health').then(({ok})=>process.exit(ok?0:1),()=>process.exit(1))"]
-CMD ["node", "--enable-source-maps", "dist/main.mjs"]
+HEALTHCHECK --interval=15s --start-period=5m CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3001 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
+CMD ["node", "dist/main.mjs"]
 
 FROM runtime AS interactions
+ENV NODE_OPTIONS="--max-old-space-size=192 --max-semi-space-size=4"
 COPY --from=build /canvas ./node_modules
 COPY --from=build /repo/apps/interactions/dist ./dist
 EXPOSE 3000
-HEALTHCHECK --interval=15s --start-period=1m CMD ["node", "-e", "fetch('http://127.0.0.1:3000/health').then(({ok})=>process.exit(ok?0:1),()=>process.exit(1))"]
-CMD ["node", "--enable-source-maps", "dist/main.mjs"]
+HEALTHCHECK --interval=15s --start-period=1m CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
+CMD ["node", "dist/main.mjs"]
 
 FROM workspace AS migrate
 ENV NODE_ENV=production

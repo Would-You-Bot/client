@@ -12,7 +12,8 @@
 			"keyword": "ABBA",
 			"value": 673000,
 			"author": "Danny15",
-			"link": "https://commons.wikimedia.org/wiki/File:ABBA_wax_figures.JPG"
+			"link": "https://commons.wikimedia.org/wiki/File:ABBA_wax_figures.JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "756acf9b-08a6-42a1-a03c-7a59c9f1c8fe",
@@ -26,7 +27,8 @@
 			"keyword": "Paragliding",
 			"value": 201000,
 			"author": "Pixabay",
-			"link": "https://pixabay.com/en/paragliding-paraglider-para-glider-1245837/"
+			"link": "https://pixabay.com/en/paragliding-paraglider-para-glider-1245837/",
+			"incompleteImage": true
 		},
 		{
 			"id": "54efe5b9-13dc-4464-afa4-4a42577975fe",
@@ -61,7 +63,8 @@
 			"keyword": "Usher",
 			"value": 673000,
 			"author": "AmesFriedman",
-			"link": "https://commons.wikimedia.org/wiki/File:Usher_Ring_cropped.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Usher_Ring_cropped.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "56d0bf0d-59df-423e-b93d-14d30d70b564",
@@ -110,14 +113,16 @@
 			"keyword": "Coca Cola",
 			"value": 1500000,
 			"author": "MikeMozart",
-			"link": "https://www.flickr.com/photos/jeepersmedia/22991618610"
+			"link": "https://www.flickr.com/photos/jeepersmedia/22991618610",
+			"incompleteImage": true
 		},
 		{
 			"id": "6592cb8f-94bb-4cf7-8888-104ee4e949a3",
 			"keyword": "Suffragettes",
 			"value": 135000,
 			"author": "JohnnyCyprus",
-			"link": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Suffragettes_demonstrating_outside_the_Police_Court.jpg"
+			"link": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Suffragettes_demonstrating_outside_the_Police_Court.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "f51876ad-354b-4d5e-a795-9d5596f20067",
@@ -131,14 +136,16 @@
 			"keyword": "Profiteroles",
 			"value": 201000,
 			"author": "Dainee Ranaweera",
-			"link": "https://commons.wikimedia.org/wiki/File:Profiteroles_with_chocolate_sauce,_February_2010.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Profiteroles_with_chocolate_sauce,_February_2010.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4b6c5e27-85f5-48f8-88cc-66f7528805b9",
 			"keyword": "Miami Dolphins",
 			"value": 1500000,
 			"author": "theanalogkid.net",
-			"link": "http://theanalogkid.net/nfl-miami-dolphins-wallpaper/Miami-Dolphins-High-Quality-HD-Wallpapers-2015-All-HD-Wallpapers-nfl-miami-dolphins-wallpaper-Miami-Dolphins-2.html"
+			"link": "http://theanalogkid.net/nfl-miami-dolphins-wallpaper/Miami-Dolphins-High-Quality-HD-Wallpapers-2015-All-HD-Wallpapers-nfl-miami-dolphins-wallpaper-Miami-Dolphins-2.html",
+			"incompleteImage": true
 		},
 		{
 			"id": "131e9f0f-9033-46ac-bbfd-fe0cf07e3a08",
@@ -180,14 +187,16 @@
 			"keyword": "Oakland Raiders",
 			"value": 1500000,
 			"author": "Wikipedia",
-			"link": "https://commons.wikimedia.org/wiki/File:Phillip_Adams_Raiders_2012.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Phillip_Adams_Raiders_2012.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "a3bdfd62-ee6f-4368-8087-2c4a7fb48e94",
 			"keyword": "Cycling",
 			"value": 201000,
 			"author": "BainNewsService",
-			"link": "https://en.wikipedia.org/wiki/Cycling"
+			"link": "https://en.wikipedia.org/wiki/Cycling",
+			"incompleteImage": true
 		},
 		{
 			"id": "7d8741ca-2949-480e-8c56-59c7e3f6162d",
@@ -236,7 +245,8 @@
 			"keyword": "Alicia Keys",
 			"value": 1000000,
 			"author": "Walmart",
-			"link": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_live_Walmart_13.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_live_Walmart_13.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "0f18185e-5933-4c1d-8c80-23cca3882316",
@@ -341,7 +351,8 @@
 			"keyword": "DMT",
 			"value": 368000,
 			"author": "L.Brown",
-			"link": "https://commons.wikimedia.org/wiki/File:Dmt_idea.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Dmt_idea.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "2d668866-2b6d-4196-b370-f8b667c49a7e",
@@ -376,7 +387,8 @@
 			"keyword": "Wikipedia",
 			"value": 13600000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/wikipedia-books-encyclopedia-1802614/"
+			"link": "https://pixabay.com/en/wikipedia-books-encyclopedia-1802614/",
+			"incompleteImage": true
 		},
 		{
 			"id": "6f515337-55ad-41be-8c58-0b6331a87fec",
@@ -446,7 +458,8 @@
 			"keyword": "Pringles",
 			"value": 368000,
 			"author": "Mike Mozart",
-			"link": "https://www.flickr.com/photos/jeepersmedia/12873138203"
+			"link": "https://www.flickr.com/photos/jeepersmedia/12873138203",
+			"incompleteImage": true
 		},
 		{
 			"id": "402715c4-1a2d-4ad2-820f-89895ba381ad",
@@ -537,7 +550,8 @@
 			"keyword": "Gordie Howe",
 			"value": 40500,
 			"author": "Public Domain",
-			"link": "https://simple.wikipedia.org/wiki/Gordie_Howe#/media/File:Gordie_Howe_Chex_card.jpg"
+			"link": "https://simple.wikipedia.org/wiki/Gordie_Howe#/media/File:Gordie_Howe_Chex_card.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "5f5cce22-b2e7-4958-b03b-705bbc27113a",
@@ -551,7 +565,8 @@
 			"keyword": "Subway",
 			"value": 6120000,
 			"author": "Louis-PaulSt-Onge",
-			"link": "http://www.istockphoto.com/photo/fresh-subway-on-sky-gm184659152-17809171st=2e6e22a"
+			"link": "http://www.istockphoto.com/photo/fresh-subway-on-sky-gm184659152-17809171st=2e6e22a",
+			"incompleteImage": true
 		},
 		{
 			"id": "c344aa32-1618-4412-97b4-0be3218d47c5",
@@ -572,7 +587,8 @@
 			"keyword": "Poverty",
 			"value": 201000,
 			"author": "KateJanis",
-			"link": "https://www.flickr.com/photos/24975813@N00/4510932632/in/photolist-7SBH7y-rYhcE-KfQWF-6z3aAF-eQxJXM-eQxJw2-3S4a9-5My6B5-6g6ZbR-nYYyjx-7gFKnz-5pwwSb-mj2uGT-mbA4c7-mj31U7-dGAWQD-4fDkT7-253Bj-KfQTn-eQK7KE-eQK7FQ-eQxJCt-eQxJRR-eQK8dy-eQK87L-eQxJPx-qhZaW-5rSSZc-eQxKai-eQK7DG-eQxK2r-5JTFdM-eQxJm4-eQK7YL-mmuBc2-72MDXK-dGWMZm-b1dgxr-bnssN7-eaqpsj-9jiP89-fg2Aoa-eaqpuN-733oBW-9S6RM-C56yc-6Q21cQ-dP8xaT-f7mCQe-5cF5q"
+			"link": "https://www.flickr.com/photos/24975813@N00/4510932632/in/photolist-7SBH7y-rYhcE-KfQWF-6z3aAF-eQxJXM-eQxJw2-3S4a9-5My6B5-6g6ZbR-nYYyjx-7gFKnz-5pwwSb-mj2uGT-mbA4c7-mj31U7-dGAWQD-4fDkT7-253Bj-KfQTn-eQK7KE-eQK7FQ-eQxJCt-eQxJRR-eQK8dy-eQK87L-eQxJPx-qhZaW-5rSSZc-eQxKai-eQK7DG-eQxK2r-5JTFdM-eQxJm4-eQK7YL-mmuBc2-72MDXK-dGWMZm-b1dgxr-bnssN7-eaqpsj-9jiP89-fg2Aoa-eaqpuN-733oBW-9S6RM-C56yc-6Q21cQ-dP8xaT-f7mCQe-5cF5q",
+			"incompleteImage": true
 		},
 		{
 			"id": "26e44892-aee3-4a1c-8468-b05fce9e9902",
@@ -621,7 +637,8 @@
 			"keyword": "Great Dane",
 			"value": 550000,
 			"author": "Fainomenon",
-			"link": "https://en.wikipedia.org/wiki/Great_Dane#/media/File:Duffy_the_brindle_Great_Dane.JPG"
+			"link": "https://en.wikipedia.org/wiki/Great_Dane#/media/File:Duffy_the_brindle_Great_Dane.JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "f81a0f37-db68-4269-acf5-9ade9ff1fd72",
@@ -635,14 +652,16 @@
 			"keyword": "Superbad",
 			"value": 368000,
 			"author": "youngthousands",
-			"link": "https://www.flickr.com/photos/theyoungthousands/2585283514"
+			"link": "https://www.flickr.com/photos/theyoungthousands/2585283514",
+			"incompleteImage": true
 		},
 		{
 			"id": "d63d9bb4-70fd-4069-8052-bc055542438a",
 			"keyword": "Angela Merkel",
 			"value": 823000,
 			"author": "Public Domain",
-			"link": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_(2008).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_(2008).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "eb97f8be-a0ff-41ed-a3f5-e8ad9d5dd782",
@@ -691,14 +710,16 @@
 			"keyword": "Border Terrier",
 			"value": 165000,
 			"author": "Commercial Free",
-			"link": "https://pixabay.com/en/border-terrier-terrier-dog-cute-164079/"
+			"link": "https://pixabay.com/en/border-terrier-terrier-dog-cute-164079/",
+			"incompleteImage": true
 		},
 		{
 			"id": "5d763a5d-7214-4cc8-a32c-7c212dd020be",
 			"keyword": "eBay",
 			"value": 124000000,
 			"author": "JánosBalázs",
-			"link": "https://commons.wikimedia.org/wiki/File:Ebay_Deutschland_Dreilinden.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Ebay_Deutschland_Dreilinden.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "71893503-f902-4a1a-a74d-f79309fd60c5",
@@ -761,7 +782,8 @@
 			"keyword": "Chicago Blackhawks",
 			"value": 550000,
 			"author": "Lisa Gansky",
-			"link": "https://commons.wikimedia.org/wiki/File:Johnny_Oduya_-_Chicago_Blackhawks.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Johnny_Oduya_-_Chicago_Blackhawks.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "f9497d1a-ba75-48bb-a19b-3208e7bee00e",
@@ -782,7 +804,8 @@
 			"keyword": "Joe Montana",
 			"value": 165000,
 			"author": "Cliff",
-			"link": "https://www.flickr.com/photos/nostri-imago/3495978062"
+			"link": "https://www.flickr.com/photos/nostri-imago/3495978062",
+			"incompleteImage": true
 		},
 		{
 			"id": "8483210e-bd2f-4960-8705-68e2c9c3514a",
@@ -803,7 +826,8 @@
 			"keyword": "Prison Break",
 			"value": 3350000,
 			"author": "alanbob41",
-			"link": "https://www.flickr.com/photos/53890015@N04/4986327810/in/photolist-8ACex9-z5mmMt-6UZv9u-8eQGUL-dMv55e-dMv4LK-5qVG8c-p88ydv-dMABCJ-dMEZqZ-59KYx6-dHNyeo-bnjSyu-cPvNh-54maHs-89Xtri-atpHUq-dMAC2Y-r8396f-iJfXH-6bC1nb-aUGnoR-puw3rt-qannsh-54mcZq-8ATqb9-7EzPoA-bD2eS-4vVvSt-eybt5n-tASjA-7tqyWP-ryQMp-59KYDM-65Jqm2-azLw8h-aBgfi7-5meuJp-5oS7yr-azdP6R-59KYJB-fmid8-2KU2Ky-d3fUry-7HqBBd-9jjrxM-e7xGR-rhtmGa-MBvni-65MBw2"
+			"link": "https://www.flickr.com/photos/53890015@N04/4986327810/in/photolist-8ACex9-z5mmMt-6UZv9u-8eQGUL-dMv55e-dMv4LK-5qVG8c-p88ydv-dMABCJ-dMEZqZ-59KYx6-dHNyeo-bnjSyu-cPvNh-54maHs-89Xtri-atpHUq-dMAC2Y-r8396f-iJfXH-6bC1nb-aUGnoR-puw3rt-qannsh-54mcZq-8ATqb9-7EzPoA-bD2eS-4vVvSt-eybt5n-tASjA-7tqyWP-ryQMp-59KYDM-65Jqm2-azLw8h-aBgfi7-5meuJp-5oS7yr-azdP6R-59KYJB-fmid8-2KU2Ky-d3fUry-7HqBBd-9jjrxM-e7xGR-rhtmGa-MBvni-65MBw2",
+			"incompleteImage": true
 		},
 		{
 			"id": "b6bde184-7857-437c-a647-a53a8344cea2",
@@ -845,7 +869,8 @@
 			"keyword": "Zinedine Zidane",
 			"value": 301000,
 			"author": "Author LudovicPéron",
-			"link": "https://commons.wikimedia.org/wiki/File:Football_against_poverty_2014_-_Zidane_et_Nedved.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Football_against_poverty_2014_-_Zidane_et_Nedved.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "7c5a3272-1782-4d17-b08a-f7d6ef05ef7e",
@@ -866,7 +891,8 @@
 			"keyword": "The Lion King",
 			"value": 1000000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/a-lion-family-cuddling-in-the-steppe-gm137143894-18914088st=3961dfc"
+			"link": "http://www.istockphoto.com/gb/photo/a-lion-family-cuddling-in-the-steppe-gm137143894-18914088st=3961dfc",
+			"incompleteImage": true
 		},
 		{
 			"id": "cf1c2c0d-abde-4177-b04f-96a29034006f",
@@ -880,7 +906,8 @@
 			"keyword": "Wii Sports",
 			"value": 49500,
 			"author": "BagoGames",
-			"link": "https://www.flickr.com/photos/bagogames/13335973913"
+			"link": "https://www.flickr.com/photos/bagogames/13335973913",
+			"incompleteImage": true
 		},
 		{
 			"id": "4bba1762-144c-4a1d-b2dc-ea1c60c8127d",
@@ -915,7 +942,8 @@
 			"keyword": "Salmonella",
 			"value": 550000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/chicken-farm-cockerel-poultry-hen-647226/"
+			"link": "https://pixabay.com/en/chicken-farm-cockerel-poultry-hen-647226/",
+			"incompleteImage": true
 		},
 		{
 			"id": "7ae28df1-5d15-4079-9441-c41425fa6583",
@@ -992,7 +1020,8 @@
 			"keyword": "Jesus Christ",
 			"value": 246000,
 			"author": "PublicDomain",
-			"link": "https://commons.wikimedia.org/wiki/File:Anton_Van_Dyck_-_Christ_carrying_the_Cross_-_Google_Art_Project.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Anton_Van_Dyck_-_Christ_carrying_the_Cross_-_Google_Art_Project.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "862efe1b-2624-44c8-8278-7e77c775cb38",
@@ -1020,7 +1049,8 @@
 			"keyword": "Tas Pappas",
 			"value": 3600,
 			"author": "Kristian Wild",
-			"link": "https://en.wikipedia.org/wiki/Tas_Pappas#/media/File:Tas_Pappas_in_2013.jpg"
+			"link": "https://en.wikipedia.org/wiki/Tas_Pappas#/media/File:Tas_Pappas_in_2013.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "839c682a-7908-4a3e-8a0b-0372229f149a",
@@ -1034,7 +1064,8 @@
 			"keyword": "Amazon",
 			"value": 277000000,
 			"author": "ÁlvaroIbáñez",
-			"link": "https://en.wikipedia.org/wiki/Amazon.com#/media/File:Amazon_Espa%C3%B1a_por_dentro_(San_Fernando_de_Henares).JPG"
+			"link": "https://en.wikipedia.org/wiki/Amazon.com#/media/File:Amazon_Espa%C3%B1a_por_dentro_(San_Fernando_de_Henares).JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "222e3f23-d29b-4ef4-a1ef-af84f4a7d507",
@@ -1083,7 +1114,8 @@
 			"keyword": "Everton",
 			"value": 1830000,
 			"author": "Public Domain",
-			"link": "https://commons.wikimedia.org/wiki/File:DinamoKiev-Everton_(10).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:DinamoKiev-Everton_(10).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4dcb2bd2-6ed5-4981-88c3-a77ce8a01d8b",
@@ -1118,7 +1150,8 @@
 			"keyword": "Plato",
 			"value": 450000,
 			"author": "PublicDomain",
-			"link": "https://commons.wikimedia.org/wiki/File%3AD369-platon.-L2-Ch8.png"
+			"link": "https://commons.wikimedia.org/wiki/File%3AD369-platon.-L2-Ch8.png",
+			"incompleteImage": true
 		},
 		{
 			"id": "d8dbaf8c-aa23-40f2-af2f-f21723b0c60e",
@@ -1132,14 +1165,16 @@
 			"keyword": "Britains Got Talent",
 			"value": 368000,
 			"author": "Ben Sutherland",
-			"link": "https://www.flickr.com/photos/bensutherland/6447751645"
+			"link": "https://www.flickr.com/photos/bensutherland/6447751645",
+			"incompleteImage": true
 		},
 		{
 			"id": "5bc57155-dc55-465a-9f7c-8f3707080151",
 			"keyword": "Pest Controller",
 			"value": 246000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/wasp-nest-roof-terminator-gm510516947-46925926st=c170792"
+			"link": "http://www.istockphoto.com/gb/photo/wasp-nest-roof-terminator-gm510516947-46925926st=c170792",
+			"incompleteImage": true
 		},
 		{
 			"id": "64f208ff-bc3e-4541-a362-8792e788608f",
@@ -1167,28 +1202,32 @@
 			"keyword": "Jordan",
 			"value": 2740000,
 			"author": "DavidBjorgen",
-			"link": "https://commons.wikimedia.org/wiki/File:Abu_Darweesh_Mosque.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Abu_Darweesh_Mosque.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "27b63a43-66bf-412e-9f54-5b21f9bdc809",
 			"keyword": "United Kingdom",
 			"value": 1500000,
 			"author": "DiegoDelso",
-			"link": "https://commons.wikimedia.org/wiki/File:Puente_de_la_Torre,_Londres,_Inglaterra,_2014-08-11,_DD_092.JPGfastcci_from=401&c1=401&d1=15&s=200&a=fqv"
+			"link": "https://commons.wikimedia.org/wiki/File:Puente_de_la_Torre,_Londres,_Inglaterra,_2014-08-11,_DD_092.JPGfastcci_from=401&c1=401&d1=15&s=200&a=fqv",
+			"incompleteImage": true
 		},
 		{
 			"id": "255166b3-f004-471b-86e0-b2d8f30f3567",
 			"keyword": "Magic The Gathering",
 			"value": 368000,
 			"author": "Andre Engels",
-			"link": "https://commons.wikimedia.org/wiki/File:Magicgathering1.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Magicgathering1.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4cd54790-9f6d-4924-a836-a75e75e63b28",
 			"keyword": "LSD",
 			"value": 673000,
 			"author": "Manel Torralba",
-			"link": "https://www.flickr.com/photos/60506610@N08/20729173385"
+			"link": "https://www.flickr.com/photos/60506610@N08/20729173385",
+			"incompleteImage": true
 		},
 		{
 			"id": "c137fb91-e7f2-475d-9a90-78fa4a7a6223",
@@ -1237,7 +1276,8 @@
 			"keyword": "Walle",
 			"value": 90500,
 			"author": "MarcoVerch",
-			"link": "https://commons.wikimedia.org/wiki/File:Case_Modding-_Wall-E_(7818196868).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Case_Modding-_Wall-E_(7818196868).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "02c55730-1138-4314-b75d-facd4c6101e4",
@@ -1293,7 +1333,8 @@
 			"keyword": "Super Bowl",
 			"value": 1830000,
 			"author": "Wikipedia",
-			"link": "https://commons.wikimedia.org/wiki/File:Super_Bowl_XLIII_-_Thunderbirds_Flyover_-_Feb_1_2009.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Super_Bowl_XLIII_-_Thunderbirds_Flyover_-_Feb_1_2009.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "31d78857-c229-4033-b4a1-cfe6e5e2e13c",
@@ -1321,7 +1362,8 @@
 			"keyword": "Rakuten",
 			"value": 1000000,
 			"author": "priceminister",
-			"link": "https://www.flickr.com/photos/priceminister/8867775008"
+			"link": "https://www.flickr.com/photos/priceminister/8867775008",
+			"incompleteImage": true
 		},
 		{
 			"id": "f5257475-8b18-419a-84a2-2719e4b4da24",
@@ -1349,7 +1391,8 @@
 			"keyword": "Football Results",
 			"value": 673000,
 			"author": "Soundsuper",
-			"link": "https://commons.wikimedia.org/wiki/File:SteveBower.JPG"
+			"link": "https://commons.wikimedia.org/wiki/File:SteveBower.JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "803fa583-4e89-40f6-9f9d-b99ff5688c98",
@@ -1412,7 +1455,8 @@
 			"keyword": "Paavo Nurmi",
 			"value": 12100,
 			"author": "Unknown (Suomen Urheilumuseo)",
-			"link": "https://commons.wikimedia.org/wiki/File:Paavo_Nurmi_(Antwerp_1920).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Paavo_Nurmi_(Antwerp_1920).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "66a95d51-906f-48a4-acfa-30cf05e8e83a",
@@ -1440,7 +1484,8 @@
 			"keyword": "Emmanuel Macron",
 			"value": 1830000,
 			"author": "Gouvernement français",
-			"link": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_(1).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_(1).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "921f6948-7bd5-4208-a292-9351e96e7564",
@@ -1503,7 +1548,8 @@
 			"keyword": "Lemmings",
 			"value": 201000,
 			"author": "Sascha Kohlmann",
-			"link": "https://commons.wikimedia.org/wiki/File:Lemmings_group,_graffiti_on_wall.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Lemmings_group,_graffiti_on_wall.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "a449d2d5-67ff-47fd-89ca-f1afb54d6775",
@@ -1538,7 +1584,8 @@
 			"keyword": "Oxfam",
 			"value": 201000,
 			"author": "Chris McAuley",
-			"link": "https://commons.wikimedia.org/wiki/File:The_First_Oxfam_Shop_-_geograph.org.uk_-_1723455.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:The_First_Oxfam_Shop_-_geograph.org.uk_-_1723455.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "50ba3fff-3e98-4d9c-a378-7ab6b598a5f5",
@@ -1552,14 +1599,16 @@
 			"keyword": "The Joe Rogan Experience",
 			"value": 49500,
 			"author": "Rebecca Lai of Glasgow, Sweden",
-			"link": "https://en.wikipedia.org/wiki/Joe_Rogan#/media/File:Joerogan.jpg"
+			"link": "https://en.wikipedia.org/wiki/Joe_Rogan#/media/File:Joerogan.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "37276725-fec9-45a5-a342-b8d60f50a951",
 			"keyword": "Clash of Clans",
 			"value": 24900000,
 			"author": "Themeplus",
-			"link": "https://www.flickr.com/photos/85217387@N04/8639164238/in/photolist-eajkf8-eapY97-kfeP6z-eapZbb-eapXWL-eapYP9-eajmuD-eajmMi-eapYxy-eajkd8-eapYK7-eapYnm-eajm32-eapZJq-eaq1aw-kK2xee-eajmn8-eajmJr-eapZnj-eajk9x-eapZdL-eapZNu-eapZqA-eajjh4-eajjfc-eapYZw-eajkce-eapZRY-rbTRKX-oLunqw-9Q3GPn-qyqLxt-rpXcro-9Q3B1D-smT9Q6-9Q6pvw-9Q6pQo-9Q6pc1-AMxk3c-ECeZAB-HjTjXN-GsNC2J-GBDfxy-BXWUjd-np7pyF-wqXdFR-x6jvpB-HhXxxY"
+			"link": "https://www.flickr.com/photos/85217387@N04/8639164238/in/photolist-eajkf8-eapY97-kfeP6z-eapZbb-eapXWL-eapYP9-eajmuD-eajmMi-eapYxy-eajkd8-eapYK7-eapYnm-eajm32-eapZJq-eaq1aw-kK2xee-eajmn8-eajmJr-eapZnj-eajk9x-eapZdL-eapZNu-eapZqA-eajjh4-eajjfc-eapYZw-eajkce-eapZRY-rbTRKX-oLunqw-9Q3GPn-qyqLxt-rpXcro-9Q3B1D-smT9Q6-9Q6pvw-9Q6pQo-9Q6pc1-AMxk3c-ECeZAB-HjTjXN-GsNC2J-GBDfxy-BXWUjd-np7pyF-wqXdFR-x6jvpB-HhXxxY",
+			"incompleteImage": true
 		},
 		{
 			"id": "3f4d94fb-98e9-4cf3-b9b7-7158bd67609d",
@@ -1573,7 +1622,8 @@
 			"keyword": "Man on Wire",
 			"value": 27100,
 			"author": "IMDB",
-			"link": "https://m.media-amazon.com/images/M/MV5BMTk2Njc1MTQyMF5BMl5BanBnXkFtZTgwNTk3MTUxMTI@._V1_.jpg"
+			"link": "https://m.media-amazon.com/images/M/MV5BMTk2Njc1MTQyMF5BMl5BanBnXkFtZTgwNTk3MTUxMTI@._V1_.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "3c988c71-bd47-4dc9-a561-0d86c9347458",
@@ -1657,7 +1707,8 @@
 			"keyword": "Crossfit",
 			"value": 1830000,
 			"author": "IKjub",
-			"link": "https://commons.wikimedia.org/wiki/File:Crossfit_gym_cz.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Crossfit_gym_cz.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "94dd2dbc-6b54-426d-8d51-201433575bf5",
@@ -1692,7 +1743,8 @@
 			"keyword": "Whiplash",
 			"value": 673000,
 			"author": "Wikipedia",
-			"link": "https://en.wikipedia.org/wiki/File:Whiplash_poster.jpg"
+			"link": "https://en.wikipedia.org/wiki/File:Whiplash_poster.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "a73f80ff-7014-488a-9a01-f5ce59f26f8c",
@@ -1783,7 +1835,8 @@
 			"keyword": "Manchester by the Sea",
 			"value": 1500000,
 			"author": "Public Domain",
-			"link": "https://commons.wikimedia.org/wiki/File:Kenneth_Lonergan,_Michelle_Williams,_Casey_Affleck_and_four_producers_of_Manchester_by_the_Sea_at_the_European_premiere_(30095767452).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Kenneth_Lonergan,_Michelle_Williams,_Casey_Affleck_and_four_producers_of_Manchester_by_the_Sea_at_the_European_premiere_(30095767452).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "07114cc8-3e00-4e26-8d9a-a30eb16358d4",
@@ -1797,14 +1850,16 @@
 			"keyword": "Comic Book",
 			"value": 201000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/vector/man-reads-comic-book-gm497389946-79085021st=105d82d"
+			"link": "http://www.istockphoto.com/gb/vector/man-reads-comic-book-gm497389946-79085021st=105d82d",
+			"incompleteImage": true
 		},
 		{
 			"id": "9c609a0f-0179-466f-b13c-a31871ee2b61",
 			"keyword": "Hair Transplant",
 			"value": 110000,
 			"author": "sezer66",
-			"link": "http://www.istockphoto.com/photo/hair-transplant-gm166675511-23562991st=4e2275c"
+			"link": "http://www.istockphoto.com/photo/hair-transplant-gm166675511-23562991st=4e2275c",
+			"incompleteImage": true
 		},
 		{
 			"id": "336d5942-1d18-4e8d-80d2-3da0352294a6",
@@ -1818,7 +1873,8 @@
 			"keyword": "Andrea Pirlo",
 			"value": 135000,
 			"author": "ИльяХохлов",
-			"link": "https://commons.wikimedia.org/wiki/Category:Andrea_Pirlo#/media/File:Andrea_Pirlo_and_Xavi_Euro_2012_final.jpg"
+			"link": "https://commons.wikimedia.org/wiki/Category:Andrea_Pirlo#/media/File:Andrea_Pirlo_and_Xavi_Euro_2012_final.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "5841c2b3-c114-4df4-acd4-7ac3de79f38a",
@@ -1881,7 +1937,8 @@
 			"keyword": "Tax Evasion",
 			"value": 33100,
 			"author": "ImagesMoney",
-			"link": "https://www.flickr.com/photos/59937401@N07/5856708903/in/photostream/"
+			"link": "https://www.flickr.com/photos/59937401@N07/5856708903/in/photostream/",
+			"incompleteImage": true
 		},
 		{
 			"id": "ca3aad82-e949-4db8-8b6c-0302bdacb274",
@@ -1902,7 +1959,8 @@
 			"keyword": "Coincidence",
 			"value": 246000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/stack-of-dice-on-table-gm492538766-76353821st=a49ba9b"
+			"link": "http://www.istockphoto.com/gb/photo/stack-of-dice-on-table-gm492538766-76353821st=a49ba9b",
+			"incompleteImage": true
 		},
 		{
 			"id": "0a2e3a2d-d95c-48b2-87a0-d5fe0f2dbc75",
@@ -1965,7 +2023,8 @@
 			"keyword": "Tesla",
 			"value": 4090000,
 			"author": "Jeff Cooper",
-			"link": "https://www.flickr.com/photos/jecoopr/9390548041"
+			"link": "https://www.flickr.com/photos/jecoopr/9390548041",
+			"incompleteImage": true
 		},
 		{
 			"id": "621aeed7-9cc0-4bb4-828f-85a45126ea79",
@@ -2035,7 +2094,8 @@
 			"keyword": "Aston Martin",
 			"value": 1000000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/aston-martin-car-fast-logo-sign-1835243/"
+			"link": "https://pixabay.com/en/aston-martin-car-fast-logo-sign-1835243/",
+			"incompleteImage": true
 		},
 		{
 			"id": "ea95c840-9570-4d49-bc35-3914bf2d3b3e",
@@ -2056,7 +2116,8 @@
 			"keyword": "Tom Hanks",
 			"value": 1220000,
 			"author": "AlanLight",
-			"link": "https://www.flickr.com/photos/alan-light/2071457619/in/photolist-4a3Lbx-omuje-4a2EZH-7qVzVK-4a2CCX-4pYp5q-4oB1hF-8AQvuM-8ASmF2-8ARCbn-bUwA32-omuMH-6ueJQE-4fGqmQ-4fCpKR-53wRfp-5U9AmF-6nJEjo-7KTEbc-4a7PWq-4a6GFJ-3ANzY-4WV2JR-4WZj5W-7yQU2w-omwYA-GCTwU-BJiv3E-fah3bj-kDDcrT-4sUCaz-9V5Y3R-4e2uyj-9kaZTB-69E2e-5HTzZF-4b8YgK-4bcZqm-4kwmcH-jkAjH-3f247A-6nEu4i-6nJgbY-6nJeJb-6nEgBV-6nE8PX-6nJkBC-6nJCfN-6nE5P8-pPFjYg"
+			"link": "https://www.flickr.com/photos/alan-light/2071457619/in/photolist-4a3Lbx-omuje-4a2EZH-7qVzVK-4a2CCX-4pYp5q-4oB1hF-8AQvuM-8ASmF2-8ARCbn-bUwA32-omuMH-6ueJQE-4fGqmQ-4fCpKR-53wRfp-5U9AmF-6nJEjo-7KTEbc-4a7PWq-4a6GFJ-3ANzY-4WV2JR-4WZj5W-7yQU2w-omwYA-GCTwU-BJiv3E-fah3bj-kDDcrT-4sUCaz-9V5Y3R-4e2uyj-9kaZTB-69E2e-5HTzZF-4b8YgK-4bcZqm-4kwmcH-jkAjH-3f247A-6nEu4i-6nJgbY-6nJeJb-6nEgBV-6nE8PX-6nJkBC-6nJCfN-6nE5P8-pPFjYg",
+			"incompleteImage": true
 		},
 		{
 			"id": "ae148fff-3607-4f0c-be3d-4c3f349bdfac",
@@ -2070,7 +2131,8 @@
 			"keyword": "One Direction",
 			"value": 1830000,
 			"author": "KingNoob14",
-			"link": "https://commons.wikimedia.org/wiki/File:My_SUNSHINES.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:My_SUNSHINES.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "fb92cabc-865c-4075-ae4e-31a367ab90b6",
@@ -2112,14 +2174,16 @@
 			"keyword": "Braveheart",
 			"value": 450000,
 			"author": "ParamountPictures",
-			"link": "https://en.wikipedia.org/wiki/File:Braveheart_imp.jpg"
+			"link": "https://en.wikipedia.org/wiki/File:Braveheart_imp.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "8bfb7ba6-a9a2-4623-b187-314bba46ab7f",
 			"keyword": "Ayers Rock",
 			"value": 110000,
 			"author": "Huntster",
-			"link": "https://commons.wikimedia.org/wiki/File:Uluru_(Helicopter_view)-crop.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Uluru_(Helicopter_view)-crop.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "76d37faa-887b-4968-9877-e5e44fae7ce6",
@@ -2245,7 +2309,8 @@
 			"keyword": "South Africa",
 			"value": 673000,
 			"author": "MarcelloCasalJr/ABr",
-			"link": "https://commons.wikimedia.org/wiki/File:Private_security_workers_in_Johannesburg_during_World_Cup_2010-06-29_5.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Private_security_workers_in_Johannesburg_during_World_Cup_2010-06-29_5.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "e5acacfd-91b0-420b-af25-b16a1e2c44f5",
@@ -2294,7 +2359,8 @@
 			"keyword": "Loans",
 			"value": 450000,
 			"author": "nyphotographic",
-			"link": "http://www.picserver.org/p/personal-loan01.html"
+			"link": "http://www.picserver.org/p/personal-loan01.html",
+			"incompleteImage": true
 		},
 		{
 			"id": "dd53721d-2e47-4c28-9dc0-8809369338d0",
@@ -2371,14 +2437,16 @@
 			"keyword": "Granola",
 			"value": 246000,
 			"author": "Miskatonic",
-			"link": "https://commons.wikimedia.org/wiki/File:Granola03242006.JPG"
+			"link": "https://commons.wikimedia.org/wiki/File:Granola03242006.JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "5f5a3f05-8d4a-4574-8d51-d39c52dc91e1",
 			"keyword": "Santiago Bernabeu",
 			"value": 201000,
 			"author": "GilbertSopakuwa",
-			"link": "https://www.flickr.com/photos/g-rtm/17102968487/in/photolist-s4kbF2-5M7zn1-hEfnZy-5M7zuG-5M3n3K-5M7zjS-4mKjuE-p5zQma-5M3o1B-5M3nja-dXbyzA-4mKjxA-5M3nFV-8wJmij-5M3oEP-5M3ngH-ryE2G5-5M3nNP-vgQ8S-5M3neV-5M7Ax3-5M3o3B-5M3nak-68zYFS-5M3oo6-5M7z2j-5M3ocR-5M3nsr-5M3o5X-5M7yVb-5M7zTS-5M7z9m-5M7A7o-5M7yXw-5M7zCy-aPqx8X-5RwVuT-G9Lzd-5M7AsJ-4H6C5U-ai8XGQ-rjoEom-qG1BqS-8vpAxA-aEVrv9-5HWy1e-8vmB8R-8vpzSC-aPqnpa-87S8qW"
+			"link": "https://www.flickr.com/photos/g-rtm/17102968487/in/photolist-s4kbF2-5M7zn1-hEfnZy-5M7zuG-5M3n3K-5M7zjS-4mKjuE-p5zQma-5M3o1B-5M3nja-dXbyzA-4mKjxA-5M3nFV-8wJmij-5M3oEP-5M3ngH-ryE2G5-5M3nNP-vgQ8S-5M3neV-5M7Ax3-5M3o3B-5M3nak-68zYFS-5M3oo6-5M7z2j-5M3ocR-5M3nsr-5M3o5X-5M7yVb-5M7zTS-5M7z9m-5M7A7o-5M7yXw-5M7zCy-aPqx8X-5RwVuT-G9Lzd-5M7AsJ-4H6C5U-ai8XGQ-rjoEom-qG1BqS-8vpAxA-aEVrv9-5HWy1e-8vmB8R-8vpzSC-aPqnpa-87S8qW",
+			"incompleteImage": true
 		},
 		{
 			"id": "9b6ec30f-0d90-4eef-b6d4-46f2fa047094",
@@ -2427,7 +2495,8 @@
 			"keyword": "Gold",
 			"value": 1220000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/gold-ingots-golden-treasure-513062/"
+			"link": "https://pixabay.com/en/gold-ingots-golden-treasure-513062/",
+			"incompleteImage": true
 		},
 		{
 			"id": "3e77aaab-ba43-4501-b521-9f3b0b54619d",
@@ -2462,7 +2531,8 @@
 			"keyword": "A Tale of Two Cities",
 			"value": 110000,
 			"author": "Public Domain",
-			"link": "https://commons.wikimedia.org/wiki/File:CC_No_06_A_Tale_of_Two_Cities.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:CC_No_06_A_Tale_of_Two_Cities.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "1dbe9816-4882-4ec2-953f-74a09a274d47",
@@ -2511,7 +2581,8 @@
 			"keyword": "Django Unchained",
 			"value": 368000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/leg-irons-gm184150595-16909947st=ddce4b5"
+			"link": "http://www.istockphoto.com/gb/photo/leg-irons-gm184150595-16909947st=ddce4b5",
+			"incompleteImage": true
 		},
 		{
 			"id": "5f64378b-7385-4e34-bddb-208a12683b02",
@@ -2532,7 +2603,8 @@
 			"keyword": "Chihuahua",
 			"value": 1220000,
 			"author": "Commercial Free",
-			"link": "https://pixabay.com/en/chihuahua-dog-chiwawa-small-1626948/"
+			"link": "https://pixabay.com/en/chihuahua-dog-chiwawa-small-1626948/",
+			"incompleteImage": true
 		},
 		{
 			"id": "becd1223-bbd4-4105-9c00-d9fc47362c97",
@@ -2609,7 +2681,8 @@
 			"keyword": "Ecstasy",
 			"value": 550000,
 			"author": "DEA",
-			"link": "https://commons.wikimedia.org/wiki/File:Ecstacy-03.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Ecstacy-03.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "582aa1f8-99a4-409f-88c7-dcd58f91b910",
@@ -2623,7 +2696,8 @@
 			"keyword": "The Hitchhikers Guide To The Galaxy",
 			"value": 201000,
 			"author": "Unknown",
-			"link": "https://media.nature.com/lw1024/magazine-assets/d41586-019-02969-8/d41586-019-02969-8_17222540.jpg"
+			"link": "https://media.nature.com/lw1024/magazine-assets/d41586-019-02969-8/d41586-019-02969-8_17222540.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "fe3819eb-fdee-487d-bb46-cac816fef0b9",
@@ -2672,7 +2746,8 @@
 			"keyword": "Oklahoma City Bombing",
 			"value": 74000,
 			"author": "usacetulsa",
-			"link": "https://www.flickr.com/photos/usacetulsa/17257318011"
+			"link": "https://www.flickr.com/photos/usacetulsa/17257318011",
+			"incompleteImage": true
 		},
 		{
 			"id": "bad4789e-007e-48f8-bc09-70a8eab05b8a",
@@ -2686,7 +2761,8 @@
 			"keyword": "Bali Bombing",
 			"value": 9900,
 			"author": "Jonathan Liem",
-			"link": "https://commons.wikimedia.org/wiki/File:Bali_memorial.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Bali_memorial.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "85df3e4e-fed1-4414-924b-7b9766416afc",
@@ -2770,7 +2846,8 @@
 			"keyword": "Sydney Opera House",
 			"value": 165000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/sydney-opera-house-australia-363244/"
+			"link": "https://pixabay.com/en/sydney-opera-house-australia-363244/",
+			"incompleteImage": true
 		},
 		{
 			"id": "e6d2a78f-ab03-40a7-baae-3eaeef67f246",
@@ -2805,7 +2882,8 @@
 			"keyword": "Renault Clio",
 			"value": 550000,
 			"author": "Jeremy",
-			"link": "https://commons.wikimedia.org/wiki/File:2015_Renault_Clio_(X98)_Expression_hatchback_(26317268600).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:2015_Renault_Clio_(X98)_Expression_hatchback_(26317268600).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "995d25fc-1bac-418a-87e4-056097777e2f",
@@ -3036,7 +3114,8 @@
 			"keyword": "Royal Robbins",
 			"value": 22200,
 			"author": "Tom Frost",
-			"link": "https://commons.wikimedia.org/wiki/File:Royal_Robbins_by_Tom_Frost.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Royal_Robbins_by_Tom_Frost.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "439fdc4f-ef45-4a73-98bb-46d01e679c9f",
@@ -3071,14 +3150,16 @@
 			"keyword": "Wonka",
 			"value": 22200,
 			"author": "Christoph Luerh",
-			"link": "https://www.flickr.com/photos/chluehr/13113200515wonka.jpg"
+			"link": "https://www.flickr.com/photos/chluehr/13113200515wonka.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "ec8816b3-a652-4618-a29b-be557cb995ba",
 			"keyword": "Law School",
 			"value": 49500,
 			"author": "Wavebreakmedia",
-			"link": "http://www.istockphoto.com/photo/close-up-of-law-reports-gm538203075-58556296st=87b1db5"
+			"link": "http://www.istockphoto.com/photo/close-up-of-law-reports-gm538203075-58556296st=87b1db5",
+			"incompleteImage": true
 		},
 		{
 			"id": "77a7f0be-7f98-40a8-a153-98d93d40128a",
@@ -3099,7 +3180,8 @@
 			"keyword": "Inter Milan",
 			"value": 823000,
 			"author": "Steindy",
-			"link": "https://commons.wikimedia.org/wiki/File:Javier_Zanetti_-_Inter_Mailand_(4).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Javier_Zanetti_-_Inter_Mailand_(4).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4a16dccf-b37b-4681-96e1-58e091c1b629",
@@ -3113,7 +3195,8 @@
 			"keyword": "Asthma",
 			"value": 450000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/asthma-ventolin-breathe-inhaler-1147735/"
+			"link": "https://pixabay.com/en/asthma-ventolin-breathe-inhaler-1147735/",
+			"incompleteImage": true
 		},
 		{
 			"id": "caa0255b-2be4-42de-b3b8-25a9a151a776",
@@ -3134,35 +3217,40 @@
 			"keyword": "Jackie Chan",
 			"value": 1500000,
 			"author": "GeorgesBiard",
-			"link": "https://commons.wikimedia.org/wiki/File%3AJackie_Chan_Cannes.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File%3AJackie_Chan_Cannes.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "fea0a9b2-1362-409c-b075-702549276e59",
 			"keyword": "Nineteen Eighty Four",
 			"value": 14800,
 			"author": "Alan Trotter",
-			"link": "https://www.flickr.com/photos/alantrotter/4074487577"
+			"link": "https://www.flickr.com/photos/alantrotter/4074487577",
+			"incompleteImage": true
 		},
 		{
 			"id": "dbbd234b-6893-428b-9ac8-b52231cb696c",
 			"keyword": "Mafia 3",
 			"value": 301000,
 			"author": "Original Material",
-			"link": "https://images.gog-statics.com/6fa37e28ecc5a5641787cb3859ffcdcd6bd794ed3d8989ef57f4e808bb765dec_product_card_v2_mobile_slider_639.jpg"
+			"link": "https://images.gog-statics.com/6fa37e28ecc5a5641787cb3859ffcdcd6bd794ed3d8989ef57f4e808bb765dec_product_card_v2_mobile_slider_639.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "5e1d39f3-60de-42b0-be96-096afe3be471",
 			"keyword": "Cocaine",
 			"value": 450000,
 			"author": "Zxc",
-			"link": "https://en.wikipedia.org/wiki/Cocaine#/media/File:Cocaine_lines_2.jpg"
+			"link": "https://en.wikipedia.org/wiki/Cocaine#/media/File:Cocaine_lines_2.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "f299b882-20d6-429c-9ee3-3210868365e8",
 			"keyword": "Beaver Stadium",
 			"value": 12100,
 			"author": "Michael",
-			"link": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_-_PSUND_2007.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_-_PSUND_2007.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "a4d9e4e8-7da5-4ea7-a323-267b400f2c1c",
@@ -3260,7 +3348,8 @@
 			"keyword": "Kitkat",
 			"value": 135000,
 			"author": "jsnsndr",
-			"link": "https://www.flickr.com/photos/poopface/729382403"
+			"link": "https://www.flickr.com/photos/poopface/729382403",
+			"incompleteImage": true
 		},
 		{
 			"id": "f2d5badd-f974-4dd4-b458-6629fab43458",
@@ -3407,7 +3496,8 @@
 			"keyword": "Wells Fargo",
 			"value": 16600000,
 			"author": "MikeMozart",
-			"link": "https://www.flickr.com/photos/jeepersmedia/14040049929/in/photolist-iFJUh5-cMS2Z1-qx1iG9-bpTRnR-ngtw4o-noEVGn-sg69Qy-g9LDof-oiwkXc-sZJJtT-mXrt5W-rgNF8N-diGjTr-8sBsvD-nEtCMj-o22CsL-nESEn6-noFnxt-okhk9n-qnzYtR-n5WXAJ-o22DYw-nEXC8C-p2wn5v-626yG1-o22Qw4-oK2Ch2-o22CVj-5HLi9T-okhmqR-aqmk2t-o22UrN-oikeom-4XF8jJ-cfruTm-5HLi9g-o18w6v-r95PCa-4j3z8Z-ohHQXM-o22Eqd-oi1uW4-5HLi8X-oikh1W-bCoMPC-tGdvbF-6c19e3-r1PWyX-5F81zh-bBQKZ"
+			"link": "https://www.flickr.com/photos/jeepersmedia/14040049929/in/photolist-iFJUh5-cMS2Z1-qx1iG9-bpTRnR-ngtw4o-noEVGn-sg69Qy-g9LDof-oiwkXc-sZJJtT-mXrt5W-rgNF8N-diGjTr-8sBsvD-nEtCMj-o22CsL-nESEn6-noFnxt-okhk9n-qnzYtR-n5WXAJ-o22DYw-nEXC8C-p2wn5v-626yG1-o22Qw4-oK2Ch2-o22CVj-5HLi9T-okhmqR-aqmk2t-o22UrN-oikeom-4XF8jJ-cfruTm-5HLi9g-o18w6v-r95PCa-4j3z8Z-ohHQXM-o22Eqd-oi1uW4-5HLi8X-oikh1W-bCoMPC-tGdvbF-6c19e3-r1PWyX-5F81zh-bBQKZ",
+			"incompleteImage": true
 		},
 		{
 			"id": "d1e37b27-e00a-4183-937a-04fbe79a0619",
@@ -3652,7 +3742,8 @@
 			"keyword": "Lionel Messi",
 			"value": 1830000,
 			"author": "zimbio",
-			"link": "https://commons.wikimedia.org/wiki/File%3ARafa_Lopez_con_Lionel_Messi.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File%3ARafa_Lopez_con_Lionel_Messi.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "45b68641-156d-45c2-91d2-2eb5fbe89e56",
@@ -3666,14 +3757,16 @@
 			"keyword": "Bon Jovi",
 			"value": 823000,
 			"author": "Vidutu",
-			"link": "https://commons.wikimedia.org/wiki/File%3ABon_Jovi_2.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File%3ABon_Jovi_2.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "658c0519-cc4c-410b-8949-6a8428f3f8bd",
 			"keyword": "Judaism",
 			"value": 165000,
 			"author": "Jrwooley6",
-			"link": "https://www.flickr.com/photos/jordan_wooley/2979006616/in/photolist-5xfbT3-oPdaVo-7KYeev-asyS39-bUrj3y-pLUjoM-93JLtJ-bsrbW6-bsrccR-bsrc7K-bsrc2v-eVuLj5-8V6jW2-eVuwjo-93MYGN-fo6Xhv-dATAHY-3HR7Gs-dogNwA-dA8Zau-b2VzAc-bzaqRQ-2ZcfTX-dzzvV1-akLCm7-JpxScd-79mqVH-aszSSC-pHYeyY-aA6ZQ9-86TUaj-bbTctP-ut1hJw-8E5u7J-9iDpqw-LfhB1-cM6Hr-3dzu15-dXeMAy-4hwA7v-dUxMr6-dX984H-6YU9io-6kbq2W-sKfhH-31TA8j-j7UExa-9JUtzA-cPBEg-FnxCiL"
+			"link": "https://www.flickr.com/photos/jordan_wooley/2979006616/in/photolist-5xfbT3-oPdaVo-7KYeev-asyS39-bUrj3y-pLUjoM-93JLtJ-bsrbW6-bsrccR-bsrc7K-bsrc2v-eVuLj5-8V6jW2-eVuwjo-93MYGN-fo6Xhv-dATAHY-3HR7Gs-dogNwA-dA8Zau-b2VzAc-bzaqRQ-2ZcfTX-dzzvV1-akLCm7-JpxScd-79mqVH-aszSSC-pHYeyY-aA6ZQ9-86TUaj-bbTctP-ut1hJw-8E5u7J-9iDpqw-LfhB1-cM6Hr-3dzu15-dXeMAy-4hwA7v-dUxMr6-dX984H-6YU9io-6kbq2W-sKfhH-31TA8j-j7UExa-9JUtzA-cPBEg-FnxCiL",
+			"incompleteImage": true
 		},
 		{
 			"id": "e2a892a0-4a23-4688-9b74-7236cbf33db6",
@@ -3771,7 +3864,8 @@
 			"keyword": "Builder",
 			"value": 74000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/bricklayer-in-work-gm474355726-65313793st=4747a45"
+			"link": "http://www.istockphoto.com/gb/photo/bricklayer-in-work-gm474355726-65313793st=4747a45",
+			"incompleteImage": true
 		},
 		{
 			"id": "2b9c02ca-4423-4cf4-be19-3f03aa54148c",
@@ -3883,7 +3977,8 @@
 			"keyword": "Poland",
 			"value": 550000,
 			"author": "AdamSmok",
-			"link": "https://www.flickr.com/photos/37034324@N05/18063528296/in/photolist-twdiD3-qJV1iM-pNiWtD-pNjAtX-dHjHzA-dLsWio-Bfv85v-joPRAY-dcK8fD-nqoX4F-dwo6Qr-vVMJ8c-d8uA1w-v74CLh-joZfDc-yPUCqg-pM1sia-hp8L2T-eiTNT8-gQwnF1-4MyrC7-uDG5Qs-d3kdoA-nyvc3A-5iYuPW-mhEBFb-k41fGZ-kV5eGz-qsD98k-ABTwdB-bFcVof-is8ezK-a3JNVN-8zWTzH-iKBSxc-q8WSic-dgt7z7-e7K6rH-nFC1fy-oEkpEY-eW1oQD-Fsq2j8-dVPVjL-euRALv-qK1omf-qSGwKz-3oNqtq-5zaRS3-Kx8oi-iwaMGm"
+			"link": "https://www.flickr.com/photos/37034324@N05/18063528296/in/photolist-twdiD3-qJV1iM-pNiWtD-pNjAtX-dHjHzA-dLsWio-Bfv85v-joPRAY-dcK8fD-nqoX4F-dwo6Qr-vVMJ8c-d8uA1w-v74CLh-joZfDc-yPUCqg-pM1sia-hp8L2T-eiTNT8-gQwnF1-4MyrC7-uDG5Qs-d3kdoA-nyvc3A-5iYuPW-mhEBFb-k41fGZ-kV5eGz-qsD98k-ABTwdB-bFcVof-is8ezK-a3JNVN-8zWTzH-iKBSxc-q8WSic-dgt7z7-e7K6rH-nFC1fy-oEkpEY-eW1oQD-Fsq2j8-dVPVjL-euRALv-qK1omf-qSGwKz-3oNqtq-5zaRS3-Kx8oi-iwaMGm",
+			"incompleteImage": true
 		},
 		{
 			"id": "4c947b2f-dd35-4d94-8996-e304498e19f0",
@@ -3911,7 +4006,8 @@
 			"keyword": "Famine",
 			"value": 110000,
 			"author": "Adam63",
-			"link": "https://commons.wikimedia.org/wiki/File:Famine_in_India_Natives_Waiting_for_Relief_in_Bangalore.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Famine_in_India_Natives_Waiting_for_Relief_in_Bangalore.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "8876a6ad-da74-4574-9ef3-15a85a8c8f36",
@@ -3946,7 +4042,8 @@
 			"keyword": "Meghan Markle",
 			"value": 4090000,
 			"author": "Genevieve",
-			"link": "https://commons.wikimedia.org/wiki/File:Meghan_Markle_(Paley_Center_%27Suits%27)_01.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Meghan_Markle_(Paley_Center_%27Suits%27)_01.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4408e1be-2fac-441c-b00b-12e92a0cfd8e",
@@ -3960,7 +4057,8 @@
 			"keyword": "Doctors Without Borders",
 			"value": 74000,
 			"author": "UNMEER",
-			"link": "https://www.flickr.com/photos/unmeer/15652529803"
+			"link": "https://www.flickr.com/photos/unmeer/15652529803",
+			"incompleteImage": true
 		},
 		{
 			"id": "6c894e2f-ac9a-4740-a59e-73b098b96dc8",
@@ -3974,7 +4072,8 @@
 			"keyword": "Breast Cancer",
 			"value": 368000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/october-pink-breast-cancer-1714664/"
+			"link": "https://pixabay.com/en/october-pink-breast-cancer-1714664/",
+			"incompleteImage": true
 		},
 		{
 			"id": "e2b3c928-9135-4c76-9e75-d8988d9b7949",
@@ -4009,14 +4108,16 @@
 			"keyword": "Fifa 17",
 			"value": 3350000,
 			"author": "Original Material",
-			"link": "https://i.guim.co.uk/img/media/2f5ec21ce257788be4ef0f16e0752c8d08714dd8/74_98_1631_979/master/1631.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d625ec8d57c1c3911ffbbb80d039c9fb"
+			"link": "https://i.guim.co.uk/img/media/2f5ec21ce257788be4ef0f16e0752c8d08714dd8/74_98_1631_979/master/1631.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d625ec8d57c1c3911ffbbb80d039c9fb",
+			"incompleteImage": true
 		},
 		{
 			"id": "4f4e79c8-da57-41f3-a0a7-caf7dfa63ba5",
 			"keyword": "Sand Kiting",
 			"value": 480,
 			"author": "Max Feudoroff",
-			"link": "https://commons.wikimedia.org/wiki/File:Kiting_teaching_-_panoramio.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Kiting_teaching_-_panoramio.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "70570903-b9b2-41f4-96af-679e007dcf0e",
@@ -4058,7 +4159,8 @@
 			"keyword": "Chlamydia",
 			"value": 1220000,
 			"author": "Tina Franklin",
-			"link": "https://www.flickr.com/photos/97481684@N08/13382753014"
+			"link": "https://www.flickr.com/photos/97481684@N08/13382753014",
+			"incompleteImage": true
 		},
 		{
 			"id": "6231904c-1af5-4a07-b46e-bf48a16020f9",
@@ -4121,7 +4223,8 @@
 			"keyword": "Gran Torino",
 			"value": 246000,
 			"author": "WarnerBros.",
-			"link": "http://www.imdb.com/title/tt1205489/mediaviewer/rm115116544"
+			"link": "http://www.imdb.com/title/tt1205489/mediaviewer/rm115116544",
+			"incompleteImage": true
 		},
 		{
 			"id": "edc3a8d2-69f9-468f-8825-4d84aa059eea",
@@ -4219,7 +4322,8 @@
 			"keyword": "News",
 			"value": 55600000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/newspaper-newspaper-racks-magazine-961025/"
+			"link": "https://pixabay.com/en/newspaper-newspaper-racks-magazine-961025/",
+			"incompleteImage": true
 		},
 		{
 			"id": "8625fae6-6099-4cc3-8dbf-241a19a94db7",
@@ -4247,7 +4351,8 @@
 			"keyword": "Anna Kournikova",
 			"value": 368000,
 			"author": "SSgt.LarryA.Simmons",
-			"link": "https://commons.wikimedia.org/wiki/File:Anna_Kournikova_DF-SD-04-04709.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Anna_Kournikova_DF-SD-04-04709.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "2288f34b-c51c-46fb-9c27-19fa4dbe3c98",
@@ -4401,14 +4506,16 @@
 			"keyword": "Kamasutra",
 			"value": 1830000,
 			"author": "www.all-art.org",
-			"link": "https://commons.wikimedia.org/wiki/File:Kamasutra5.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Kamasutra5.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "30d63d1d-e275-47ff-b2fa-d8252818a9dc",
 			"keyword": "Fifty Shades of Grey",
 			"value": 1500000,
 			"author": "Mike Mozart",
-			"link": "https://www.flickr.com/photos/jeepersmedia/16229245537"
+			"link": "https://www.flickr.com/photos/jeepersmedia/16229245537",
+			"incompleteImage": true
 		},
 		{
 			"id": "58efcc2a-d061-4dfd-a523-12ba847f0c69",
@@ -4513,7 +4620,8 @@
 			"keyword": "Cool Runnings",
 			"value": 135000,
 			"author": "Unknown",
-			"link": "https://images.bauerhosting.com/legacy/empire-tmdb/films/864/images/ttxnwGZwyuiLXIV3xIr1OE5ND5X.jpg?ar=16%3A9&fit=crop&crop=top&auto=format&w=1440&q=80"
+			"link": "https://images.bauerhosting.com/legacy/empire-tmdb/films/864/images/ttxnwGZwyuiLXIV3xIr1OE5ND5X.jpg?ar=16%3A9&fit=crop&crop=top&auto=format&w=1440&q=80",
+			"incompleteImage": true
 		},
 		{
 			"id": "7b1478d0-0fb0-420d-b0fb-29c7ffb743af",
@@ -4646,14 +4754,16 @@
 			"keyword": "Jennifer Lopez",
 			"value": 2740000,
 			"author": "OlivierChareyre",
-			"link": "https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_15,_2012.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_15,_2012.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "48d83543-e23f-421b-9c22-bcdb3047cf2b",
 			"keyword": "Gym",
 			"value": 2240000,
 			"author": "localfitness.com.au",
-			"link": "https://commons.wikimedia.org/wiki/File:Gym_Free-weights_Area.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Gym_Free-weights_Area.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "de474657-2048-4914-bd9a-c8d2eab94889",
@@ -4821,7 +4931,8 @@
 			"keyword": "Qatar",
 			"value": 1830000,
 			"author": "PeterDowley",
-			"link": "https://commons.wikimedia.org/wiki/File:A_forest_of_cranes_(3196063534).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:A_forest_of_cranes_(3196063534).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "afdd36e3-99f6-4ebe-a71b-f24ecd641143",
@@ -4856,14 +4967,16 @@
 			"keyword": "Staffordshire Bull Terrier",
 			"value": 246000,
 			"author": "Commercial Free",
-			"link": "https://pixabay.com/en/dog-cute-staffy-staffordshire-472071/"
+			"link": "https://pixabay.com/en/dog-cute-staffy-staffordshire-472071/",
+			"incompleteImage": true
 		},
 		{
 			"id": "f2991450-9864-4d38-bfe9-b5790501147f",
 			"keyword": "The Marshmallow Test",
 			"value": 4400,
 			"author": "Kate Ter Haar",
-			"link": "https://www.flickr.com/photos/kaaterha/5000710747"
+			"link": "https://www.flickr.com/photos/kaaterha/5000710747",
+			"incompleteImage": true
 		},
 		{
 			"id": "9a6e7752-8c19-4b53-8480-e125506781e9",
@@ -4919,7 +5032,8 @@
 			"keyword": "Rothschild Family",
 			"value": 74000,
 			"author": "unknown",
-			"link": "http://beforeitsnews.com/alternative/2016/01/10-dark-secrets-from-the-wealthiest-family-in-world-history-3274028.html"
+			"link": "http://beforeitsnews.com/alternative/2016/01/10-dark-secrets-from-the-wealthiest-family-in-world-history-3274028.html",
+			"incompleteImage": true
 		},
 		{
 			"id": "8bc3e98b-5abe-48f7-9f8c-668a4a94528f",
@@ -4933,7 +5047,8 @@
 			"keyword": "The Undertaker",
 			"value": 450000,
 			"author": "SteveWrightJr.",
-			"link": "https://commons.wikimedia.org/wiki/File:The_Undertaker.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:The_Undertaker.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "2d39198a-c1a2-4b05-bb4a-dfd8bfe1d85f",
@@ -5024,7 +5139,8 @@
 			"keyword": "Seattle Mariners",
 			"value": 450000,
 			"author": "Galaksiafervojo",
-			"link": "https://commons.wikimedia.org/wiki/File:Seattle_Mariners.JPG"
+			"link": "https://commons.wikimedia.org/wiki/File:Seattle_Mariners.JPG",
+			"incompleteImage": true
 		},
 		{
 			"id": "2959c084-4412-4c54-8599-8ab3178ef8d9",
@@ -5087,7 +5203,8 @@
 			"keyword": "LinkedIn",
 			"value": 37200000,
 			"author": "LPS.1",
-			"link": "https://commons.wikimedia.org/wiki/File:LinkedIn_Headquarters_Mountain_View.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:LinkedIn_Headquarters_Mountain_View.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "29a649d6-6fb7-4655-85e3-5210b632266d",
@@ -5115,7 +5232,8 @@
 			"keyword": "Reykjavik",
 			"value": 368000,
 			"author": "Andreas Tille",
-			"link": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_s%C3%A9%C3%B0_%C3%BAr_Hallgr%C3%ADmskirkju.jpeg"
+			"link": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_s%C3%A9%C3%B0_%C3%BAr_Hallgr%C3%ADmskirkju.jpeg",
+			"incompleteImage": true
 		},
 		{
 			"id": "7e9c77a3-01f8-41e6-b342-5a84f0596cdb",
@@ -5276,7 +5394,8 @@
 			"keyword": "Prada",
 			"value": 823000,
 			"author": "Ca0572",
-			"link": "https://commons.wikimedia.org/wiki/File:Pradaromaitalia.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Pradaromaitalia.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "ab688556-32c7-47ee-8725-31fdcd42bfb7",
@@ -5304,14 +5423,16 @@
 			"keyword": "Quentin Tarantino",
 			"value": 673000,
 			"author": "gt.MichaelConnors",
-			"link": "https://commons.wikimedia.org/wiki/File:Quentin_Tarantino_@_2010_Academy_Awards_cropped.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Quentin_Tarantino_@_2010_Academy_Awards_cropped.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "0e5233eb-6444-4192-b4ee-a5e1eaa02922",
 			"keyword": "Lung Cancer",
 			"value": 201000,
 			"author": "iStockPhoto-stephanZabel",
-			"link": "http://www.istockphoto.com/photo/many-cigarettes-macro-background-in-full-frame-gm468594414-61860458st=dbbd698"
+			"link": "http://www.istockphoto.com/photo/many-cigarettes-macro-background-in-full-frame-gm468594414-61860458st=dbbd698",
+			"incompleteImage": true
 		},
 		{
 			"id": "8ebd56a8-72c0-4497-89c4-22a2c3a74b06",
@@ -5332,7 +5453,8 @@
 			"keyword": "The Deer Hunter",
 			"value": 74000,
 			"author": "UniversalPictures",
-			"link": "https://en.wikipedia.org/wiki/The_Deer_Hunter"
+			"link": "https://en.wikipedia.org/wiki/The_Deer_Hunter",
+			"incompleteImage": true
 		},
 		{
 			"id": "7c42f49a-c193-484f-b3a5-66492dffae24",
@@ -5451,7 +5573,8 @@
 			"keyword": "Pittsburgh Steelers",
 			"value": 1500000,
 			"author": "Paula R. Lively",
-			"link": "https://www.flickr.com/photos/29621494@N02/9777192513"
+			"link": "https://www.flickr.com/photos/29621494@N02/9777192513",
+			"incompleteImage": true
 		},
 		{
 			"id": "d0f66ab2-b2b1-4727-bbec-85c270a69269",
@@ -5521,7 +5644,8 @@
 			"keyword": "Malcolm X",
 			"value": 673000,
 			"author": "EdFord",
-			"link": "https://commons.wikimedia.org/wiki/File:Malcolm_X_NYWTS_2a.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Malcolm_X_NYWTS_2a.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "ad29b1f1-d94e-4b1a-a5b9-5e3c8c5d7d31",
@@ -5542,14 +5666,16 @@
 			"keyword": "Paris",
 			"value": 3350000,
 			"author": "JorgeRoyan",
-			"link": "https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "bef2719d-b752-4013-92d3-584a14daa583",
 			"keyword": "Kellogg's",
 			"value": 246000,
 			"author": "Duncan Hull",
-			"link": "https://www.flickr.com/photos/dullhunk/4033138612"
+			"link": "https://www.flickr.com/photos/dullhunk/4033138612",
+			"incompleteImage": true
 		},
 		{
 			"id": "af0355e9-7131-4ea0-a06b-4c93a8f18e98",
@@ -5598,7 +5724,8 @@
 			"keyword": "The Secret Life of Pets",
 			"value": 550000,
 			"author": "BagoGames",
-			"link": "https://www.flickr.com/photos/bagogames/28225082482"
+			"link": "https://www.flickr.com/photos/bagogames/28225082482",
+			"incompleteImage": true
 		},
 		{
 			"id": "c6f5ebea-52d6-4aec-b992-146577c2d54a",
@@ -5654,7 +5781,8 @@
 			"keyword": "Hicham El Guerrouj",
 			"value": 12100,
 			"author": "Sebastien",
-			"link": "https://commons.wikimedia.org/wiki/File:Hicham_El_Guerrouj.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Hicham_El_Guerrouj.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "60631e72-dfd5-4595-9796-ac0300eac4d2",
@@ -5696,7 +5824,8 @@
 			"keyword": "Pirates Of The Caribbean",
 			"value": 2240000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/the-pirate-ship-gm488275963-39176392st=53c551c"
+			"link": "http://www.istockphoto.com/gb/photo/the-pirate-ship-gm488275963-39176392st=53c551c",
+			"incompleteImage": true
 		},
 		{
 			"id": "53da57a9-615e-431e-83cd-805a5ed998c9",
@@ -5710,7 +5839,8 @@
 			"keyword": "Jennifer Aniston",
 			"value": 2740000,
 			"author": "BrettCoveat",
-			"link": "https://commons.wikimedia.org/wiki/File:Jennifer_Aniston_2011.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Jennifer_Aniston_2011.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "09e04b08-a9c9-4a15-94e0-06ba75f3e5d5",
@@ -5822,7 +5952,8 @@
 			"keyword": "Four Tops",
 			"value": 22200,
 			"author": "ArnieLee(Arnielee)",
-			"link": "https://commons.wikimedia.org/wiki/File:FourTops1967.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:FourTops1967.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "53923ba1-d44c-47b9-b7a0-567a578ae613",
@@ -5864,7 +5995,8 @@
 			"keyword": "iPhone 6S",
 			"value": 5000000,
 			"author": "JanVašek",
-			"link": "https://www.pexels.com/photo/person-woman-hand-apple-4277/"
+			"link": "https://www.pexels.com/photo/person-woman-hand-apple-4277/",
+			"incompleteImage": true
 		},
 		{
 			"id": "37d9ca21-a1ef-44f7-ab67-3bf52aae21ac",
@@ -5892,7 +6024,8 @@
 			"keyword": "Washington Redskins",
 			"value": 450000,
 			"author": "Keith Allison",
-			"link": "https://www.flickr.com/photos/keithallison/15363696765"
+			"link": "https://www.flickr.com/photos/keithallison/15363696765",
+			"incompleteImage": true
 		},
 		{
 			"id": "4ad3f1c8-6d48-41d2-87f8-5d40cdddf8a5",
@@ -5927,14 +6060,16 @@
 			"keyword": "FaZe Clan",
 			"value": 74000,
 			"author": "FaZe Clan",
-			"link": "https://twitter.com/FaZeClan"
+			"link": "https://twitter.com/FaZeClan",
+			"incompleteImage": true
 		},
 		{
 			"id": "9f2861de-a531-48d2-887e-fe8b06df902e",
 			"keyword": "Chapecoense",
 			"value": 673000,
 			"author": "Daniel Isaia/Agência Brasil",
-			"link": "https://commons.wikimedia.org/wiki/File:Arena_Cond%C3%A1_tem_tributo_pelas_v%C3%ADtimas_de_voo_da_Chapecoense_01.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Arena_Cond%C3%A1_tem_tributo_pelas_v%C3%ADtimas_de_voo_da_Chapecoense_01.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "55e70904-8d6d-465a-9d14-a83ae4334d23",
@@ -6088,7 +6223,8 @@
 			"keyword": "Spain",
 			"value": 823000,
 			"author": "BertholdWerner",
-			"link": "https://commons.wikimedia.org/wiki/File:Spain_Andalusia_Malaga_BW_2015-10-24_09-52-48.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Spain_Andalusia_Malaga_BW_2015-10-24_09-52-48.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "939dc11f-c6da-4224-8d73-46cf3d1c1ac0",
@@ -6130,7 +6266,8 @@
 			"keyword": "Stroke",
 			"value": 450000,
 			"author": "ConstructionDealMkting",
-			"link": "https://www.flickr.com/photos/constructiondeal_marketing/4254385133"
+			"link": "https://www.flickr.com/photos/constructiondeal_marketing/4254385133",
+			"incompleteImage": true
 		},
 		{
 			"id": "a34439ea-39f5-49f0-82f3-9c01b3cdd99a",
@@ -6144,7 +6281,8 @@
 			"keyword": "HSBC",
 			"value": 9140000,
 			"author": "Raysonho@GridEngine",
-			"link": "https://commons.wikimedia.org/wiki/File:HSBCCanada330Hwy7-3.jpguselang=fr"
+			"link": "https://commons.wikimedia.org/wiki/File:HSBCCanada330Hwy7-3.jpguselang=fr",
+			"incompleteImage": true
 		},
 		{
 			"id": "0a24d1ce-5926-48d0-a2db-a17738ebcf69",
@@ -6207,7 +6345,8 @@
 			"keyword": "Winnie The Pooh",
 			"value": 550000,
 			"author": "Loren Javier",
-			"link": "https://www.flickr.com/photos/lorenjavier/5998194236/in/photolist-7MsgRt-6eVrse-oa9LNg-6sr1TJ-71zEGd-6oB8LB-4TZk7j-fsmTJ2-4spqM1-9Nugw-r9bXd-9KhTme-aeTzvu-edLmLf-8YQDDg-66eSj1-6oBar4-3kAmE-7qZvpQ-dxCob8-5qtTuj-7hmHJg-swBad-6FKuhh-a8Xo7r-eBHhUB-6aszkR-a2zk5h-qyYcWJ-6ErYQ6-66eSB7-6Ew9Rb-8ydcgT-9ZLp6s-8iHEPx-6awHM9-a8XcDF-namdCA-a93jb1-a91chb-a91cS3-6ikBka-fHP6cu-6eZB6L-a2zk8W-6ipJZC-bGWPD-dJZJUp-6eVurV-6srtob"
+			"link": "https://www.flickr.com/photos/lorenjavier/5998194236/in/photolist-7MsgRt-6eVrse-oa9LNg-6sr1TJ-71zEGd-6oB8LB-4TZk7j-fsmTJ2-4spqM1-9Nugw-r9bXd-9KhTme-aeTzvu-edLmLf-8YQDDg-66eSj1-6oBar4-3kAmE-7qZvpQ-dxCob8-5qtTuj-7hmHJg-swBad-6FKuhh-a8Xo7r-eBHhUB-6aszkR-a2zk5h-qyYcWJ-6ErYQ6-66eSB7-6Ew9Rb-8ydcgT-9ZLp6s-8iHEPx-6awHM9-a8XcDF-namdCA-a93jb1-a91chb-a91cS3-6ikBka-fHP6cu-6eZB6L-a2zk8W-6ipJZC-bGWPD-dJZJUp-6eVurV-6srtob",
+			"incompleteImage": true
 		},
 		{
 			"id": "91645b2a-3574-4f24-a6a7-c772f0cb42e9",
@@ -6277,7 +6416,8 @@
 			"keyword": "Ghost in the Shell",
 			"value": 2240000,
 			"author": "Bagogames",
-			"link": "https://www.flickr.com/photos/bagogames/22335067056"
+			"link": "https://www.flickr.com/photos/bagogames/22335067056",
+			"incompleteImage": true
 		},
 		{
 			"id": "c07d6e3d-7ed5-493e-8ee7-1c0c9dbacd09",
@@ -6291,7 +6431,8 @@
 			"keyword": "Miss Universe",
 			"value": 450000,
 			"author": "Greg Doyle",
-			"link": "https://commons.wikimedia.org/wiki/File:Miss_Universe_2007_rehearsals_6.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Miss_Universe_2007_rehearsals_6.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "36234d65-06e5-46f4-9997-a8b004de5105",
@@ -6340,7 +6481,8 @@
 			"keyword": "2001 A Space Odyssey",
 			"value": 201000,
 			"author": "IanBurt",
-			"link": "https://www.flickr.com/photos/oddsock/72877840/in/photolist-7rw3u-o5sWfn-sPb2X-p3jbN4-kr6rbn-64qbTH-8259-9gPWs9-9rfyNt-q2rxWe-57q3p6-7Kf55n-2qM1nK-bDfvBf-agLSWq-6AMNDQ-aq8tqx-61f32u-7WEMgy-iLj2Rd-aq8tx2-9q1Xky-5LG6Ym-dPgLAr-D3tN3b-9UHzd2-Zsqp-aj3xuo-eAtTq-pEXTwf-5dcffg-ecSSEp-8LPTL-csG3Ab-962Cq2-aaViMn-ajUw92-6aHWmm-91f66m-fwQ4rn-xXsTYA-6z1JXH-kmttNp-2Sx3D-8X352t-4zdQTM-gjiT-2p8SHq-9bGK2Y-dFBGQN"
+			"link": "https://www.flickr.com/photos/oddsock/72877840/in/photolist-7rw3u-o5sWfn-sPb2X-p3jbN4-kr6rbn-64qbTH-8259-9gPWs9-9rfyNt-q2rxWe-57q3p6-7Kf55n-2qM1nK-bDfvBf-agLSWq-6AMNDQ-aq8tqx-61f32u-7WEMgy-iLj2Rd-aq8tx2-9q1Xky-5LG6Ym-dPgLAr-D3tN3b-9UHzd2-Zsqp-aj3xuo-eAtTq-pEXTwf-5dcffg-ecSSEp-8LPTL-csG3Ab-962Cq2-aaViMn-ajUw92-6aHWmm-91f66m-fwQ4rn-xXsTYA-6z1JXH-kmttNp-2Sx3D-8X352t-4zdQTM-gjiT-2p8SHq-9bGK2Y-dFBGQN",
+			"incompleteImage": true
 		},
 		{
 			"id": "357ec079-45f5-4aa9-a42a-a5bd9a66a831",
@@ -6424,7 +6566,8 @@
 			"keyword": "Of Mice And Men",
 			"value": 246000,
 			"author": "Unknown",
-			"link": "https://m.media-amazon.com/images/M/MV5BMTQ3MjQzNzM0MV5BMl5BanBnXkFtZTcwMTI5MDQ2NA@@._V1_.jpg"
+			"link": "https://m.media-amazon.com/images/M/MV5BMTQ3MjQzNzM0MV5BMl5BanBnXkFtZTcwMTI5MDQ2NA@@._V1_.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4b0d5a11-05c1-4bd7-be30-7d91c1df78c5",
@@ -6445,7 +6588,8 @@
 			"keyword": "The Secret",
 			"value": 301000,
 			"author": "the Italian voice",
-			"link": "https://www.flickr.com/photos/desiitaly/2281708664"
+			"link": "https://www.flickr.com/photos/desiitaly/2281708664",
+			"incompleteImage": true
 		},
 		{
 			"id": "ad410fe0-eee0-465b-acac-15ec4edf6fc7",
@@ -6508,7 +6652,8 @@
 			"keyword": "Shakira",
 			"value": 3350000,
 			"author": "jkuttarkabat",
-			"link": "https://www.flickr.com/photos/jkuttarkabat/3023730426"
+			"link": "https://www.flickr.com/photos/jkuttarkabat/3023730426",
+			"incompleteImage": true
 		},
 		{
 			"id": "196cd907-430a-4c3b-894c-47b49e06cbd7",
@@ -6550,14 +6695,16 @@
 			"keyword": "Land Rover",
 			"value": 1220000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/land-rover-defender-car-off-road-1627108/"
+			"link": "https://pixabay.com/en/land-rover-defender-car-off-road-1627108/",
+			"incompleteImage": true
 		},
 		{
 			"id": "854cfdaf-efc7-45b5-ab2e-d22fadad3fc7",
 			"keyword": "Kyle Field",
 			"value": 9900,
 			"author": "EdSchipul",
-			"link": "https://commons.wikimedia.org/wiki/File:Kyle_Field-empty_2006.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Kyle_Field-empty_2006.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "672f640c-08e5-4d87-9051-44579a6ca5d0",
@@ -6571,7 +6718,8 @@
 			"keyword": "Toy Story 3",
 			"value": 246000,
 			"author": "iStockPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/large-group-of-characters-gm534216359-56901704st=98f1d77"
+			"link": "http://www.istockphoto.com/gb/photo/large-group-of-characters-gm534216359-56901704st=98f1d77",
+			"incompleteImage": true
 		},
 		{
 			"id": "17fabe6f-1339-4d7a-8cee-e7fcdc562e10",
@@ -6627,7 +6775,8 @@
 			"keyword": "Winter Solstice",
 			"value": 135000,
 			"author": "Themfunny",
-			"link": "https://i.ytimg.com/vi/AJ-q-7r2VMA/maxresdefault.jpg"
+			"link": "https://i.ytimg.com/vi/AJ-q-7r2VMA/maxresdefault.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "f9b9053e-9796-4217-a619-865c0ba888ef",
@@ -6697,7 +6846,8 @@
 			"keyword": "The Beatles",
 			"value": 673000,
 			"author": "IanBurt",
-			"link": "https://www.flickr.com/photos/oddsock/55104374/in/photolist-5SqBq-bFE9rR-7w5jFc-aA7pDZ-9CteoJ-aRn5HK-nMyisf-qWN9db-aRToYT-aRRSPc-7w5kPi-9YhZtK-91gKsD-e7TuSr-6s4wR-bCnDV2-7w99YN-gZXNNm-dsiwgQ-8bjpqw-94Zahx-a24W6f-bsXiNd-dnt8d4-6NVRPA-eemDzb-e7f1aS-ejon65-aRTjzK-hg4WE1-6SBrqg-bu1Jmi-dT7Qo4-aRRSzR-8DU3JT-7Xu9uS-bshqqU-aRTizR-aRTiZX-aRTppV-3G2eUL-7w9eDs-aRTige-auso97-6Kvxg8-6S7eHK-9DgqJc-8ruoXE-bvbUk1-7nqhRG"
+			"link": "https://www.flickr.com/photos/oddsock/55104374/in/photolist-5SqBq-bFE9rR-7w5jFc-aA7pDZ-9CteoJ-aRn5HK-nMyisf-qWN9db-aRToYT-aRRSPc-7w5kPi-9YhZtK-91gKsD-e7TuSr-6s4wR-bCnDV2-7w99YN-gZXNNm-dsiwgQ-8bjpqw-94Zahx-a24W6f-bsXiNd-dnt8d4-6NVRPA-eemDzb-e7f1aS-ejon65-aRTjzK-hg4WE1-6SBrqg-bu1Jmi-dT7Qo4-aRRSzR-8DU3JT-7Xu9uS-bshqqU-aRTizR-aRTiZX-aRTppV-3G2eUL-7w9eDs-aRTige-auso97-6Kvxg8-6S7eHK-9DgqJc-8ruoXE-bvbUk1-7nqhRG",
+			"incompleteImage": true
 		},
 		{
 			"id": "62d14c69-4af8-41ea-a92a-9a6a3583a218",
@@ -6746,7 +6896,8 @@
 			"keyword": "Jeanne Calment",
 			"value": 60500,
 			"author": "Public Domain",
-			"link": "https://en.wikipedia.org/wiki/Jeanne_Calment#/media/File:Jeanne-Calment-1996.jpg"
+			"link": "https://en.wikipedia.org/wiki/Jeanne_Calment#/media/File:Jeanne-Calment-1996.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "657b11a1-e010-4419-9560-dd82b22e5f14",
@@ -6781,7 +6932,8 @@
 			"keyword": "Hepatitis",
 			"value": 550000,
 			"author": "Cambodia4kids.org Beth Kanter",
-			"link": "https://www.flickr.com/photos/cambodia4kidsorg/502304584"
+			"link": "https://www.flickr.com/photos/cambodia4kidsorg/502304584",
+			"incompleteImage": true
 		},
 		{
 			"id": "d66b58bb-2e18-4eb5-9997-67d0dedc178a",
@@ -6795,7 +6947,8 @@
 			"keyword": "The Chimp Paradox",
 			"value": 18100,
 			"author": "Shortform",
-			"link": "https://i.ytimg.com/vi/ERzPfiIJywM/maxresdefault.jpg"
+			"link": "https://i.ytimg.com/vi/ERzPfiIJywM/maxresdefault.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "5c0ba163-3891-48e3-a847-0e753302192f",
@@ -6809,7 +6962,8 @@
 			"keyword": "Sangria",
 			"value": 450000,
 			"author": "manray3",
-			"link": "https://commons.wikimedia.org/wiki/File:Sangria.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Sangria.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "013e1fdd-ba0a-44d0-9992-46e3281cc1bf",
@@ -7117,7 +7271,8 @@
 			"keyword": "Dallas Cowboys",
 			"value": 5000000,
 			"author": "Mahanga",
-			"link": "https://commons.wikimedia.org/wiki/File:Dallas_Cowboys_in_the_red-zone.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Dallas_Cowboys_in_the_red-zone.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "ee8f7c0c-3bcc-4b90-bc71-38146ae051b3",
@@ -7180,7 +7335,8 @@
 			"keyword": "Nelson Mandela",
 			"value": 1000000,
 			"author": "SouthAfricaTheGoodNews",
-			"link": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela-2008_(edit).jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela-2008_(edit).jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "333c46b3-33ab-4aae-b580-b81288da6737",
@@ -7271,7 +7427,8 @@
 			"keyword": "Marvin Gaye",
 			"value": 368000,
 			"author": "Tamla",
-			"link": "https://en.wikipedia.org/wiki/Portal:Marvin_Gaye#/media/File:Marvin_Gaye_(1965).png"
+			"link": "https://en.wikipedia.org/wiki/Portal:Marvin_Gaye#/media/File:Marvin_Gaye_(1965).png",
+			"incompleteImage": true
 		},
 		{
 			"id": "73c5c2d3-d1fb-45bf-81b0-777a6e7b08ab",
@@ -7285,7 +7442,8 @@
 			"keyword": "PewDiePie",
 			"value": 1830000,
 			"author": "InQueue",
-			"link": "https://i.ytimg.com/vi/YWZwJ4RmsYY/maxresdefault.jpg"
+			"link": "https://i.ytimg.com/vi/YWZwJ4RmsYY/maxresdefault.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "f17c8a70-ad47-43ee-8d81-b1e0fc7370f1",
@@ -7390,7 +7548,8 @@
 			"keyword": "Mini Cooper",
 			"value": 1500000,
 			"author": "Thomasspic",
-			"link": "https://www.flickr.com/photos/60900612@N08/9728451992/in/photolist-fPERQU-fgHYHE-oL9rr7-8xEs3n-qHJKXi-8qu5Ka-b8buir-otFxFj-oKUrFT-qHQaam-6QvQHW-b8buik-qrkjiS-qrtNKK-7ZbDtJ-dSMCkE-qHUeHz-9zqgrs-otFwqd-otFPr5-pM8s2e-9zqgrw-qrkhsh-oLbfsH-brZasF-6mgtaK-qFBxkq-4NJojc-9zqgrf-qFBziJ-7nx3fo-qrtTKe-qrsr5e-otG79T-otFwJj-pM8u7r-7VJv3Q-4NNBqh-jJjBtg-dSG4G2-2hwHGK-nQYp3r-nRctDs-dj85D-aEGaaH-8VnUMr-9wXbuc-99c7RC-qFBzME-7fsS2X"
+			"link": "https://www.flickr.com/photos/60900612@N08/9728451992/in/photolist-fPERQU-fgHYHE-oL9rr7-8xEs3n-qHJKXi-8qu5Ka-b8buir-otFxFj-oKUrFT-qHQaam-6QvQHW-b8buik-qrkjiS-qrtNKK-7ZbDtJ-dSMCkE-qHUeHz-9zqgrs-otFwqd-otFPr5-pM8s2e-9zqgrw-qrkhsh-oLbfsH-brZasF-6mgtaK-qFBxkq-4NJojc-9zqgrf-qFBziJ-7nx3fo-qrtTKe-qrsr5e-otG79T-otFwJj-pM8u7r-7VJv3Q-4NNBqh-jJjBtg-dSG4G2-2hwHGK-nQYp3r-nRctDs-dj85D-aEGaaH-8VnUMr-9wXbuc-99c7RC-qFBzME-7fsS2X",
+			"incompleteImage": true
 		},
 		{
 			"id": "0743bb65-fa5d-4a79-9b3c-e07352619452",
@@ -7411,14 +7570,16 @@
 			"keyword": "Guns",
 			"value": 2240000,
 			"author": "Public Domain",
-			"link": "https://pixabay.com/en/firearm-revolver-bullet-gun-weapon-409252/"
+			"link": "https://pixabay.com/en/firearm-revolver-bullet-gun-weapon-409252/",
+			"incompleteImage": true
 		},
 		{
 			"id": "10a3c5b7-f30d-481c-b635-8fb316376043",
 			"keyword": "Michael Bay",
 			"value": 201000,
 			"author": "RominaEspinosa",
-			"link": "https://commons.wikimedia.org/wiki/File:MichaelBay08.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:MichaelBay08.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "4544a426-2a8b-43bb-82fd-f6bd2ce43d44",
@@ -7432,7 +7593,8 @@
 			"keyword": "Mario Lemieux",
 			"value": 60500,
 			"author": "Tony McCune",
-			"link": "https://commons.wikimedia.org/wiki/File:Mario_Lemieux_1992.jpg"
+			"link": "https://commons.wikimedia.org/wiki/File:Mario_Lemieux_1992.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "c545e434-548e-4c9b-9395-a1472c9d8c30",
@@ -7474,14 +7636,16 @@
 			"keyword": "Dictionary",
 			"value": 7480000,
 			"author": "Stevepb",
-			"link": "https://pixabay.com/en/dictionary-reference-book-learning-1619740/"
+			"link": "https://pixabay.com/en/dictionary-reference-book-learning-1619740/",
+			"incompleteImage": true
 		},
 		{
 			"id": "a815dd41-2911-4412-a724-b39e8fb38280",
 			"keyword": "Archery",
 			"value": 368000,
 			"author": "giovannaorlando",
-			"link": "https://pixabay.com/en/photos/archery/"
+			"link": "https://pixabay.com/en/photos/archery/",
+			"incompleteImage": true
 		},
 		{
 			"id": "aafd7285-c27f-4ba2-b525-5d13ae3809c0",
@@ -7509,14 +7673,16 @@
 			"keyword": "Minecraft",
 			"value": 45500000,
 			"author": "Wesley Fryer",
-			"link": "https://www.flickr.com/photos/wfryer/21408089581"
+			"link": "https://www.flickr.com/photos/wfryer/21408089581",
+			"incompleteImage": true
 		},
 		{
 			"id": "9dbf592a-fb7c-4a3c-9985-f997c412bf79",
 			"keyword": "Kraft",
 			"value": 165000,
 			"author": "Mike Mozart",
-			"link": "https://www.flickr.com/photos/jeepersmedia/12754020505/"
+			"link": "https://www.flickr.com/photos/jeepersmedia/12754020505/",
+			"incompleteImage": true
 		},
 		{
 			"id": "9ab2a2a2-2bc2-49bd-988f-b5717107a071",
@@ -7635,7 +7801,8 @@
 			"keyword": "Good Will Hunting",
 			"value": 368000,
 			"author": "MiramaxFilms",
-			"link": "https://en.wikipedia.org/wiki/File:Good_Will_Hunting_theatrical_poster.jpg"
+			"link": "https://en.wikipedia.org/wiki/File:Good_Will_Hunting_theatrical_poster.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "c8657c21-e32e-4e08-8ba6-ebcdb38b97ad",
@@ -7663,7 +7830,8 @@
 			"keyword": "Breaking Bad",
 			"value": 2240000,
 			"author": "iStockPhotoPhoto",
-			"link": "http://www.istockphoto.com/gb/photo/spilled-pile-of-blue-crystal-meth-gm531842736-93967709st=0a1c559"
+			"link": "http://www.istockphoto.com/gb/photo/spilled-pile-of-blue-crystal-meth-gm531842736-93967709st=0a1c559",
+			"incompleteImage": true
 		},
 		{
 			"id": "248dc521-12eb-4c88-bbd4-f1e20293dc6c",
@@ -7740,7 +7908,8 @@
 			"keyword": "Vienna",
 			"value": 450000,
 			"author": "tookapic",
-			"link": "https://pixabay.com/en/vienna-austria-city-evening-europe-933500/"
+			"link": "https://pixabay.com/en/vienna-austria-city-evening-europe-933500/",
+			"incompleteImage": true
 		},
 		{
 			"id": "27e6639a-d646-434a-aff0-f1106dd026c2",
@@ -7817,7 +7986,8 @@
 			"keyword": "Dalai Lama",
 			"value": 450000,
 			"author": "*christopher*",
-			"link": "https://simple.wikipedia.org/wiki/14th_Dalai_Lama#/media/File:Dalailama1_20121014_4639.jpg"
+			"link": "https://simple.wikipedia.org/wiki/14th_Dalai_Lama#/media/File:Dalailama1_20121014_4639.jpg",
+			"incompleteImage": true
 		},
 		{
 			"id": "6b12c088-05e5-4bf4-b246-3f2a5074b811",
@@ -8041,7 +8211,8 @@
 			"keyword": "The Catcher in the Rye",
 			"value": 246000,
 			"author": "Behance",
-			"link": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/5add7591561375.5e34b20cf1e57.gif"
+			"link": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/5add7591561375.5e34b20cf1e57.gif",
+			"incompleteImage": true
 		},
 		{
 			"id": "a7541070-9649-4aff-a550-778ef7fee79c",
@@ -8083,7 +8254,8 @@
 			"keyword": "Ronaldinho",
 			"value": 1000000,
 			"author": "JanS0L0",
-			"link": "https://www.flickr.com/photos/jansolo09/5098204606/in/photolist-8LvCBq-4dYkz5-3pCeEa-6kEGQj-aAcsJU-b5cYmT-8zL1PN-9aFhmp-gKkjF-chmMcw-bpLBJf-78C99h-6bVtCg-6bVuzz-2KEeRY-6bZXmJ-3pGPw7-64RpkZ-76ycrF-8LsBxX-3J3w1-gvFZY-97SkVC-3pGNoW-8txUnx-5ZPRxj-3pGPab-aCnWJN-6o7NSf-8txUcz-4aX6x7-6GxrWT-ZpCsT-4ZbSmU-n1DsG-oLQ1Hb-55McAY-eQJA5-jN8du-cqBxuW-5ES6oB-kSCeP-4vRtCy-E283V7-6BzHHV-5VxJaX-4rijam-D4ygzD-8LsyxZ-fWtZzU"
+			"link": "https://www.flickr.com/photos/jansolo09/5098204606/in/photolist-8LvCBq-4dYkz5-3pCeEa-6kEGQj-aAcsJU-b5cYmT-8zL1PN-9aFhmp-gKkjF-chmMcw-bpLBJf-78C99h-6bVtCg-6bVuzz-2KEeRY-6bZXmJ-3pGPw7-64RpkZ-76ycrF-8LsBxX-3J3w1-gvFZY-97SkVC-3pGNoW-8txUnx-5ZPRxj-3pGPab-aCnWJN-6o7NSf-8txUcz-4aX6x7-6GxrWT-ZpCsT-4ZbSmU-n1DsG-oLQ1Hb-55McAY-eQJA5-jN8du-cqBxuW-5ES6oB-kSCeP-4vRtCy-E283V7-6BzHHV-5VxJaX-4rijam-D4ygzD-8LsyxZ-fWtZzU",
+			"incompleteImage": true
 		},
 		{
 			"id": "8d4302d1-670f-44af-9f61-0c4c889ea56b",
