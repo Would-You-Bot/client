@@ -14,10 +14,11 @@ interface Options {
 }
 
 const CLOSE_TOGETHER = 30;
+const GERMAN_QUOTE = /„[^“”]*[“”]/g;
 const TEXT_AFTER_QUESTION = /^(.*?)\s*[?？]\s*(\S.*)$/s;
 
 const isEnclosed = (text: string, index: number): boolean => {
-  const before = text.slice(0, index);
+  const before = text.slice(0, index).replace(GERMAN_QUOTE, "");
   const count = (pattern: RegExp) => before.match(pattern)?.length ?? 0;
   return count(/[([]/g) > count(/[)\]]/g) || count(/[“«„]/g) > count(/[”»]/g) || count(/"/g) % 2 === 1;
 };

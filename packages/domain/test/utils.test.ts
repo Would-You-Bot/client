@@ -28,6 +28,7 @@ describe("formatRatherQuestion", () => {
       "Ser inmortal",
     ],
     ["es_ES", "¿Prefieres ser actor u obrero?", "Ser actor", "Obrero"],
+    ["de_DE", "Würdest du lieber „Ja oder nein“ rufen oder schweigen?", "„Ja oder nein“ rufen", "Schweigen"],
     ["de_DE", "Hättest du lieber ein Pferd oder eine Kuh?", "Ein Pferd", "Eine Kuh"],
     ["de_DE", "Würdest du dir lieber einen Film ansehen oder lesen?", "Dir einen Film ansehen", "Lesen"],
     ["de_DE", "Would you rather fly or swim?", "Fly", "Swim"],
