@@ -7,6 +7,7 @@ import {
   QUESTION_GAMES,
   QUESTION_TITLES,
   type QuestionGameId,
+  SPLIT_REACTIONS,
 } from "../../constants/questions.ts";
 import type { AnyContext } from "../../types/handler.ts";
 import type { MessageBody } from "../../types/message.ts";
@@ -85,6 +86,9 @@ class QuestionCard extends GameCard {
   }
 }
 
+const classicReactions = ({ split, type }: DrawnQuestion): ReadonlyArray<string> =>
+  split === null ? (CLASSIC_REACTIONS[type] ?? []) : SPLIT_REACTIONS;
+
 export const questionMessage = Effect.fn("questionMessage")(function* (
   context: AnyContext,
   game: QuestionGameId,
@@ -95,20 +99,10 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   const drawn = yield* drawQuestion({ type, guild, language, mode, avoidRepeats: premium });
   if (drawn === null) return null;
 
-  if (guild?.messageStyle === "classic") {
-    return {
-      body: {
-        content: drawn.formatted === `**${drawn.question}**` ? drawn.question : drawn.formatted,
-        allowed_mentions: { parse: [] },
-      },
-      reactions: CLASSIC_REACTIONS[game] ?? [],
-    } satisfies QuestionMessage;
-  }
-
+  const classic = guild?.messageStyle === "classic";
+  const rows = classic ? [] : yield* gameRows(context, game, drawn.question);
   return {
-    body: new QuestionCard(user, game, drawn, yield* gameRows(context, game, drawn.question)).toMessage({
-      format: cardFormat(guild),
-    }),
-    reactions: [],
+    body: new QuestionCard(user, game, drawn, rows).toMessage({ format: cardFormat(guild) }),
+    reactions: classic ? classicReactions(drawn) : [],
   } satisfies QuestionMessage;
 });

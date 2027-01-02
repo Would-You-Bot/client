@@ -21,11 +21,11 @@
 
 A server picks one of three styles in `/settings utility` under "Message Style". It is the column `message_style`.
 
-| Style   | Questions                                      | Daily messages, Higher or Lower, leaderboard |
-| ------- | ---------------------------------------------- | -------------------------------------------- |
-| Regular | Embed with buttons below it. The default.      | Embed                                        |
-| Card    | Components V2 card with the buttons inside it  | Components V2 card                           |
-| Classic | Plain text with reactions, as Classic Mode was | Embed                                        |
+| Style   | Questions                                        | Daily messages, Higher or Lower, leaderboard |
+| ------- | ------------------------------------------------ | -------------------------------------------- |
+| Regular | Embed with buttons below it. The default.        | Embed                                        |
+| Card    | Components V2 card with the buttons inside it    | Components V2 card                           |
+| Classic | The same embed with reactions instead of buttons | Embed                                        |
 
 Servers that had Classic Mode on keep it. Direct messages always use Regular. Messages that were already sent keep their style.
 

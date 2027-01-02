@@ -537,7 +537,7 @@
         "card": "Carte",
         "cardDesc": "Tout dans une carte, avec les boutons à l'intérieur",
         "classic": "Classique",
-        "classicDesc": "Du texte simple avec des réactions au lieu des boutons"
+        "classicDesc": "Embed avec des réactions au lieu des boutons"
       }
     }
   },

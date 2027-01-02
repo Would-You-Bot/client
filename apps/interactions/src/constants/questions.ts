@@ -31,9 +31,11 @@ export const QUESTION_TITLES = Object.fromEntries(
   QUESTION_TYPE_CHOICES.map(({ name, value }) => [value, name]),
 ) as Readonly<Record<QuestionType, string>>;
 
-export const CLASSIC_REACTIONS: Readonly<Partial<Record<QuestionGameId, ReadonlyArray<string>>>> = {
+export const CLASSIC_REACTIONS: Readonly<Partial<Record<QuestionType, ReadonlyArray<string>>>> = {
   wouldyourather: ["🅰️", "🇧"],
   neverhaveiever: ["✅", "❌"],
 };
+
+export const SPLIT_REACTIONS: ReadonlyArray<string> = ["1️⃣", "2️⃣"];
 
 export const MAX_CUSTOM_QUESTION_LENGTH = 1500;

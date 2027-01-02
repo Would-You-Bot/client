@@ -537,7 +537,7 @@
         "card": "Karte",
         "cardDesc": "Alles in einer Karte, mit den Buttons darin",
         "classic": "Klassisch",
-        "classicDesc": "Nur Text mit Reaktionen statt Buttons"
+        "classicDesc": "Embed mit Reaktionen statt Buttons"
       }
     }
   },

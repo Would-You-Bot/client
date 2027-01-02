@@ -537,7 +537,7 @@
         "card": "Scheda",
         "cardDesc": "Tutto in una scheda, con i pulsanti all'interno",
         "classic": "Classico",
-        "classicDesc": "Solo testo con reazioni invece dei pulsanti"
+        "classicDesc": "Embed con reazioni invece dei pulsanti"
       }
     }
   },
