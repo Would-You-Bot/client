@@ -64,7 +64,7 @@ const RoutesLive = Layer.mergeAll(
   VoteRoutes,
 );
 
-HttpRouter.serve(RoutesLive).pipe(
+HttpRouter.serve(RoutesLive, { disableLogger: true }).pipe(
   Layer.merge(SchedulerLive),
   Layer.provide(ServerLive),
   Layer.provide(ServicesLive),
