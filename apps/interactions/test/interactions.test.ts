@@ -1,6 +1,6 @@
 import { assert, layer } from "@effect/vitest";
 import { Guilds, HigherLowerGames, Users } from "@would-you/database";
-import { MessageFlags } from "discord-api-types/v10";
+import { InteractionResponseType, MessageFlags } from "discord-api-types/v10";
 import { Effect } from "effect";
 import { commands } from "../src/commands/index.ts";
 import { Interactions } from "../src/services/interactions.ts";
@@ -153,6 +153,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
       const discord = yield* FakeDiscord;
       const server = { guildId: "200000000000000081" };
       const started = yield* handle(command("higherlower", server));
+      assert.strictEqual(started.type, InteractionResponseType.DeferredChannelMessageWithSource);
       yield* Effect.sleep("3 seconds");
       const shown = [started, ...discord.requests.map(({ body }) => body)];
       const gameId = /(?:higher|lower)_([0-9a-f-]{36})/.exec(textOf(shown))?.[1] ?? "";

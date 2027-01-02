@@ -28,16 +28,6 @@ class HigherLowerCard extends GameCard {
   }
 }
 
-export class IntroCard extends GameCard {
-  constructor({ t, user }: AnyContext) {
-    super({
-      title: t("HigherLower.initial.title"),
-      description: t("HigherLower.initial.description"),
-      footer: { text: `Requested by ${user.username}` },
-    });
-  }
-}
-
 export const roundCard = Effect.fn("higherLower.roundCard")(function* (
   context: AnyContext,
   gameId: string,

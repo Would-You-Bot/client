@@ -50,6 +50,9 @@ const excludedDays = (value: unknown): Array<number> => [
   ),
 ];
 
+const isSubscribed = ({ premium, premiumExpiration }: MongoDocument): boolean =>
+  integerOf(premium, 0) > 0 || dateOrNull(premiumExpiration) !== null;
+
 const guildRow = (guildId: string, document: MongoDocument): Rows["guilds"] => ({
   guildId,
   language: oneOf(document.language, LANGUAGES, DEFAULT_LANGUAGE),
@@ -97,7 +100,7 @@ const guildRow = (guildId: string, document: MongoDocument): Rows["guilds"] => (
   messageStyle: booleanOf(document.classicMode) ? "classic" : "embed",
   wyrSplit: booleanOf(document.wyrSplit),
   settingsRoleId: textOrNull(document.customPerm),
-  premium: integerOf(document.premium, 0) > 0,
+  premium: isSubscribed(document),
   premiumPending: booleanOf(document.pending),
   premiumExpiresAt: dateOrNull(document.premiumExpiration),
   premiumUserId: textOrNull(document.premiumUser),
@@ -123,6 +126,7 @@ const guildNotes = (document: MongoDocument): ReadonlyArray<Note> => {
     LANGUAGES.some((language) => language === document.language),
   );
   repaired("dailyTimezone", canonicalTimezone(textOf(document.dailyTimezone)) === document.dailyTimezone);
+  repaired("premium", integerOf(document.premium, 0) > 0 || !isSubscribed(document));
   repaired("dailyInterval", DAILY_TIME.test(String(document.dailyInterval)));
   repaired(
     "commandType",
