@@ -21,14 +21,17 @@ export default function Content() {
 
   return (
     <div className="flex flex-col gap-24">
-      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col items-start gap-8 lg:sticky lg:top-28">
-          <PageHeading description="Select the plan that suits your needs and benefit from our Discord bot.">
+      <div className="flex flex-col items-center gap-10">
+        <div className="flex flex-col items-center gap-8">
+          <PageHeading
+            className="text-center"
+            description="Select the plan that suits your needs and benefit from our Discord bot."
+          >
             Premium
           </PageHeading>
           <BillingToggle isMonthly={isMonthly} onChange={setIsMonthly} />
         </div>
-        <div className="flex flex-col gap-6">
+        <div className="flex w-full max-w-lg flex-col gap-6">
           <DitherPanel tone="split" className="p-3 sm:p-6">
             <div className="rounded-2xl border bg-background p-6 sm:p-8">
               <div className="flex h-8 items-center justify-between gap-4">

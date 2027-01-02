@@ -19,9 +19,11 @@ const PlanValue = ({ className, value }: PlanValueProps) => {
 };
 
 export const PlanComparison = () => (
-  <section>
-    <h2 className="text-3xl sm:text-4xl">Plan Comparison</h2>
-    <p className="mt-3 text-muted-foreground">Compare the features of our free and premium plans</p>
+  <section className="mx-auto w-full max-w-4xl">
+    <h2 className="text-center text-3xl sm:text-4xl">Plan Comparison</h2>
+    <p className="mt-3 text-center text-muted-foreground">
+      Compare the features of our free and premium plans
+    </p>
     <div className="mt-8 overflow-hidden rounded-2xl border">
       <table className="w-full table-fixed text-sm sm:text-base">
         <thead className="bg-muted">
