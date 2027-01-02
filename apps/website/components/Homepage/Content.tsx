@@ -5,8 +5,9 @@ import { HigherLowerPreview } from "@/components/Discord/HigherLowerPreview";
 import { VotePreview } from "@/components/Discord/VotePreview";
 import { DitherPanel } from "@/components/DitherPanel";
 import { Button } from "@/components/ui/button";
-import { PROFILES } from "@/constants/discord-preview";
+import { PROFILES, REPLY_PANEL } from "@/constants/discord-preview";
 import { dailyQuestion, previewQuestions } from "@/lib/preview-questions";
+import { cn } from "@/lib/utils";
 import type { FeaturedServer } from "@/types/featured-server";
 import { Feature } from "./Feature";
 import { ServerAvatars } from "./ServerAvatars";
@@ -48,7 +49,10 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
         </div>
         <DitherPanel
           tone="split"
-          className="flex min-w-0 animate-rise justify-center p-3 [animation-delay:80ms] xs:p-6 sm:px-10 sm:py-20"
+          className={cn(
+            "flex min-w-0 animate-rise justify-center [animation-delay:80ms] sm:px-10",
+            REPLY_PANEL,
+          )}
         >
           <VotePreview
             game="wouldyourather"
@@ -95,6 +99,7 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
             title="Upgrade your server"
             description="Upgrade your server with Would You, featuring a wide variety of games and customized questions."
             tone="split"
+            panelClassName={REPLY_PANEL}
           >
             <VotePreview
               game="neverhaveiever"
