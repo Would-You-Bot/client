@@ -7,7 +7,7 @@ export const HIGHER_LOWER_IMAGE_URL = `${WEBSITE_URL}/cdn/higherlower`;
 export const BUCKET_URL = "https://bucket.wouldyoubot.gg";
 export const SUPPORT_URL = "https://discord.gg/vMyXAxEznS";
 export const INVITE_URL =
-  "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=275415247936&scope=bot%20applications.commands";
+  "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=2252109588679744&scope=bot%20applications.commands";
 export const VOTE_URL = "https://top.gg/bot/981649513427111957/vote/";
 export const TOPGG_STATS_URL = "https://top.gg/api/bots/981649513427111957/stats";
 export const DEFAULT_AVATAR_URL = "https://cdn.discordapp.com/embed/avatars/5.png";

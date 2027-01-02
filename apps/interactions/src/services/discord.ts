@@ -55,7 +55,7 @@ export class Discord extends Context.Service<
           catch: (cause) =>
             new DiscordError({
               operation,
-              code: cause instanceof DiscordAPIError ? cause.code : null,
+              code: cause instanceof DiscordAPIError ? (cause.code ?? null) : null,
               status: cause instanceof DiscordAPIError ? cause.status : null,
               cause,
             }),

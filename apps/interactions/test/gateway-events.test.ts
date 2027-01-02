@@ -180,6 +180,43 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
     }),
   );
 
+  it.effect("replace a deleted webhook, also when the proxy answers for Discord", () =>
+    Effect.gen(function* () {
+      const guilds = yield* Guilds;
+      const runs = yield* DailyRuns;
+      const daily = yield* DailyMessages;
+      const webhooks = yield* ChannelWebhooks;
+      const discord = yield* FakeDiscord;
+      const guildId = "210000000000000006";
+      const channelId = "320000000000000006";
+      const webhookId = "410000000000000006";
+      const now = new Date();
+      yield* guilds.update(guildId, {
+        dailyEnabled: true,
+        dailyChannelId: channelId,
+        dailyTimezone: "UTC",
+        dailyTime: now.toISOString().slice(11, 16),
+      });
+      const failures = [
+        [/PATCH .*410000000000000006/, { status: 404, code: 10015 }],
+        [/PATCH .*410000000000000006/, { status: 404 }],
+        [/POST .*webhooks\/410000000000000006/, { status: 404 }],
+      ] as const;
+      for (const [day, [pattern, failure]] of failures.entries()) {
+        yield* webhooks.save({ channelId, guildId, webhookId, webhookToken: "secret", avatarUrl: null });
+        discord.failures.set(pattern, failure);
+        const due = yield* runs.claimDue(new Date(now.getTime() + day * 86_400_000));
+        yield* runs.markQueued(due);
+        const localDate = due.find((run) => run.guildId === guildId)?.localDate ?? "";
+        yield* daily.deliver({ guildId, localDate, scheduledAt: now.toISOString() });
+        discord.failures.delete(pattern);
+        assert.strictEqual((yield* webhooks.find(channelId))?.webhookId, "400000000000000001");
+        assert.isNotNull((yield* runs.find({ guildId, localDate }))?.messageId);
+      }
+      yield* guilds.update(guildId, { dailyEnabled: false });
+    }),
+  );
+
   it.effect("use the welcome type only in the welcome channel", () =>
     Effect.gen(function* () {
       const guild = yield* (yield* Guilds).update("210000000000000005", {

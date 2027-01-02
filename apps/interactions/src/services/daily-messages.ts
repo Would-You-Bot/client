@@ -8,7 +8,6 @@ import { Clock, Context, Effect, Layer, Random } from "effect";
 import { DailyCard } from "../cards/games/daily-card.ts";
 import { AppConfig } from "../config/app-config.ts";
 import {
-  BROKEN_WEBHOOK_CODES,
   DAILY_DEADLINE_MINUTES,
   DAILY_SETUP_PROBLEMS,
   DAILY_TENANT,
@@ -18,6 +17,7 @@ import {
 import { LOGO_URL } from "../constants/links.ts";
 import type { DiscordError } from "../errors/discord-error.ts";
 import { cardFormat } from "../utils/card-format.ts";
+import { isBrokenWebhook } from "../utils/is-broken-webhook.ts";
 import { drawQuestion } from "../utils/questions.ts";
 import { recordQuestion } from "../utils/record-question.ts";
 import { Discord } from "./discord.ts";
@@ -124,7 +124,9 @@ export class DailyMessages extends Context.Service<
           Effect.andThen(channelWebhooks.save({ ...webhook, avatarUrl })),
           Effect.as({ ...webhook, avatarUrl }),
           Effect.catchTag("DiscordError", (error) =>
-            Effect.logWarning("A webhook avatar could not be changed", error).pipe(Effect.as(webhook)),
+            isBrokenWebhook(error)
+              ? Effect.fail(error)
+              : Effect.logWarning("A webhook avatar could not be changed", error).pipe(Effect.as(webhook)),
           ),
         );
       });
@@ -146,9 +148,10 @@ export class DailyMessages extends Context.Service<
         const replace = Effect.flatMap(createWebhook(guildId, channelId, avatarUrl), execute);
         const saved = yield* channelWebhooks.find(channelId);
         if (saved === null) return yield* replace;
-        return yield* execute(yield* updateAvatar(saved, avatarUrl)).pipe(
+        return yield* updateAvatar(saved, avatarUrl).pipe(
+          Effect.flatMap(execute),
           Effect.catchIf(
-            ({ code }) => BROKEN_WEBHOOK_CODES.includes(code),
+            (error) => error._tag === "DiscordError" && isBrokenWebhook(error),
             () => replace,
           ),
         );

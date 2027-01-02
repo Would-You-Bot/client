@@ -65,7 +65,7 @@ const nextConfig: NextConfig = {
       {
         source: "/invite",
         destination:
-          "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=275415247936&scope=bot%20applications.commands",
+          "https://discord.com/oauth2/authorize?client_id=981649513427111957&permissions=2252109588679744&scope=bot%20applications.commands",
         permanent: true,
       },
       {
