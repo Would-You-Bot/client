@@ -60,8 +60,12 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
       </section>
       <section id="slider" className="mt-24 sm:mt-32">
         <div className="px-5 text-center">
-          <h2 className="text-3xl sm:text-4xl">Trusted by {serverCount.toLocaleString()}+ communities</h2>
-          <p className="mt-3 text-muted-foreground sm:text-lg">keeping 10,000,000+ users entertained</p>
+          <h2 className="text-3xl sm:text-4xl">
+            Trusted by <span className="text-brand-soft">{serverCount.toLocaleString()}</span> communities
+          </h2>
+          <p className="mt-3 text-muted-foreground sm:text-lg">
+            keeping <span className="font-medium text-brand-soft">10,000,000+</span> members entertained
+          </p>
         </div>
         <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-4">
           <ServerMarquee servers={servers.slice(0, half)} />

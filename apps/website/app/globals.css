@@ -134,6 +134,15 @@
   }
 }
 
+@utility text-brand-soft {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    to right in oklab,
+    color-mix(in oklab, var(--brand-red) 65%, var(--foreground)),
+    color-mix(in oklab, var(--brand-blue) 65%, var(--foreground))
+  );
+}
+
 @layer components {
   .prose {
     @apply leading-7 text-muted-foreground;
