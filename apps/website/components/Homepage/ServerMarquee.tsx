@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ServerBadge } from "@/components/ServerBadge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MIN_MARQUEE_ITEMS } from "@/constants/marquee";
+import { MIN_MARQUEE_ITEMS, SECONDS_PER_SERVER } from "@/constants/marquee";
 import { cn } from "@/lib/utils";
 import type { FeaturedServer } from "@/types/featured-server";
 
@@ -18,24 +18,24 @@ interface ServerRowProps {
 const ServerRow = ({ copy = false, servers }: ServerRowProps) => (
   <ul className="flex shrink-0" aria-hidden={copy} data-ai-ignore={copy || undefined}>
     {servers.map(({ features, iconUrl, id, memberCount, name, vanityUrlCode }) => (
-      <li key={id} className="pr-3">
+      <li key={id} className="pr-4">
         <a
           href={`https://discord.gg/${vanityUrlCode}`}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={copy ? -1 : undefined}
-          className="flex w-64 items-center gap-3 rounded-xl border bg-background p-3 transition-colors hover:bg-muted"
+          className="flex w-72 items-center gap-4 rounded-2xl border bg-background p-4 sm:w-80 transition-colors hover:bg-muted"
         >
-          <Avatar className="size-11 rounded-lg">
+          <Avatar className="size-14 rounded-xl">
             <AvatarImage src={iconUrl} alt={copy ? "" : `${name}'s server icon`} loading="lazy" />
-            <AvatarFallback className="rounded-lg">
-              <Image src="/Logo.svg" alt="" width={44} height={44} />
+            <AvatarFallback className="rounded-xl">
+              <Image src="/Logo.svg" alt="" width={56} height={56} />
             </AvatarFallback>
           </Avatar>
           <span className="flex min-w-0 flex-col">
             <span className="flex items-center gap-1.5">
-              <span className="truncate text-sm font-medium">{name}</span>
-              <ServerBadge features={features} />
+              <span className="truncate font-medium">{name}</span>
+              <ServerBadge features={features} className="size-5" />
             </span>
             <span className="text-sm text-muted-foreground">{memberCount.toLocaleString()} Members</span>
           </span>
@@ -57,6 +57,7 @@ export const ServerMarquee = ({ reverse, servers }: ServerMarqueeProps) => {
           "flex w-max animate-marquee focus-within:[animation-play-state:paused] hover:[animation-play-state:paused]",
           reverse && "[animation-direction:reverse]",
         )}
+        style={{ animationDuration: `${copies * servers.length * SECONDS_PER_SERVER}s` }}
       >
         {halves.map((index) => (
           <ServerRow key={index} servers={servers} copy={index > 0} />

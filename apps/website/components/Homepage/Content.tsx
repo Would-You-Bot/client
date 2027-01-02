@@ -63,7 +63,7 @@ export function HomeContent({ serverCount, servers }: HomeContentProps) {
           <h2 className="text-3xl sm:text-4xl">Trusted by {serverCount.toLocaleString()}+ communities</h2>
           <p className="mt-3 text-muted-foreground sm:text-lg">keeping 10,000,000+ users entertained</p>
         </div>
-        <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3">
+        <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-4">
           <ServerMarquee servers={servers.slice(0, half)} />
           <ServerMarquee servers={servers.slice(half)} reverse />
         </div>
