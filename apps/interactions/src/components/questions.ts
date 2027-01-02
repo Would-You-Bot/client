@@ -13,7 +13,7 @@ export const addReactions = Effect.fn("addReactions")(
       reactions,
       (reaction) =>
         call("addReaction", (api) =>
-          api.channels.addMessageReaction(channelId, messageId, encodeURIComponent(reaction)),
+          api.channels.addMessageReaction(channelId, messageId, reaction),
         ),
       { discard: true },
     );

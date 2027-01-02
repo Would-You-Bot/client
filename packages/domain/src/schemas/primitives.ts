@@ -4,6 +4,7 @@ import { LANGUAGES } from "../constants/languages.ts";
 import {
   COMMAND_COOLDOWN_TYPES,
   COOLDOWN_SCOPES,
+  MESSAGE_STYLES,
   QUESTION_MODES,
   REPLAY_TYPES,
   VOTE_OPTIONS,
@@ -28,6 +29,9 @@ export type VoteOption = typeof VoteOption.Type;
 
 export const QuestionMode = Schema.Literals(QUESTION_MODES);
 export type QuestionMode = typeof QuestionMode.Type;
+
+export const MessageStyle = Schema.Literals(MESSAGE_STYLES);
+export type MessageStyle = typeof MessageStyle.Type;
 
 export const CooldownScope = Schema.Literals(COOLDOWN_SCOPES);
 export type CooldownScope = typeof CooldownScope.Type;

@@ -310,7 +310,7 @@
       "error": "Vous avez besoin de la permission `Gérer le serveur` pour utiliser cette commande!",
       "username": "<:crown:1256988872160710808> **Nom d'utilisateur QOTD**",
       "avatar": "<:crown:1256988872160710808> **Avatar QOTD**",
-      "classicMode": "**Mode classique**",
+      "messageStyle": "**Style des messages**",
       "wyrSplit": "**Diviser Would You Rather** :",
       "customPerm": "**Rôle de permission personnalisé**",
       "utilityTitle": "Would You - Paramètres utilitaires",
@@ -377,7 +377,7 @@
       "avatar": "Définir l'avatar",
       "name": "Définir le nom d'utilisateur",
       "customPerm": "Définir un rôle d'autorisation personnalisé",
-      "classicMode": "Activer/désactiver le mode classique",
+      "messageStyle": "Changer le style des messages",
       "wyrSplit": "Activer/désactiver l'affichage divisé",
       "globalType": "Définir le type de question global",
       "channelType": "Configurer les types par salon",
@@ -412,7 +412,7 @@
         "welcome": "Bienvenue",
         "welcomeDesc": "Messages et embeds de bienvenue",
         "utility": "Utilitaires",
-        "utilityDesc": "Permissions, webhook, mode classique"
+        "utilityDesc": "Permissions, webhook, style des messages"
       },
       "common": {
         "quickActions": "Actions rapides",
@@ -446,8 +446,8 @@
         "permissionsDesc": "Rôle pouvant gérer les questions personnalisées",
         "webhook": "Webhook QOTD",
         "webhookDesc": "Nom d'utilisateur et avatar personnalisés",
-        "classic": "Mode classique",
-        "classicDesc": "Utiliser des réactions au lieu des boutons"
+        "style": "Style des messages",
+        "styleDesc": "L'apparence des questions et des jeux"
       },
       "questions": {
         "overviewDesc": "Paramètres actuels des types de questions",
@@ -529,6 +529,15 @@
         "support": "Serveur de support",
         "vote": "Voter",
         "premium": "Premium"
+      },
+      "styles": {
+        "prompt": "Choisissez l'apparence des questions et des jeux.",
+        "embed": "Normal",
+        "embedDesc": "Un embed avec les boutons en dessous",
+        "card": "Carte",
+        "cardDesc": "Tout dans une carte, avec les boutons à l'intérieur",
+        "classic": "Classique",
+        "classicDesc": "Du texte simple avec des réactions au lieu des boutons"
       }
     }
   },

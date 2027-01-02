@@ -17,6 +17,18 @@
 - `/info` shows shards instead of memory.
 - Custom questions can have up to 1,500 characters.
 
+## Message styles
+
+A server picks one of three styles in `/settings utility` under "Message Style". It is the column `message_style`.
+
+| Style   | Questions                                      | Daily messages, Higher or Lower, leaderboard |
+| ------- | ---------------------------------------------- | -------------------------------------------- |
+| Regular | Embed with buttons below it. The default.      | Embed                                        |
+| Card    | Components V2 card with the buttons inside it  | Components V2 card                           |
+| Classic | Plain text with reactions, as Classic Mode was | Embed                                        |
+
+Servers that had Classic Mode on keep it. Direct messages always use Regular. Messages that were already sent keep their style.
+
 ## Old page buttons
 
 Page buttons of the old leaderboard and custom question lists kept their state in memory and already stopped working after every restart. They answer "Please use the command again".

@@ -4,6 +4,7 @@ import {
   DEFAULT_DAILY_QUESTION_TYPES,
   DEFAULT_LANGUAGE,
   LANGUAGES,
+  MESSAGE_STYLES,
   QUESTION_MODES,
   QUESTION_TYPES,
   REPLAY_TYPES,
@@ -63,7 +64,7 @@ export const guilds = snakeCase.table(
     commandType: text({ enum: COMMAND_COOLDOWN_TYPES }).notNull().default("Command"),
 
     questionMode: text({ enum: QUESTION_MODES }).notNull().default("mixed"),
-    classicMode: boolean().notNull().default(false),
+    messageStyle: text({ enum: MESSAGE_STYLES }).notNull().default("embed"),
     wyrSplit: boolean().notNull().default(false),
     settingsRoleId: text(),
 
@@ -80,6 +81,7 @@ export const guilds = snakeCase.table(
     check("guilds_language_check", isOneOf(table.language, LANGUAGES)),
     check("guilds_welcome_type_check", isOneOf(table.welcomeType, QUESTION_MODES)),
     check("guilds_question_mode_check", isOneOf(table.questionMode, QUESTION_MODES)),
+    check("guilds_message_style_check", isOneOf(table.messageStyle, MESSAGE_STYLES)),
     check("guilds_daily_question_types_check", onlyContains(table.dailyQuestionTypes, QUESTION_TYPES)),
     check("guilds_daily_time_check", sql`${table.dailyTime} ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'`),
     check("guilds_daily_excluded_days_check", sql`${table.dailyExcludedDays} <@ ARRAY[0, 1, 2, 3, 4, 5, 6]`),

@@ -4,6 +4,7 @@ import {
   CooldownScope,
   DailyTime,
   Language,
+  MessageStyle,
   QuestionMode,
   QuestionType,
   ReplayType,
@@ -47,7 +48,7 @@ export const Guild = Schema.Struct({
   commandType: CommandCooldownType,
 
   questionMode: QuestionMode,
-  classicMode: Schema.Boolean,
+  messageStyle: MessageStyle,
   wyrSplit: Schema.Boolean,
   settingsRoleId: nullableText,
 

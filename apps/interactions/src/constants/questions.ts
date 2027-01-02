@@ -27,6 +27,10 @@ export const QUESTION_TYPE_CHOICES = [
   { name: "Topic", value: "topic" },
 ] as const satisfies ReadonlyArray<{ name: string; value: QuestionType }>;
 
+export const QUESTION_TITLES = Object.fromEntries(
+  QUESTION_TYPE_CHOICES.map(({ name, value }) => [value, name]),
+) as Readonly<Record<QuestionType, string>>;
+
 export const CLASSIC_REACTIONS: Readonly<Partial<Record<QuestionGameId, ReadonlyArray<string>>>> = {
   wouldyourather: ["🅰️", "🇧"],
   neverhaveiever: ["✅", "❌"],

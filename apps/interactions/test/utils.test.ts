@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import { type CustomQuestion, EMPTY_WELCOME_EMBED } from "@would-you/domain";
+import { DailyCard } from "../src/cards/games/daily-card.ts";
 import { fillPlaceholders, SAMPLE_VALUES } from "../src/utils/placeholders.ts";
 import { exportQuestions, planImport } from "../src/utils/question-import.ts";
 import { parseResultRequest } from "../src/utils/result-request.ts";
@@ -96,5 +97,23 @@ describe("result buttons", () => {
     assert.strictEqual(parseResultRequest("nav_next_abc_op_one_0", undefined)?.page, 1);
     assert.strictEqual(parseResultRequest("select_abc", "op_one")?.view, "op_one");
     assert.isTrue(parseResultRequest("abc", undefined)?.opens);
+  });
+});
+
+describe("daily card", () => {
+  const question = { id: "1", type: "dare", question: "Sing", split: null, formatted: "**Sing**" } as const;
+  const daily = new DailyCard(question, "mixed", "900000000000000001");
+
+  it("pings the role from the content of an embed message", () => {
+    const message = daily.toMessage();
+    assert.strictEqual(message.content, "<@&900000000000000001>");
+    assert.deepStrictEqual(message.allowed_mentions, { parse: [], roles: ["900000000000000001"] });
+  });
+
+  it("pings the role from a text component of a card, which cannot have content", () => {
+    const message = daily.toMessage({ format: "v2" });
+    assert.isUndefined(message.content);
+    assert.deepStrictEqual(message.components?.[0], { type: 10, content: "<@&900000000000000001>" });
+    assert.deepStrictEqual(message.allowed_mentions, { parse: [], roles: ["900000000000000001"] });
   });
 });

@@ -12,6 +12,7 @@ import {
   type APISelectMenuOption,
   type APIStringSelectComponent,
   type APITextDisplayComponent,
+  type APIThumbnailComponent,
   ButtonStyle,
   ChannelType,
   ComponentType,
@@ -48,6 +49,7 @@ interface PanelOptions {
   readonly description?: string | undefined;
   readonly color?: number | undefined;
   readonly menu?: APIOverflowMenuComponent;
+  readonly thumbnail?: string | undefined;
   readonly children?: ReadonlyArray<PanelChild>;
   readonly image?: string | undefined;
   readonly rows?: ReadonlyArray<Row>;
@@ -162,8 +164,14 @@ export const fields = (items: ReadonlyArray<{ readonly name: string; readonly va
 
 export const relativeTime = (date: Date): string => `<t:${Math.floor(date.getTime() / 1000)}:R>`;
 
+const thumbnailOf = (url: string): APIThumbnailComponent => ({
+  type: ComponentType.Thumbnail,
+  media: { url },
+});
+
 export const panel = (options: PanelOptions): APIContainerComponent => {
-  const { children = [], divider = true, footer, image, menu, rows = [], timestamp } = options;
+  const { children = [], divider = true, footer, image, menu, rows = [], thumbnail, timestamp } = options;
+  const accessory = menu ?? (thumbnail === undefined ? undefined : thumbnailOf(thumbnail));
   const header = [options.title ? `## ${options.title}` : "", options.description ?? ""]
     .filter((part) => part !== "")
     .join("\n\n");
@@ -177,9 +185,9 @@ export const panel = (options: PanelOptions): APIContainerComponent => {
     components: [
       ...(header === ""
         ? []
-        : menu === undefined
+        : accessory === undefined
           ? [text(header)]
-          : [{ type: ComponentType.Section as const, components: [text(header)], accessory: menu }]),
+          : [{ type: ComponentType.Section as const, components: [text(header)], accessory }]),
       ...children,
       ...(image === undefined
         ? []

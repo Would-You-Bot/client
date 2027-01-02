@@ -1,5 +1,5 @@
 import { Guilds } from "@would-you/database";
-import { type GuildPatch, QuestionMode } from "@would-you/domain";
+import { type GuildPatch, MessageStyle, QuestionMode } from "@would-you/domain";
 import { ComponentType } from "discord-api-types/v10";
 import { Effect, Schema } from "effect";
 import { cooldownModal } from "../../cards/settings/modals.ts";
@@ -11,6 +11,7 @@ import { saveAndShow, showPage } from "../../utils/settings.ts";
 import { modeOptions, parseQuestionTypes } from "./prompts.ts";
 
 const isMode = Schema.is(QuestionMode);
+const isMessageStyle = Schema.is(MessageStyle);
 
 const select = (
   id: string,
@@ -115,6 +116,11 @@ export const settingsSelects: ReadonlyArray<ComponentHandler> = [
     "selectMenuCustomRole",
     "utility",
     first((settingsRoleId) => ({ settingsRoleId })),
+  ),
+  select(
+    "selectMenuMessageStyle",
+    "utility",
+    first((value) => (isMessageStyle(value) ? { messageStyle: value } : null)),
   ),
   select(
     "selectMenuWelcome",

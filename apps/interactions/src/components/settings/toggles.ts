@@ -40,7 +40,10 @@ const TOGGLES: Readonly<Record<string, Toggle>> = {
     patch: ({ replayType }) => ({ replayType: replayType === "Channels" ? "Guild" : "Channels" }),
   },
   wyrSplit: { page: "questions", patch: ({ wyrSplit }) => ({ wyrSplit: !wyrSplit }) },
-  classicMode: { page: "utility", patch: ({ classicMode }) => ({ classicMode: !classicMode }) },
+  classicMode: {
+    page: "utility",
+    patch: ({ messageStyle }) => ({ messageStyle: messageStyle === "classic" ? "embed" : "classic" }),
+  },
   deleteCustomPerm: { page: "utility", patch: () => ({ settingsRoleId: null }) },
   welcome: { page: "welcome", patch: ({ welcomeEnabled }) => ({ welcomeEnabled: !welcomeEnabled }) },
   welcomePing: { page: "welcome", patch: ({ welcomePing }) => ({ welcomePing: !welcomePing }) },

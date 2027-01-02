@@ -1,8 +1,9 @@
 import type { Translator } from "@would-you/content";
+import { ButtonStyle } from "discord-api-types/v10";
 import { EMOJIS } from "../../constants/emojis.ts";
 import type { SettingsState } from "../../types/settings.ts";
 import { button, row } from "../../utils/components.ts";
-import { mark, settingsPanel, toggled } from "./layout.ts";
+import { settingsPanel, toggled } from "./layout.ts";
 
 export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
   settingsPanel(t, {
@@ -12,7 +13,7 @@ export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
       `${t("Settings.embed.customPerm")}: ${guild.settingsRoleId === null ? ":x:" : `<@&${guild.settingsRoleId}>`}`,
       `${t("Settings.embed.username")}: ${guild.webhookName ?? ":x:"}`,
       `${t("Settings.embed.avatar")}: ${guild.webhookAvatar === null ? ":x:" : `[Image](<${guild.webhookAvatar}>)`}`,
-      `${t("Settings.embed.classicMode")}: ${mark(guild.classicMode)}`,
+      `${t("Settings.embed.messageStyle")}: ${t(`Settings.components.styles.${guild.messageStyle}`)}`,
     ],
     sections: [
       {
@@ -41,11 +42,11 @@ export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
         ],
       },
       {
-        label: t("Settings.components.utility.classic"),
-        description: t("Settings.components.utility.classicDesc"),
+        label: t("Settings.components.utility.style"),
+        description: t("Settings.components.utility.styleDesc"),
         children: [
           row(
-            button("classicMode", t("Settings.button.classicMode"), toggled(guild.classicMode), {
+            button("messageStyle", t("Settings.button.messageStyle"), ButtonStyle.Primary, {
               emoji: EMOJIS.settings,
             }),
           ),

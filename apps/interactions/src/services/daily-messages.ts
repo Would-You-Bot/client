@@ -17,6 +17,7 @@ import {
 } from "../constants/daily.ts";
 import { LOGO_URL } from "../constants/links.ts";
 import type { DiscordError } from "../errors/discord-error.ts";
+import { cardFormat } from "../utils/card-format.ts";
 import { drawQuestion } from "../utils/questions.ts";
 import { Discord } from "./discord.ts";
 
@@ -177,7 +178,7 @@ export class DailyMessages extends Context.Service<
 
           const card = new DailyCard(question, guild.questionMode, guild.dailyRoleId);
           const sent = yield* post(guildId, channelId, {
-            ...card.toMessage(),
+            ...card.toMessage({ format: cardFormat(guild) }),
             username: (premium ? guild.webhookName : null) ?? DEFAULT_WEBHOOK_NAME,
             avatar_url: (premium ? guild.webhookAvatar : null) ?? LOGO_URL,
           } as RESTPostAPIWebhookWithTokenJSONBody);

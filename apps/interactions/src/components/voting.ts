@@ -1,6 +1,7 @@
 import { Votes } from "@would-you/database";
 import { MessageFlags } from "discord-api-types/v10";
 import { Effect } from "effect";
+import { formatOf } from "../cards/games/game-card.ts";
 import { resultsCard, voteLabels, votePercentages } from "../cards/games/results-card.ts";
 import { Discord } from "../services/discord.ts";
 import type { ComponentHandler } from "../types/handler.ts";
@@ -20,7 +21,7 @@ const results: ComponentHandler = {
     const card = yield* resultsCard(t, request.voteId, request.view, request.page);
     if (card === null) return replyNotice(t("Voting.VotingResultsError"), "danger");
     return request.opens
-      ? reply(card.toMessage({ ephemeral: true }))
+      ? reply(card.toMessage({ ephemeral: true, format: formatOf(interaction.message) }))
       : update(card.toUpdateOf(interaction.message));
   }),
 };

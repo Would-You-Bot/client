@@ -16,7 +16,7 @@ import {
   v2,
 } from "../../utils/components.ts";
 import { replyNotice, update } from "../../utils/replies.ts";
-import { questionTypeOptions, weekdayOptions } from "../../utils/select-options.ts";
+import { messageStyleOptions, questionTypeOptions, weekdayOptions } from "../../utils/select-options.ts";
 
 type Context = WithGuild<ComponentContext>;
 
@@ -155,6 +155,9 @@ export const settingsPrompts: ReadonlyArray<ComponentHandler> = [
     ...(guild.settingsRoleId === null
       ? []
       : [removeRoleRow(t, "deleteCustomPerm", "Settings.components.roleActions.removeCustomPerm")]),
+  ]),
+  prompt("messageStyle", "Settings.components.styles.prompt", ({ guild, t }) => [
+    row(stringSelect("selectMenuMessageStyle", messageStyleOptions(t, guild))),
   ]),
   prompt("welcomeChannel", "Settings.dailyChannel", () => [
     row(channelSelect("selectMenuWelcome", "Select a channel")),

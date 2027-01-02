@@ -2,6 +2,7 @@ import { Effect } from "effect";
 import { IntroCard } from "../cards/games/higher-lower-card.ts";
 import { startGame } from "../components/higher-lower.ts";
 import type { Command } from "../types/handler.ts";
+import { cardFormat } from "../utils/card-format.ts";
 import { commandData } from "../utils/command-data.ts";
 import { reply } from "../utils/replies.ts";
 
@@ -17,5 +18,11 @@ export const higherLowerCommand: Command = {
   }),
   access: "anyone",
   cooldown: true,
-  run: (context) => Effect.succeed(reply(new IntroCard(context).toMessage(), startGame(context, "reply"))),
+  run: (context) =>
+    Effect.succeed(
+      reply(
+        new IntroCard(context).toMessage({ format: cardFormat(context.guild) }),
+        startGame(context, "reply"),
+      ),
+    ),
 };

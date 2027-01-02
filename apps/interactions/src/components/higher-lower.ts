@@ -4,6 +4,7 @@ import { Effect } from "effect";
 import { lossCard, roundCard, roundOf } from "../cards/games/higher-lower-card.ts";
 import { Discord } from "../services/discord.ts";
 import type { AnyContext, ComponentContext, ComponentHandler } from "../types/handler.ts";
+import { cardFormat } from "../utils/card-format.ts";
 import { notice } from "../utils/components.ts";
 import { isCorrectGuess, pickItem } from "../utils/higher-lower.ts";
 import { deferUpdate, replyNotice } from "../utils/replies.ts";
@@ -27,7 +28,9 @@ export const startGame = Effect.fn("higherLower.start")(function* (context: AnyC
     finished: false,
   };
   yield* (yield* HigherLowerGames).create(game);
-  const message = (yield* roundCard(context, game.id, 0, { previous, current })).toMessage();
+  const message = (yield* roundCard(context, game.id, 0, { previous, current })).toMessage({
+    format: cardFormat(context.guild),
+  });
   yield* target === "reply"
     ? editReply(context.interaction, message)
     : followUp(context.interaction, message);
