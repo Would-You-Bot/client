@@ -51,6 +51,12 @@
     "options": ["Higher or Lower", "Global", "Local"]
   },
   {
+    "name": "mostlikelyto",
+    "category": "Games",
+    "description": "Gives you a 'Most Likely To' question to vote on.",
+    "usage": "/mostlikelyto"
+  },
+  {
     "name": "neverhaveiever",
     "category": "Games",
     "description": "Gives you a 'Never Have I Ever' question.",
@@ -110,6 +116,12 @@
     "category": "Games",
     "description": "Gives you a random truth question to answer.",
     "usage": "/truth"
+  },
+  {
+    "name": "twotruths",
+    "category": "Games",
+    "description": "Starts a round of 'Two Truths and a Lie'.",
+    "usage": "/twotruths"
   },
   {
     "name": "type",

@@ -1,7 +1,9 @@
+import type { Translator } from "@would-you/content";
 import { Votes } from "@would-you/database";
 import type { VoteType } from "@would-you/domain";
 import { type APIUser, ButtonStyle } from "discord-api-types/v10";
 import { Effect, Random } from "effect";
+import { MEMBER_VOTE_ID } from "../../constants/member-votes.ts";
 import {
   CLASSIC_REACTIONS,
   GAME_TITLES,
@@ -13,7 +15,7 @@ import {
 import type { AnyContext } from "../../types/handler.ts";
 import type { MessageBody } from "../../types/message.ts";
 import { cardFormat } from "../../utils/card-format.ts";
-import { button, emojiButton, type Row, row } from "../../utils/components.ts";
+import { button, emojiButton, type Row, row, userSelect } from "../../utils/components.ts";
 import { avatarUrl } from "../../utils/images.ts";
 import { channelIdOf } from "../../utils/interactions.ts";
 import { questionPlace } from "../../utils/question-place.ts";
@@ -29,8 +31,14 @@ export interface QuestionMessage {
   readonly reactions: ReadonlyArray<string>;
 }
 
+const resultsButton = (voteId: string) =>
+  button(`result_${voteId}`, "Results", ButtonStyle.Secondary, { disabled: true });
+
+const memberRow = (t: Translator, voteId: string): Row =>
+  row(userSelect(`${MEMBER_VOTE_ID}${voteId}`, t("Voting.Member.placeholder")));
+
 const votingRow = (voteId: string, type: VoteType): Row => {
-  const results = button(`result_${voteId}`, "Results", ButtonStyle.Secondary, { disabled: true });
+  const results = resultsButton(voteId);
   return type === "wouldyourather"
     ? row(
         results,
@@ -50,8 +58,26 @@ const gameRows = Effect.fnUntraced(function* (
   question: string,
   voteId: string,
 ) {
-  const { guild, interaction, premium } = context;
+  const { guild, interaction, premium, t } = context;
   const { replayId, style } = QUESTION_GAMES[game];
+  const classic = guild?.messageStyle === "classic";
+  if (classic && style !== "memberVote") return [];
+
+  const createVote = (type: VoteType) =>
+    Effect.flatMap(Votes, ({ create }) =>
+      create({
+        id: voteId,
+        guildId: guild?.guildId ?? null,
+        channelId: channelIdOf(interaction),
+        type,
+        question,
+      }),
+    );
+  if (classic) {
+    yield* createVote("mostlikelyto");
+    return [memberRow(t, voteId), row(resultsButton(voteId))];
+  }
+
   const disabled = replaysDisabled(guild);
   const promo = yield* promoButton(premium);
 
@@ -66,17 +92,16 @@ const gameRows = Effect.fnUntraced(function* (
     ];
   }
 
-  const replayRow = row(...promo, replayButton(guild, replayId, "New Question"));
+  const replay = replayButton(guild, replayId, "New Question");
+  const replayRow = row(...promo, replay);
   if (style === "replay") return [replayRow];
+  if (style === "memberVote") {
+    yield* createVote("mostlikelyto");
+    return [memberRow(t, voteId), row(resultsButton(voteId), ...promo, replay)];
+  }
 
-  const type: VoteType = game === "neverhaveiever" ? "neverhaveiever" : "wouldyourather";
-  yield* (yield* Votes).create({
-    id: voteId,
-    guildId: guild?.guildId ?? null,
-    channelId: channelIdOf(interaction),
-    type,
-    question,
-  });
+  const type = game === "neverhaveiever" ? "neverhaveiever" : "wouldyourather";
+  yield* createVote(type);
   return [votingRow(voteId, type), replayRow];
 });
 
@@ -111,7 +136,7 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   const id = crypto.randomUUID();
   const [rows] = yield* Effect.all(
     [
-      classic ? Effect.succeed([]) : gameRows(context, game, drawn.question, id),
+      gameRows(context, game, drawn.question, id),
       recordQuestion(drawn, {
         id,
         place: questionPlace(guild, interaction),

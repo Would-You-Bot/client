@@ -3,7 +3,7 @@ import { ButtonStyle } from "discord-api-types/v10";
 import { EMOJIS } from "../../constants/emojis.ts";
 import type { SettingsState } from "../../types/settings.ts";
 import { button, row } from "../../utils/components.ts";
-import { settingsPanel, toggled } from "./layout.ts";
+import { mark, settingsPanel, toggled } from "./layout.ts";
 
 export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
   settingsPanel(t, {
@@ -14,6 +14,7 @@ export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
       `${t("Settings.embed.username")}: ${guild.webhookName ?? ":x:"}`,
       `${t("Settings.embed.avatar")}: ${guild.webhookAvatar === null ? ":x:" : `[Image](<${guild.webhookAvatar}>)`}`,
       `${t("Settings.embed.messageStyle")}: ${t(`Settings.components.styles.${guild.messageStyle}`)}`,
+      `**${t("TwoTruths.title")}**: ${mark(guild.twoTruthsEnabled)}`,
     ],
     sections: [
       {
@@ -51,6 +52,11 @@ export const utilityPanel = (t: Translator, { guild }: SettingsState) =>
             }),
           ),
         ],
+      },
+      {
+        label: t("TwoTruths.title"),
+        description: t("Settings.components.utility.twoTruthsDesc"),
+        children: [row(button("twoTruths", t("Settings.button.twoTruths"), toggled(guild.twoTruthsEnabled)))],
       },
     ],
   });

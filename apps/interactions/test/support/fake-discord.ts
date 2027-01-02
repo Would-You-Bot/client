@@ -44,6 +44,7 @@ export class FakeDiscord extends Context.Service<
     readonly url: string;
     readonly requests: Array<DiscordRequest>;
     readonly failures: Map<RegExp, { readonly status: number; readonly code?: number }>;
+    readonly messages: Map<string, object>;
   }
 >()("@would-you/interactions/test/FakeDiscord") {
   static readonly layer = Layer.effect(
@@ -51,15 +52,18 @@ export class FakeDiscord extends Context.Service<
     Effect.gen(function* () {
       const requests: Array<DiscordRequest> = [];
       const failures = new Map<RegExp, { status: number; code?: number }>();
+      const messages = new Map<string, object>();
       const server = createServer(async (request, response) => {
         const method = request.method ?? "GET";
-        const path = (request.url ?? "").replace(/\?.*$/, "");
+        const path = (request.url ?? "").replace(/\?.*$/, "").replace("%40", "@");
         requests.push({ method, path, body: await readBody(request) });
         const failure = [...failures].find(([pattern]) => pattern.test(`${method} ${path}`))?.[1];
         response.writeHead(failure?.status ?? 200, { "content-type": "application/json" });
         response.end(
           JSON.stringify(
-            failure === undefined ? answer(method, path) : { code: failure.code, message: "No" },
+            failure === undefined
+              ? (messages.get(`${method} ${path.split("/").slice(-2).join("/")}`) ?? answer(method, path))
+              : { code: failure.code, message: "No" },
           ),
         );
       });
@@ -73,7 +77,7 @@ export class FakeDiscord extends Context.Service<
       );
       const address = server.address();
       const port = typeof address === "object" && address !== null ? address.port : 0;
-      return FakeDiscord.of({ url: `http://127.0.0.1:${port}/api`, requests, failures });
+      return FakeDiscord.of({ url: `http://127.0.0.1:${port}/api`, requests, messages, failures });
     }),
   );
 }

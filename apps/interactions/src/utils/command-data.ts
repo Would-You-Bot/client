@@ -13,6 +13,7 @@ import {
 interface CommandOptions {
   readonly localizations: LocalizationMap;
   readonly everywhere?: boolean;
+  readonly withOthers?: boolean;
   readonly directMessages?: boolean;
   readonly options?: RESTPostAPIChatInputApplicationCommandsJSONBody["options"];
 }
@@ -20,7 +21,13 @@ interface CommandOptions {
 export const commandData = (
   name: string,
   description: string,
-  { directMessages = false, everywhere = false, localizations, options = [] }: CommandOptions,
+  {
+    directMessages = false,
+    everywhere = false,
+    localizations,
+    options = [],
+    withOthers = false,
+  }: CommandOptions,
 ): RESTPostAPIChatInputApplicationCommandsJSONBody => ({
   type: ApplicationCommandType.ChatInput,
   name,
@@ -28,12 +35,15 @@ export const commandData = (
   description_localizations: localizations,
   contexts: everywhere
     ? [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel]
-    : directMessages
-      ? [InteractionContextType.Guild, InteractionContextType.BotDM]
-      : [InteractionContextType.Guild],
-  integration_types: everywhere
-    ? [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall]
-    : [ApplicationIntegrationType.GuildInstall],
+    : withOthers
+      ? [InteractionContextType.Guild, InteractionContextType.PrivateChannel]
+      : directMessages
+        ? [InteractionContextType.Guild, InteractionContextType.BotDM]
+        : [InteractionContextType.Guild],
+  integration_types:
+    everywhere || withOthers
+      ? [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall]
+      : [ApplicationIntegrationType.GuildInstall],
   options,
 });
 

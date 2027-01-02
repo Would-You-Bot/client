@@ -21,6 +21,10 @@ Don't add questions about:
 
 Dares have to work from home, alone and in a text or voice channel. They must not be dangerous, disgusting or a bother for someone outside the chat.
 
+Most Likely To questions are answered with the name of someone in the chat, so nobody may mind winning. Only flattering, silly or harmless things fit. Leave out everything above, and also love lives, who is lazy, rude or bad at something that matters, and anything you could only know about a person in private. In English they start with `Who's most likely to …?`. ✓
+
+Words for the winner should fit everyone: "save the world with superpowers" instead of "become a superhero".
+
 ## Every language
 
 - Write what a native speaker would say in a chat. Translate the meaning, not the words.
@@ -41,8 +45,9 @@ Would You Rather questions are split into two options at the word for "or". So t
 | Would You Rather  | `Würdest du lieber … oder …?`, also `Hättest du lieber`, `Wärst du lieber`, `Wäre es dir lieber, wenn … oder wenn …?`                                                                                                                                    |
 | Never Have I Ever | `Ich habe noch nie …`, `Ich bin noch nie …`, `Ich war noch nie …`                                                                                                                                                                                        |
 | What Would You Do | `Was würdest du tun, wenn …?` with Konjunktiv II                                                                                                                                                                                                         |
+| Most Likely To    | `Wer würde am ehesten …?` with the infinitive, reflexive verbs as `Wer würde sich am ehesten …?`                                                                                                                                                         |
 | Dares             | Imperative singular: `Schick …`, `Sing …`                                                                                                                                                                                                                |
-| Game names        | Würdest du lieber, Ich habe noch nie, Was würdest du tun, Wahrheit, Pflicht, Thema, Höher oder niedriger                                                                                                                                                 |
+| Game names        | Würdest du lieber, Ich habe noch nie, Was würdest du tun, Wahrheit, Pflicht, Thema, Wer würde am ehesten, Höher oder niedriger, „Zwei Wahrheiten, eine Lüge“                                                                                             |
 | Words             | server = Server, channel = Kanal, role = Rolle, thread = Thread, daily message = tägliche Nachricht, welcome message = Willkommensnachricht, cooldown = Cooldown, custom = eigene, question = Frage, leaderboard = Bestenliste, settings = Einstellungen |
 
 ## Spanish
@@ -53,8 +58,9 @@ Would You Rather questions are split into two options at the word for "or". So t
 | Would You Rather  | `¿Preferirías … o …?` (`u` before o-)                                                                                                                                                                                                                             |
 | Never Have I Ever | `Nunca he …`, `Nunca me he …`                                                                                                                                                                                                                                     |
 | What Would You Do | `¿Qué harías si …?` with subjunctive                                                                                                                                                                                                                              |
+| Most Likely To    | `¿Quién es más probable que …?` with subjunctive                                                                                                                                                                                                                  |
 | Dares             | Imperative tú: `Envía …`, `Canta …`                                                                                                                                                                                                                               |
-| Game names        | Qué prefieres, Yo nunca, Qué harías, Verdad, Reto, Tema, Mayor o menor                                                                                                                                                                                            |
+| Game names        | Qué prefieres, Yo nunca, Qué harías, Verdad, Reto, Tema, Quién es más probable, Mayor o menor, Dos verdades y una mentira                                                                                                                                         |
 | Words             | server = servidor, channel = canal, role = rol, thread = hilo, daily message = mensaje diario, welcome message = mensaje de bienvenida, cooldown = tiempo de espera, custom = personalizado, question = pregunta, leaderboard = clasificación, settings = ajustes |
 
 Questions open with `¿` and exclamations with `¡`. A condition comes before the opening mark: `Si pudieras volar, ¿adónde irías?` ✓
@@ -67,8 +73,9 @@ Questions open with `¿` and exclamations with `¡`. A condition comes before th
 | Would You Rather  | `Préférerais-tu … ou … ?`                                                                                                                                                                                                                                        |
 | Never Have I Ever | `Je n'ai jamais …`, `Je ne suis jamais …`, `Je ne me suis jamais …`                                                                                                                                                                                              |
 | What Would You Do | `Que ferais-tu si … ?` with imparfait                                                                                                                                                                                                                            |
+| Most Likely To    | `Qui est le plus susceptible de … ?`, `d'` before a vowel                                                                                                                                                                                                        |
 | Dares             | Imperative tu: `Envoie …`, `Chante …`                                                                                                                                                                                                                            |
-| Game names        | Tu préfères, Je n'ai jamais, Que ferais-tu, Vérité, Action, Sujet, Plus ou moins                                                                                                                                                                                 |
+| Game names        | Tu préfères, Je n'ai jamais, Que ferais-tu, Vérité, Action, Sujet, Qui est le plus susceptible, Plus ou moins, Deux vérités, un mensonge                                                                                                                         |
 | Words             | server = serveur, channel = salon, role = rôle, thread = fil, daily message = message quotidien, welcome message = message de bienvenue, cooldown = temps d'attente, custom = personnalisé, question = question, leaderboard = classement, settings = paramètres |
 
 There is a normal space before `?`, `!`, `:` and `;`. Apostrophes are straight (`'`). ✓
@@ -81,6 +88,7 @@ There is a normal space before `?`, `!`, `:` and `;`. Apostrophes are straight (
 | Would You Rather  | `Preferiresti … o …?`                                                                                                                                                                                                                                                         |
 | Never Have I Ever | `Non ho mai …`, `Non sono mai …`, `Non mi sono mai …`                                                                                                                                                                                                                         |
 | What Would You Do | `Cosa faresti se …?` with congiuntivo                                                                                                                                                                                                                                         |
+| Most Likely To    | `Chi è più probabile che …?` with congiuntivo                                                                                                                                                                                                                                 |
 | Dares             | Imperative tu: `Invia …`, `Canta …`                                                                                                                                                                                                                                           |
-| Game names        | Preferiresti, Non ho mai, Cosa faresti, Verità, Obbligo, Argomento, Più o meno                                                                                                                                                                                                |
+| Game names        | Preferiresti, Non ho mai, Cosa faresti, Verità, Obbligo, Argomento, Chi è più probabile, Più o meno, Due verità e una bugia                                                                                                                                                   |
 | Words             | server = server, channel = canale, role = ruolo, thread = thread, daily message = messaggio giornaliero, welcome message = messaggio di benvenuto, cooldown = tempo di attesa, custom = personalizzato, question = domanda, leaderboard = classifica, settings = impostazioni |

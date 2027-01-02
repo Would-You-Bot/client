@@ -18,6 +18,7 @@ import { Interactions } from "../../src/services/interactions.ts";
 import { LogWebhooks } from "../../src/services/log-webhooks.ts";
 import { QuestionReactions } from "../../src/services/question-reactions.ts";
 import { ServerLogs } from "../../src/services/server-logs.ts";
+import { TwoTruthsReveals } from "../../src/services/two-truths-reveals.ts";
 import { VoteLogs } from "../../src/services/vote-logs.ts";
 import { WebhookAvatars } from "../../src/services/webhook-avatars.ts";
 import { Welcomes } from "../../src/services/welcomes.ts";
@@ -72,7 +73,9 @@ const SeedLive = Layer.effectDiscard(
   Effect.gen(function* () {
     const questions = yield* Questions;
     yield* questions.seed(
-      (["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic"] as const).map(question),
+      (["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic", "mostlikelyto"] as const).map(
+        question,
+      ),
     );
   }),
 );
@@ -105,6 +108,7 @@ const IntegrationsLive = Layer.mergeAll(
   QuestionReactions.layer,
   ServerLogs.layer,
   Subscriptions.layer.pipe(Layer.provide(FakeStripeLive)),
+  TwoTruthsReveals.layer,
   VoteLogs.layer,
   Welcomes.layer,
 ).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));

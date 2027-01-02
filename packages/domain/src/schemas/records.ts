@@ -57,6 +57,20 @@ export type VoteCounts = typeof VoteCounts.Type;
 export const Voter = Schema.Struct({ userId: Schema.String, votePrivacy: Schema.Boolean });
 export type Voter = typeof Voter.Type;
 
+export const MemberStanding = Schema.Struct({
+  targetId: Schema.String,
+  votePrivacy: Schema.Boolean,
+  votes: Schema.Int,
+  rank: Schema.Int,
+});
+export type MemberStanding = typeof MemberStanding.Type;
+
+export const MemberStandings = Schema.Struct({
+  total: Schema.Int,
+  leaders: Schema.Array(MemberStanding),
+});
+export type MemberStandings = typeof MemberStandings.Type;
+
 export const ReplayChannel = Schema.Struct({
   guildId: Schema.String,
   channelId: Schema.String,

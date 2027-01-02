@@ -4,7 +4,7 @@ export type QuestionGameId = QuestionType | "random";
 
 interface QuestionGame {
   readonly replayId: string;
-  readonly style: "vote" | "replay" | "truthOrDare";
+  readonly style: "vote" | "memberVote" | "replay" | "truthOrDare";
 }
 
 export const QUESTION_GAMES: Readonly<Record<QuestionGameId, QuestionGame>> = {
@@ -12,6 +12,7 @@ export const QUESTION_GAMES: Readonly<Record<QuestionGameId, QuestionGame>> = {
   neverhaveiever: { replayId: "neverhaveiever", style: "vote" },
   wwyd: { replayId: "wwyd", style: "replay" },
   topic: { replayId: "topic", style: "replay" },
+  mostlikelyto: { replayId: "mostlikelyto", style: "memberVote" },
   truth: { replayId: "truth", style: "truthOrDare" },
   dare: { replayId: "dare", style: "truthOrDare" },
   random: { replayId: "random", style: "truthOrDare" },
@@ -24,6 +25,7 @@ export const QUESTION_TYPE_CHOICES = [
   { name: "Truth", value: "truth" },
   { name: "Dare", value: "dare" },
   { name: "Topic", value: "topic" },
+  { name: "Most Likely To", value: "mostlikelyto" },
 ] as const satisfies ReadonlyArray<{ name: string; value: QuestionType }>;
 
 export const QUESTION_TITLES = Object.fromEntries(

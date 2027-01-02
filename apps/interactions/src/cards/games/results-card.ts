@@ -9,16 +9,12 @@ import type { ResultView } from "../../types/result-request.ts";
 import { button, row, stringSelect } from "../../utils/components.ts";
 import { pageButtons } from "../../utils/page-buttons.ts";
 import { clampPage } from "../../utils/paging.ts";
+import { quoteQuestion } from "../../utils/quote-question.ts";
 import { voteChartUrl } from "../../utils/vote-chart.ts";
 import { GameCard } from "./game-card.ts";
+import { memberResultsCard } from "./member-results-card.ts";
 
 const PAGE_SIZE = 10;
-const MAX_QUESTION_LENGTH = 280;
-
-const truncate = (value: string) => {
-  const cleaned = value.replace(/\s+/g, " ").trim();
-  return cleaned.length > MAX_QUESTION_LENGTH ? `${cleaned.slice(0, MAX_QUESTION_LENGTH - 1)}…` : cleaned;
-};
 
 export const voteLabels = (t: Translator, type: Vote["type"]): readonly [string, string] =>
   type === "neverhaveiever"
@@ -45,9 +41,7 @@ const overview = (t: Translator, vote: Vote, counts: VoteCounts): GameCardConten
           `**${labels[1]}:** ${counts.two} ${word(counts.two)} (${percentTwo}%)`,
         ];
   return {
-    description: [...(vote.question === null ? [] : [`> ${truncate(vote.question)}`, ""]), ...lines].join(
-      "\n",
-    ),
+    description: [...quoteQuestion(vote.question), ...lines].join("\n"),
     ...(total === 0 ? {} : { image: voteChartUrl(labels, counts) }),
     footer: { text: t("Voting.Results.totalVotes", { count: total }) },
   };
@@ -62,6 +56,7 @@ export const resultsCard = Effect.fn("resultsCard")(function* (
   const votes = yield* Votes;
   const vote = yield* votes.find(voteId);
   if (vote === null) return null;
+  if (vote.type === "mostlikelyto") return yield* memberResultsCard(t, vote);
   const counts = yield* votes.counts(voteId);
   const labels = voteLabels(t, vote.type);
   const isOverview = view === "overview";

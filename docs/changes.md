@@ -18,6 +18,7 @@
 - Custom questions can have up to 1,500 characters.
 - Questions that don't fit a server full of strangers are gone, and so are questions that were in the list twice. Every question and text was reviewed in all languages, see [translations](translations.md).
 - `/guide` has five pages.
+- `/mostlikelyto` is new. People vote for someone in the channel. Results show how many votes each person got, never who voted for whom. Nobody can vote for bots, for people who can't see the channel or for people who turned on `/privacy`. In the Classic style it keeps its menu, because reactions can't stand for people.
 
 ## Message styles
 
