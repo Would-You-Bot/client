@@ -38,4 +38,12 @@ describe("the questions", () => {
       assert.lengthOf(withoutNotes(text).match(STYLE[language].or) ?? [], 1, text);
     }
   });
+
+  it.each(LANGUAGES)("open every Most Likely To question the same way in %s", (language) => {
+    const mostLikely = questions.filter(({ type }) => type === "mostlikelyto");
+    const texts = mostLikely.map((question) => questionText(question, language));
+    assert.isAtLeast(texts.length, 150);
+    assert.strictEqual(new Set(texts).size, texts.length);
+    for (const text of texts) assert.match(text, STYLE[language].mostLikelyOpening, text);
+  });
 });

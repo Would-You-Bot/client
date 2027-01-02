@@ -3,13 +3,13 @@ import { MessageFlags } from "discord-api-types/v10";
 import { Effect } from "effect";
 import { formatOf } from "../cards/games/game-card.ts";
 import { resultsCard, voteLabels, votePercentages } from "../cards/games/results-card.ts";
-import { Discord } from "../services/discord.ts";
 import type { ComponentHandler } from "../types/handler.ts";
 import type { MessageBody } from "../types/message.ts";
+import { confirmVote } from "../utils/confirm-vote.ts";
 import { selectedValues } from "../utils/interactions.ts";
-import { enableResults } from "../utils/old-messages.ts";
 import { deferUpdate, reply, replyNotice, update } from "../utils/replies.ts";
 import { parseResultRequest } from "../utils/result-request.ts";
+import { memberVoting } from "./member-voting.ts";
 
 const results: ComponentHandler = {
   id: "result_",
@@ -48,14 +48,8 @@ const voting: ComponentHandler = {
       ].join("\n"),
       flags: MessageFlags.Ephemeral,
     };
-    const enabled = enableResults(interaction.message);
-    return enabled === null
-      ? reply(confirmation)
-      : update(
-          enabled,
-          Effect.flatMap(Discord, ({ followUp }) => followUp(interaction, confirmation)),
-        );
+    return confirmVote(interaction, confirmation);
   }),
 };
 
-export const votingComponents: ReadonlyArray<ComponentHandler> = [results, voting];
+export const votingComponents: ReadonlyArray<ComponentHandler> = [results, voting, memberVoting];

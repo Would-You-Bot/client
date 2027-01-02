@@ -1,6 +1,6 @@
 # Would You
 
-The Discord bot behind Would You Rather, Never Have I Ever, Truth or Dare, Higher or Lower and daily questions.
+The Discord bot behind Would You Rather, Never Have I Ever, Truth or Dare, Most Likely To, Higher or Lower and daily questions.
 
 ```
 Discord ──websocket──> gateway ──signed HTTP──> interactions ──> Postgres

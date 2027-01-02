@@ -1,0 +1,299 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "16add9b9-b19a-4cfd-9bbe-69b24a8abbb0",
+  "prevIds": ["57fe88eb-e712-4129-8637-7dc5ccbd880d"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "member_vote_entries"],
+      "writes": [
+        "s|tbl|public.member_vote_entries",
+        "n|tbl|public.member_vote_entries",
+        "e|tbl|public.member_vote_entries",
+        "n|rel|public.member_vote_entries",
+        "n|type|public.member_vote_entries",
+        "n|rel|public.member_vote_entries_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "member_vote_entries"],
+      "writes": [
+        "s|fk|public.member_vote_entries.member_vote_entries_vote_id_votes_id_fkey",
+        "n|fk|public.member_vote_entries.member_vote_entries_vote_id_votes_id_fkey",
+        "e|fk|public.member_vote_entries.member_vote_entries_vote_id_votes_id_fkey",
+        "n|con|public.member_vote_entries.member_vote_entries_vote_id_votes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.member_vote_entries",
+        "n|sch|public",
+        "n|tbl|public.votes",
+        "n|sch|public",
+        "n|col|public.member_vote_entries.vote_id",
+        "n|col|public.votes.id",
+        "e|uniqueness|public.votes.id"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "votes"],
+      "writes": ["s|ck|public.votes.votes_type_check"],
+      "reads": ["n|tbl|public.votes", "n|sch|public", "n|col|public.votes.type", "e|col|public.votes.type"],
+      "sqlHash": "f5a83257a276caf5"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "guilds"],
+      "writes": ["s|ck|public.guilds.guilds_daily_question_types_check"],
+      "reads": [
+        "n|tbl|public.guilds",
+        "n|sch|public",
+        "n|col|public.guilds.daily_question_types",
+        "e|col|public.guilds.daily_question_types"
+      ],
+      "sqlHash": "8ae9af6d1d002dc7"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "guild_questions"],
+      "writes": ["s|ck|public.guild_questions.guild_questions_type_check"],
+      "reads": [
+        "n|tbl|public.guild_questions",
+        "n|sch|public",
+        "n|col|public.guild_questions.type",
+        "e|col|public.guild_questions.type"
+      ],
+      "sqlHash": "e4fa7e1feddcbf26"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "pending_questions"],
+      "writes": ["s|ck|public.pending_questions.pending_questions_type_check"],
+      "reads": [
+        "n|tbl|public.pending_questions",
+        "n|sch|public",
+        "n|col|public.pending_questions.type",
+        "e|col|public.pending_questions.type"
+      ],
+      "sqlHash": "01442bafbd4be43c"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "questions"],
+      "writes": ["s|ck|public.questions.questions_type_check"],
+      "reads": [
+        "n|tbl|public.questions",
+        "n|sch|public",
+        "n|col|public.questions.type",
+        "e|col|public.questions.type"
+      ],
+      "sqlHash": "3dd2b84c7a0e742c"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "used_questions"],
+      "writes": ["s|ck|public.used_questions.used_questions_type_check"],
+      "reads": [
+        "n|tbl|public.used_questions",
+        "n|sch|public",
+        "n|col|public.used_questions.type",
+        "e|col|public.used_questions.type"
+      ],
+      "sqlHash": "4377817860027688"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "user_game_stats"],
+      "writes": ["s|ck|public.user_game_stats.user_game_stats_game_check"],
+      "reads": [
+        "n|tbl|public.user_game_stats",
+        "n|sch|public",
+        "n|col|public.user_game_stats.game",
+        "e|col|public.user_game_stats.game"
+      ],
+      "sqlHash": "bb3e70ea72538d06"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "question_messages"],
+      "writes": ["s|ck|public.question_messages.question_messages_type_check"],
+      "reads": [
+        "n|tbl|public.question_messages",
+        "n|sch|public",
+        "n|col|public.question_messages.type",
+        "e|col|public.question_messages.type"
+      ],
+      "sqlHash": "2c440dd1a1fb7b01"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "member_vote_entries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "vote_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "target_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "position",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "member_vote_entries_position_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "9223372036854775807",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "member_vote_entries_vote_id_votes_id_fkey",
+        "nameExplicit": false,
+        "columns": ["vote_id"],
+        "schemaTo": "public",
+        "tableTo": "votes",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "member_vote_entries",
+        "name": "member_vote_entries_pkey",
+        "columns": ["vote_id", "user_id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"votes\",\"votes_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'mostlikelyto')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"guilds\",\"guilds_daily_question_types_check\"]",
+      "set": {
+        "value": "\"daily_question_types\" <@ ARRAY['wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto']::text[]"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"guild_questions\",\"guild_questions_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"pending_questions\",\"pending_questions_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"questions\",\"questions_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"used_questions\",\"used_questions_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"user_game_stats\",\"user_game_stats_game_check\"]",
+      "set": {
+        "value": "\"game\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto', 'random', 'higherlower', 'twotruths')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"question_messages\",\"question_messages_type_check\"]",
+      "set": {
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'mostlikelyto')"
+      }
+    }
+  ]
+}

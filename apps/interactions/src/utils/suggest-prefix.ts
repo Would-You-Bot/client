@@ -27,6 +27,13 @@ const PREFIXES: Readonly<Partial<Record<QuestionType, Readonly<Record<Language, 
     fr_FR: { text: "Que ferais-tu", variants: ["que ferais-tu"] },
     it_IT: { text: "Cosa faresti", variants: ["cosa faresti"] },
   },
+  mostlikelyto: {
+    en_EN: { text: "Who's most likely to", variants: ["most likely to"] },
+    de_DE: { text: "Wer würde am ehesten", variants: ["am ehesten"] },
+    es_ES: { text: "¿Quién es más probable que", variants: ["más probable que", "mas probable que"] },
+    fr_FR: { text: "Qui est le plus susceptible de", variants: ["plus susceptible d"] },
+    it_IT: { text: "Chi è più probabile che", variants: ["più probabile che", "piu probabile che"] },
+  },
 };
 
 export const suggestPrefix = (type: QuestionType, language: Language, question: string): string | null => {

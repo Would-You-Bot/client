@@ -11,6 +11,7 @@ const MENTIONED_COMMANDS = [
   "wouldyourather",
   "neverhaveiever",
   "whatwouldyoudo",
+  "mostlikelyto",
   "higherlower",
   "twotruths",
   "truth",

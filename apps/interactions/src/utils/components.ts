@@ -13,6 +13,7 @@ import {
   type APIStringSelectComponent,
   type APITextDisplayComponent,
   type APIThumbnailComponent,
+  type APIUserSelectComponent,
   ButtonStyle,
   ChannelType,
   ComponentType,
@@ -113,6 +114,12 @@ export const channelSelect = (customId: string, placeholder: string): APIChannel
 
 export const roleSelect = (customId: string, placeholder: string): APIRoleSelectComponent => ({
   type: ComponentType.RoleSelect,
+  custom_id: customId,
+  placeholder,
+});
+
+export const userSelect = (customId: string, placeholder: string): APIUserSelectComponent => ({
+  type: ComponentType.UserSelect,
   custom_id: customId,
   placeholder,
 });

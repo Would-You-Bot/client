@@ -11,8 +11,13 @@ import { isV2 } from "./interactions.ts";
 
 type MapRow = (row: Row) => Row | null;
 
-const isVotingRow = ({ components }: Row): boolean =>
-  components.some((component) => "custom_id" in component && /^(voting|result)_/.test(component.custom_id));
+const isForVoting = (component: Row["components"][number]): boolean =>
+  "custom_id" in component && /^(voting|votingMember|result)_/.test(component.custom_id);
+
+const votingPart = (row: Row): Row | null => {
+  const components = row.components.filter(isForVoting);
+  return components.length === 0 ? null : { ...row, components };
+};
 
 const mapRows = (
   components: ReadonlyArray<APIMessageTopLevelComponent>,
@@ -40,10 +45,7 @@ const withComponents = (message: APIMessage, components: APIMessageTopLevelCompo
 };
 
 export const keepVotingButtons = (message: APIMessage): MessageBody =>
-  withComponents(
-    message,
-    mapRows(message.components ?? [], (row) => (isVotingRow(row) ? row : null)),
-  );
+  withComponents(message, mapRows(message.components ?? [], votingPart));
 
 export const enableResults = (message: APIMessage): MessageBody | null => {
   let changed = false;

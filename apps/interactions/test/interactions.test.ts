@@ -12,15 +12,22 @@ const isComponentsV2 = (flags = 0) => (flags & MessageFlags.IsComponentsV2) !== 
 const isEphemeral = (flags = 0) => (flags & MessageFlags.Ephemeral) !== 0;
 
 layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("interactions", (it) => {
-  it.effect.each(["wouldyourather", "neverhaveiever", "truth", "dare", "random", "topic", "whatwouldyoudo"])(
-    "/%s answers with a classic embed",
-    (name) =>
-      Effect.gen(function* () {
-        const { handle } = yield* Interactions;
-        const body = bodyOf(yield* handle(command(name, { guildId: "200000000000000021" })));
-        assert.isFalse(isComponentsV2(body.flags));
-        assert.match(body.embeds?.[0]?.footer?.text ?? "", /^Requested by player \| Type: /);
-      }),
+  it.effect.each([
+    "wouldyourather",
+    "neverhaveiever",
+    "truth",
+    "dare",
+    "random",
+    "topic",
+    "whatwouldyoudo",
+    "mostlikelyto",
+  ])("/%s answers with a classic embed", (name) =>
+    Effect.gen(function* () {
+      const { handle } = yield* Interactions;
+      const body = bodyOf(yield* handle(command(name, { guildId: "200000000000000021" })));
+      assert.isFalse(isComponentsV2(body.flags));
+      assert.match(body.embeds?.[0]?.footer?.text ?? "", /^Requested by player \| Type: /);
+    }),
   );
 
   it.effect("switches between the three message styles", () =>

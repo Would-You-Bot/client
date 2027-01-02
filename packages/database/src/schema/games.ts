@@ -35,6 +35,19 @@ export const voteEntries = snakeCase.table(
   ],
 );
 
+export const memberVoteEntries = snakeCase.table(
+  "member_vote_entries",
+  {
+    voteId: text()
+      .notNull()
+      .references(() => votes.id, { onDelete: "cascade" }),
+    userId: text().notNull(),
+    targetId: text().notNull(),
+    position: bigint({ mode: "number" }).generatedAlwaysAsIdentity(),
+  },
+  (table) => [primaryKey({ columns: [table.voteId, table.userId] })],
+);
+
 export const higherLowerGames = snakeCase.table("higher_lower_games", {
   id: text().primaryKey(),
   creatorId: text().notNull(),

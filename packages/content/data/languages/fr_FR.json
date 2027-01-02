@@ -50,7 +50,7 @@
     "turnOff": "Désactiver",
     "on": "Activé",
     "off": "Désactivé",
-    "desc": "Quand l'anonymat est activé, ton nom d'utilisateur n'apparaît plus dans les résultats des votes ! Tes votes sont alors complètement anonymes. Ton nom reste aussi caché dans Deux vérités, un mensonge."
+    "desc": "Quand l'anonymat est activé, ton nom d'utilisateur n'apparaît plus dans les résultats des votes ! Tes votes sont alors complètement anonymes. Personne ne peut non plus voter pour toi dans Qui est le plus susceptible. Ton nom reste aussi caché dans Deux vérités, un mensonge."
   },
   "Leaderboard": {
     "none": "Aucune donnée trouvée pour le classement.",
@@ -101,6 +101,7 @@
         "descWYR": "Préférerais-tu",
         "descNHIE": "Je n'ai jamais",
         "descWWYD": "Que ferais-tu",
+        "descMLT": "Qui est le plus susceptible de",
         "footerDisable": "Ce bouton sera désactivé dans 30 secondes.",
         "success": "\"{type}\" a bien été ajouté au début du texte !"
       },
@@ -121,12 +122,14 @@
         "descCatDARE": "**Catégorie** : Action",
         "descCatWWYD": "**Catégorie** : Que ferais-tu",
         "descCatTOPIC": "**Catégorie** : Sujet",
+        "descCatMLT": "**Catégorie** : Qui est le plus susceptible",
         "catNHIE": "Je n'ai jamais",
         "catWYR": "Tu préfères",
         "catTRUTH": "Vérité",
         "catDARE": "Action",
         "catWWYD": "Que ferais-tu",
         "catTOPIC": "Sujet",
+        "catMLT": "Qui est le plus susceptible",
         "all": "Toutes les catégories",
         "selectPlaceholder": "Choisis une catégorie",
         "page": "Page {current} / {total}",
@@ -169,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## Qu'est-ce que Would You ? \n\n **Would You** est un bot qui te permet de jouer avec tes amis sur Discord, de t'amuser et d'apprendre à mieux connaître les autres. \n## Principaux modes de jeu \n Les modes de jeu de <:roundyou:1009964111045607525> **Would You** sont </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}>, </twotruths:{twotruths}> et bien sûr </truth:{truth}> ou </dare:{dare}> ! \n## Configurer le bot \n Avec les commandes **/settings**, tu peux modifier les **temps d'attente** des boutons et activer ou désactiver la **question du jour** et les **messages de bienvenue**. \n## Confidentialité \n Si tu ne veux pas apparaître dans les classements ou les votes, tu peux modifier tes paramètres de confidentialité avec </privacy:{privacy}>. Pour savoir quelles données nous stockons, consulte notre [**politique de confidentialité**](https://wouldyoubot.gg/privacy)"
+      "description": "## Qu'est-ce que Would You ? \n\n **Would You** est un bot qui te permet de jouer avec tes amis sur Discord, de t'amuser et d'apprendre à mieux connaître les autres. \n## Principaux modes de jeu \n Les modes de jeu de <:roundyou:1009964111045607525> **Would You** sont </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}>, </twotruths:{twotruths}> et bien sûr </truth:{truth}> ou </dare:{dare}> ! \n## Configurer le bot \n Avec les commandes **/settings**, tu peux modifier les **temps d'attente** des boutons et activer ou désactiver la **question du jour** et les **messages de bienvenue**. \n## Confidentialité \n Si tu ne veux pas apparaître dans les classements ou les votes, tu peux modifier tes paramètres de confidentialité avec </privacy:{privacy}>. Pour savoir quelles données nous stockons, consulte notre [**politique de confidentialité**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Support Would You",
@@ -251,8 +254,8 @@
         "sections": {
           "1": {
             "label": "Questions",
-            "hint": "Sept commandes au choix",
-            "text": "</wouldyourather:{wouldyourather}> Choisis une option sur deux\n</neverhaveiever:{neverhaveiever}> Dis si tu l'as déjà fait\n</whatwouldyoudo:{whatwouldyoudo}> Dis ce que tu ferais\n</truth:{truth}>, </dare:{dare}> ou </random:{random}> Action ou vérité\n</topic:{topic}> Lance une conversation"
+            "hint": "Huit commandes au choix",
+            "text": "</wouldyourather:{wouldyourather}> Choisis une option sur deux\n</neverhaveiever:{neverhaveiever}> Dis si tu l'as déjà fait\n</whatwouldyoudo:{whatwouldyoudo}> Dis ce que tu ferais\n</truth:{truth}>, </dare:{dare}> ou </random:{random}> Action ou vérité\n</mostlikelyto:{mostlikelyto}> Vote pour la personne qui correspond le mieux\n</topic:{topic}> Lance une conversation"
           },
           "2": {
             "label": "Autres jeux",
@@ -678,6 +681,13 @@
     }
   },
   "Voting": {
+    "Member": {
+      "placeholder": "Qui est-ce ?",
+      "youVoted": "Tu as voté pour {user}. Tu peux encore changer d'avis.",
+      "unavailable": "Tu peux seulement voter pour des personnes qui voient ce salon, et pas pour des bots.",
+      "private": "Tu ne peux pas voter pour cette personne à cause de ses paramètres de confidentialité. Choisis quelqu'un d'autre !",
+      "others": "Tous les autres"
+    },
     "Yes": "Oui",
     "No": "Non",
     "Vote": "Vote : ",

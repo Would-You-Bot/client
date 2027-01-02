@@ -10,6 +10,7 @@ export * from "./repositories/guild-questions.ts";
 export * from "./repositories/guilds.ts";
 export * from "./repositories/higher-lower-games.ts";
 export * from "./repositories/index.ts";
+export * from "./repositories/member-votes.ts";
 export * from "./repositories/question-messages.ts";
 export * from "./repositories/questions.ts";
 export * from "./repositories/two-truths-rounds.ts";

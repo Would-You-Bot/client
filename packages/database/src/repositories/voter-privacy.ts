@@ -1,16 +1,20 @@
 import { ANONYMOUS_USER_PREFIX } from "@would-you/domain";
-import { sql } from "drizzle-orm";
+import { type SQL, sql } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { Database } from "../database.ts";
 import type { DatabaseError } from "../errors/database-error.ts";
-import { higherLowerGames, voteEntries, votes } from "../schema/index.ts";
+import { higherLowerGames, memberVoteEntries, voteEntries, votes } from "../schema/index.ts";
 import { operation } from "../utils/query.ts";
 
 const BATCH_SIZE = 5000;
 
 const anonymousId = sql`${ANONYMOUS_USER_PREFIX}::text || gen_random_uuid()`;
-const named = (column: typeof voteEntries.userId | typeof higherLowerGames.creatorId) =>
-  sql`NOT starts_with(${column}, ${ANONYMOUS_USER_PREFIX})`;
+
+type VoterTable = typeof voteEntries | typeof memberVoteEntries;
+type PersonColumn =
+  VoterTable["userId"] | typeof memberVoteEntries.targetId | typeof higherLowerGames.creatorId;
+
+const named = (column: PersonColumn) => sql`NOT starts_with(${column}, ${ANONYMOUS_USER_PREFIX})`;
 
 export class VoterPrivacy extends Context.Service<
   VoterPrivacy,
@@ -21,14 +25,28 @@ export class VoterPrivacy extends Context.Service<
     Effect.gen(function* () {
       const db = yield* Database;
 
-      const forgetVoters = (before: string) => sql`
-        UPDATE vote_entries SET user_id = ${anonymousId}
+      const forgetVoters = (table: VoterTable, before: string) => sql`
+        UPDATE ${table} SET user_id = ${anonymousId}
         WHERE (vote_id, user_id) IN (
-          SELECT ${voteEntries.voteId}, ${voteEntries.userId}
-          FROM ${voteEntries} JOIN ${votes} ON ${votes.id} = ${voteEntries.voteId}
-          WHERE ${votes.createdAt} < ${before}::timestamptz AND ${named(voteEntries.userId)}
+          SELECT ${table.voteId}, ${table.userId}
+          FROM ${table} JOIN ${votes} ON ${votes.id} = ${table.voteId}
+          WHERE ${votes.createdAt} < ${before}::timestamptz AND ${named(table.userId)}
           LIMIT ${BATCH_SIZE}
         )
+        RETURNING 1`;
+
+      const forgetTargets = (before: string) => sql`
+        WITH people AS (
+          SELECT DISTINCT ${memberVoteEntries.voteId}, ${memberVoteEntries.targetId}
+          FROM ${memberVoteEntries} JOIN ${votes} ON ${votes.id} = ${memberVoteEntries.voteId}
+          WHERE ${votes.createdAt} < ${before}::timestamptz AND ${named(memberVoteEntries.targetId)}
+          LIMIT ${BATCH_SIZE}
+        ), renamed AS MATERIALIZED (
+          SELECT vote_id, target_id, ${anonymousId} AS alias FROM people
+        )
+        UPDATE ${memberVoteEntries} AS entry SET target_id = renamed.alias
+        FROM renamed
+        WHERE entry.vote_id = renamed.vote_id AND entry.target_id = renamed.target_id
         RETURNING 1`;
 
       const forgetPlayers = (before: string) => sql`
@@ -41,23 +59,25 @@ export class VoterPrivacy extends Context.Service<
         )
         RETURNING 1`;
 
-      const inBatches = Effect.fnUntraced(function* (statement: ReturnType<typeof forgetVoters>) {
+      const inBatches = Effect.fnUntraced(function* (statement: SQL) {
         let total = 0;
         let changed: number;
         do {
           changed = (yield* db.execute(statement)).rows.length;
           total += changed;
-        } while (changed === BATCH_SIZE);
+        } while (changed >= BATCH_SIZE);
         return total;
       });
 
       return VoterPrivacy.of({
         forgetBefore: (date) =>
           Effect.all([
-            inBatches(forgetVoters(date.toISOString())),
+            inBatches(forgetVoters(voteEntries, date.toISOString())),
+            inBatches(forgetVoters(memberVoteEntries, date.toISOString())),
+            inBatches(forgetTargets(date.toISOString())),
             inBatches(forgetPlayers(date.toISOString())),
           ]).pipe(
-            Effect.map(([voters, players]) => voters + players),
+            Effect.map((changed) => changed.reduce((total, count) => total + count, 0)),
             operation("VoterPrivacy.forgetBefore"),
           ),
       });
