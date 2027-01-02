@@ -1,0 +1,10 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss", "prettier-plugin-sort-imports"],
+  "trailingComma": "none",
+  "tabWidth": 2,
+  "semi": false,
+  "singleQuote": true,
+  "singleAttributePerLine": true,
+  "quoteProps": "as-needed",
+  "experimentalTernaries": true
+}
