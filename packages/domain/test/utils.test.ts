@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { formatRatherQuestion, isPremium } from "../src/index.ts";
+import { canonicalTimezone, formatRatherQuestion, isPremium } from "../src/index.ts";
 
 describe("formatRatherQuestion", () => {
   it("splits a question into two options", () => {
@@ -33,5 +33,14 @@ describe("isPremium", () => {
     assert.isTrue(isPremium({ premium: true, premiumExpiresAt: null }, 15));
     assert.isFalse(isPremium({ premium: false, premiumExpiresAt: null }, 15));
     assert.isFalse(isPremium(null, 15));
+  });
+});
+
+describe("canonicalTimezone", () => {
+  it("fixes the casing without renaming a place", () => {
+    assert.strictEqual(canonicalTimezone("america/new_york"), "America/New_York");
+    assert.strictEqual(canonicalTimezone("Asia/Ho_Chi_Minh"), "Asia/Ho_Chi_Minh");
+    assert.isNull(canonicalTimezone("Mars/Olympus"));
+    assert.isNull(canonicalTimezone(""));
   });
 });

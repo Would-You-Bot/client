@@ -3,6 +3,7 @@ import { ChannelWebhooks, DailyRuns, GatewayShards, Guilds } from "@would-you/da
 import { Effect } from "effect";
 import { DailyMessages } from "../src/services/daily-messages.ts";
 import { GatewayEvents } from "../src/services/gateway-events.ts";
+import { channelMode } from "../src/utils/questions.ts";
 import { FakeDiscord } from "./support/fake-discord.ts";
 import { textOf } from "./support/interactions.ts";
 import { TestServices } from "./support/services.ts";
@@ -124,6 +125,19 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
       const broken = yield* guilds.find("210000000000000004");
       assert.isFalse(broken?.dailyEnabled);
       assert.isString(broken?.dailyError);
+    }),
+  );
+
+  it.effect("use the welcome type only in the welcome channel", () =>
+    Effect.gen(function* () {
+      const guild = yield* (yield* Guilds).update("210000000000000005", {
+        welcomeEnabled: true,
+        welcomeChannelId: "320000000000000005",
+        welcomeType: "custom",
+        questionMode: "regular",
+      });
+      assert.strictEqual(yield* channelMode(guild, "320000000000000005"), "custom");
+      assert.strictEqual(yield* channelMode(guild, "320000000000000006"), "regular");
     }),
   );
 });
