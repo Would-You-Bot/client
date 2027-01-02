@@ -277,8 +277,8 @@ export default function Privacy() {
         <p>
           <br />
           We use this data to run the games, to show results and leaderboards, to prevent people from voting
-          more than once, and to find out which questions are popular. Statistics shown to others, such as how
-          many players picked the same option, contain only totals.
+          more than once, and to find out which questions are popular. If we show these statistics to others,
+          they contain only totals.
           <br />
           <br />
           About 12 months after a question was sent or a finished Higher or Lower game was started, we replace

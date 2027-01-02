@@ -155,8 +155,6 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
         yield* votes.cast("m2", "same", "one");
         yield* votes.cast("m3", "same", "two");
         yield* votes.cast("m2", "other", "one");
-        assert.deepStrictEqual(yield* messages.sharedVotes("m1"), { one: 1, two: 1 });
-        assert.deepStrictEqual(yield* messages.sharedVotes("missing"), { one: 0, two: 0 });
 
         yield* messages.locate("m1", { channelId: "c", messageId: "d" });
         const later = new Date(Date.now() + 60_000);

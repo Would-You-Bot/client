@@ -1,11 +1,11 @@
 import { assert, layer } from "@effect/vitest";
-import { Database, Guilds, QuestionMessages, Votes } from "@would-you/database";
+import { Database, Guilds, QuestionMessages } from "@would-you/database";
 import { questionMessages } from "@would-you/database/schema";
 import { eq, sql } from "drizzle-orm";
 import { Effect } from "effect";
 import { Interactions } from "../src/services/interactions.ts";
 import { QuestionReactions } from "../src/services/question-reactions.ts";
-import { bodyOf, command, customIds, press, textOf } from "./support/interactions.ts";
+import { command, customIds } from "./support/interactions.ts";
 import { TestServices } from "./support/services.ts";
 
 const voteIdOf = (value: unknown) =>
@@ -27,24 +27,6 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("quest
         .from(questionMessages);
       assert.deepInclude(rows, { id: inServer, place: "server", guildId: "200000000000000201" });
       assert.deepInclude(rows, { id: direct, place: "dm", guildId: null });
-    }),
-  );
-
-  it.effect("show how many players everywhere picked the same", () =>
-    Effect.gen(function* () {
-      const { handle } = yield* Interactions;
-      const votes = yield* Votes;
-      const first = voteIdOf(yield* handle(command("neverhaveiever", { guildId: "200000000000000202" })));
-      const second = voteIdOf(yield* handle(command("neverhaveiever", { guildId: "200000000000000203" })));
-      for (const voter of ["1", "2", "3"]) yield* votes.cast(first, voter, "two");
-      yield* votes.cast(second, "3", "two");
-      const vote = (userId: string) =>
-        handle(press(`voting_${second}_neverhaveiever_0`, {}, { guildId: "200000000000000203", userId }));
-      assert.notInclude(textOf(bodyOf(yield* vote("800000000000000202"))), "of all players");
-      assert.include(
-        textOf(bodyOf(yield* vote("800000000000000203"))),
-        "**40%** of all players picked the same as you (5 votes everywhere)",
-      );
     }),
   );
 
