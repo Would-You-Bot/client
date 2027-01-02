@@ -44,6 +44,10 @@ const TOGGLES: Readonly<Record<string, Toggle>> = {
     page: "utility",
     patch: ({ messageStyle }) => ({ messageStyle: messageStyle === "classic" ? "embed" : "classic" }),
   },
+  twoTruths: {
+    page: "utility",
+    patch: ({ twoTruthsEnabled }) => ({ twoTruthsEnabled: !twoTruthsEnabled }),
+  },
   deleteCustomPerm: { page: "utility", patch: () => ({ settingsRoleId: null }) },
   welcome: { page: "welcome", patch: ({ welcomeEnabled }) => ({ welcomeEnabled: !welcomeEnabled }) },
   welcomePing: { page: "welcome", patch: ({ welcomePing }) => ({ welcomePing: !welcomePing }) },

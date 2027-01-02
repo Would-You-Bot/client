@@ -1,6 +1,6 @@
 export const QUESTION_TYPES = ["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic"] as const;
 
-export const GAMES = [...QUESTION_TYPES, "random", "higherlower"] as const;
+export const GAMES = [...QUESTION_TYPES, "random", "higherlower", "twotruths"] as const;
 
 export const VOTE_TYPES = ["wouldyourather", "neverhaveiever"] as const;
 

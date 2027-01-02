@@ -69,6 +69,19 @@ export const press = (
     },
   }) as unknown as APIInteraction;
 
+export const submit = (customId: string, fields: Readonly<Record<string, string>>, options: Options = {}) =>
+  ({
+    ...base(options),
+    type: 5,
+    data: {
+      custom_id: customId,
+      components: Object.entries(fields).map(([custom_id, value]) => ({
+        type: 18,
+        component: { type: 4, custom_id, value },
+      })),
+    },
+  }) as unknown as APIInteraction;
+
 export const bodyOf = (response: APIInteractionResponse) =>
   ("data" in response ? response.data : {}) as {
     readonly content?: string;

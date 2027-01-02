@@ -12,6 +12,7 @@ export * from "./repositories/higher-lower-games.ts";
 export * from "./repositories/index.ts";
 export * from "./repositories/question-messages.ts";
 export * from "./repositories/questions.ts";
+export * from "./repositories/two-truths-rounds.ts";
 export * from "./repositories/users.ts";
 export * from "./repositories/voter-privacy.ts";
 export * from "./repositories/votes.ts";

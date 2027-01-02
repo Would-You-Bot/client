@@ -27,6 +27,7 @@ import { Interactions } from "./services/interactions.ts";
 import { LogWebhooks } from "./services/log-webhooks.ts";
 import { QuestionReactions } from "./services/question-reactions.ts";
 import { ServerLogs } from "./services/server-logs.ts";
+import { TwoTruthsReveals } from "./services/two-truths-reveals.ts";
 import { VoteLogs } from "./services/vote-logs.ts";
 import { WebhookAvatars } from "./services/webhook-avatars.ts";
 import { Welcomes } from "./services/welcomes.ts";
@@ -45,6 +46,7 @@ const IntegrationsLive = Layer.mergeAll(
   QuestionReactions.layer,
   ServerLogs.layer,
   Subscriptions.layer.pipe(Layer.provide(StripeClient.layer)),
+  TwoTruthsReveals.layer,
   VoteLogs.layer,
   Welcomes.layer,
   WebhookAvatars.layer,

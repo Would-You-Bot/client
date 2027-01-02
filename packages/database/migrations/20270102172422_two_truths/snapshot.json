@@ -1,0 +1,413 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "57fe88eb-e712-4129-8637-7dc5ccbd880d",
+  "prevIds": ["d7ae2f32-ae76-4fb3-92b0-fdacbb34cde0"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "two_truths_guesses"],
+      "writes": [
+        "s|tbl|public.two_truths_guesses",
+        "n|tbl|public.two_truths_guesses",
+        "e|tbl|public.two_truths_guesses",
+        "n|rel|public.two_truths_guesses",
+        "n|type|public.two_truths_guesses",
+        "n|rel|public.two_truths_guesses_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "two_truths_rounds"],
+      "writes": [
+        "s|tbl|public.two_truths_rounds",
+        "n|tbl|public.two_truths_rounds",
+        "e|tbl|public.two_truths_rounds",
+        "n|rel|public.two_truths_rounds",
+        "n|type|public.two_truths_rounds",
+        "n|rel|public.two_truths_rounds_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "guilds", "two_truths_enabled"],
+      "writes": [
+        "s|col|public.guilds.two_truths_enabled",
+        "n|col|public.guilds.two_truths_enabled",
+        "e|col|public.guilds.two_truths_enabled"
+      ],
+      "reads": ["n|tbl|public.guilds", "n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "two_truths_rounds", "two_truths_rounds_due_idx"],
+      "writes": [
+        "s|idx|public.two_truths_rounds_due_idx",
+        "n|idx|public.two_truths_rounds_due_idx",
+        "e|idx|public.two_truths_rounds_due_idx",
+        "n|rel|public.two_truths_rounds_due_idx"
+      ],
+      "reads": ["n|tbl|public.two_truths_rounds", "n|sch|public", "n|col|public.two_truths_rounds.reveals_at"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "two_truths_guesses"],
+      "writes": [
+        "s|fk|public.two_truths_guesses.two_truths_guesses_round_id_two_truths_rounds_id_fkey",
+        "n|fk|public.two_truths_guesses.two_truths_guesses_round_id_two_truths_rounds_id_fkey",
+        "e|fk|public.two_truths_guesses.two_truths_guesses_round_id_two_truths_rounds_id_fkey",
+        "n|con|public.two_truths_guesses.two_truths_guesses_round_id_two_truths_rounds_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.two_truths_guesses",
+        "n|sch|public",
+        "n|tbl|public.two_truths_rounds",
+        "n|sch|public",
+        "n|col|public.two_truths_guesses.round_id",
+        "n|col|public.two_truths_rounds.id",
+        "e|uniqueness|public.two_truths_rounds.id"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "user_game_stats"],
+      "writes": ["s|ck|public.user_game_stats.user_game_stats_game_check"],
+      "reads": [
+        "n|tbl|public.user_game_stats",
+        "n|sch|public",
+        "n|col|public.user_game_stats.game",
+        "e|col|public.user_game_stats.game"
+      ],
+      "sqlHash": "99e237912394deef"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "two_truths_guesses",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "two_truths_rounds",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "guilds",
+        "name": "two_truths_enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "round_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "statement",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "author_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "lie",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "channel_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "message_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "reveals_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "revealed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "two_truths_rounds_due_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "reveals_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"message_id\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "two_truths_guesses_round_id_two_truths_rounds_id_fkey",
+        "nameExplicit": false,
+        "columns": ["round_id"],
+        "schemaTo": "public",
+        "tableTo": "two_truths_rounds",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "two_truths_guesses_pkey",
+        "columns": ["round_id", "user_id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "two_truths_rounds_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_guesses",
+        "name": "two_truths_guesses_statement_check",
+        "value": "\"statement\" BETWEEN 1 AND 3",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "two_truths_rounds_language_check",
+        "value": "\"language\" IN ('en_EN', 'de_DE', 'es_ES', 'fr_FR', 'it_IT')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "two_truths_rounds",
+        "name": "two_truths_rounds_lie_check",
+        "value": "\"lie\" BETWEEN 1 AND 3",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"user_game_stats\",\"user_game_stats_game_check\"]",
+      "set": {
+        "value": "\"game\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic', 'random', 'higherlower', 'twotruths')"
+      }
+    }
+  ]
+}

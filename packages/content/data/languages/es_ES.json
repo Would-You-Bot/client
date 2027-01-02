@@ -50,7 +50,7 @@
     "turnOff": "Desactivar",
     "on": "Activado",
     "off": "Desactivado",
-    "desc": "Si activas la privacidad, tu nombre de usuario no aparecerá en los resultados de las votaciones. Tus votos serán completamente anónimos."
+    "desc": "Si activas la privacidad, tu nombre de usuario no aparecerá en los resultados de las votaciones. Tus votos serán completamente anónimos. Tu nombre tampoco aparecerá en Dos verdades y una mentira."
   },
   "Leaderboard": {
     "none": "No se encontró información de la clasificación.",
@@ -169,7 +169,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot para jugar con tus amigos en Discord, pasarlo bien y conocer mejor a los demás. \n## Modos de juego principales \n Los modos de juego de <:roundyou:1009964111045607525> **Would You** son </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> y, por último, </truth:{truth}> o </dare:{dare}>. \n## Configura el bot \n Puedes usar los comandos **/settings** para cambiar los **tiempos de espera** de los botones y activar o desactivar la **pregunta del día** o los **mensajes de bienvenida**. \n## Privacidad \n Si no quieres aparecer en las clasificaciones ni en las votaciones, puedes cambiar tus ajustes de privacidad con </privacy:{privacy}>. Para saber qué datos guardamos, consulta nuestra [**política de privacidad**](https://wouldyoubot.gg/privacy)"
+      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot para jugar con tus amigos en Discord, pasarlo bien y conocer mejor a los demás. \n## Modos de juego principales \n Los modos de juego de <:roundyou:1009964111045607525> **Would You** son </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}>, </twotruths:{twotruths}> y, por último, </truth:{truth}> o </dare:{dare}>. \n## Configura el bot \n Puedes usar los comandos **/settings** para cambiar los **tiempos de espera** de los botones y activar o desactivar la **pregunta del día** o los **mensajes de bienvenida**. \n## Privacidad \n Si no quieres aparecer en las clasificaciones ni en las votaciones, puedes cambiar tus ajustes de privacidad con </privacy:{privacy}>. Para saber qué datos guardamos, consulta nuestra [**política de privacidad**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Soporte de Would You",
@@ -255,9 +255,9 @@
             "text": "</wouldyourather:{wouldyourather}> Elige una de dos opciones\n</neverhaveiever:{neverhaveiever}> Di si lo has hecho\n</whatwouldyoudo:{whatwouldyoudo}> Di qué harías\n</truth:{truth}>, </dare:{dare}> o </random:{random}> Verdad o reto\n</topic:{topic}> Empieza una conversación"
           },
           "2": {
-            "label": "Mayor o menor",
-            "hint": "Adivina qué se busca más",
-            "text": "Empieza con </higherlower:{higherlower}> y adivina cuál de las dos cosas se busca más. Mira las mejores puntuaciones con </leaderboard:{leaderboard}>."
+            "label": "Más juegos",
+            "hint": "Mayor o menor y Dos verdades y una mentira",
+            "text": "Empieza con </higherlower:{higherlower}> y adivina cuál de las dos cosas se busca más. Mira las mejores puntuaciones con </leaderboard:{leaderboard}>.\n\nEscribe dos verdades y una mentira con </twotruths:{twotruths}> y deja que los demás adivinen cuál es la mentira."
           },
           "3": {
             "label": "Tus propias preguntas",
@@ -488,7 +488,8 @@
       "channelType": "Configurar tipos por canal",
       "setGlobal": "Haz clic en el tipo que quieres usar en todo el servidor.",
       "setChannel": "Selecciona el canal al que quieres añadir un tipo de preguntas.",
-      "typeRegex": "Tienes que indicar un tipo válido: `regular`, `custom` o `mixed`."
+      "typeRegex": "Tienes que indicar un tipo válido: `regular`, `custom` o `mixed`.",
+      "twoTruths": "Activar Dos verdades y una mentira"
     },
     "modal": {
       "dailyIntervalTitle": "Hora de publicación diaria",
@@ -552,7 +553,8 @@
         "webhook": "Webhook de la pregunta del día",
         "webhookDesc": "Nombre de usuario y avatar personalizados",
         "style": "Estilo de mensaje",
-        "styleDesc": "Cómo se ven las preguntas y los juegos"
+        "styleDesc": "Cómo se ven las preguntas y los juegos",
+        "twoTruthsDesc": "Permite publicar frases propias"
       },
       "questions": {
         "overviewDesc": "Ajustes actuales de tipos de preguntas",
@@ -718,6 +720,43 @@
     },
     "error": {
       "user": "Esta partida no es tuya, es de **{user}**. ¡Empieza la tuya con </higherlower:1153718305903890554>!"
+    }
+  },
+  "TwoTruths": {
+    "title": "Dos verdades y una mentira",
+    "form": {
+      "first": "Primera verdad",
+      "second": "Segunda verdad",
+      "lie": "Tu mentira",
+      "firstHint": "Todo el chat podrá leer lo que escribas. Los enlaces no funcionan.",
+      "lieHint": "Haz que sea creíble. El bot mezcla el orden.",
+      "firstExample": "He salido en la tele",
+      "secondExample": "No sé silbar",
+      "lieExample": "Una vez me encontré una llama en un ascensor"
+    },
+    "question": "{user} ha escrito tres frases. ¿Cuál es la mentira?",
+    "guesses": "Respuestas: {count}",
+    "timer": "{user} puede revelar la respuesta cuando quiera; los demás, {time}.",
+    "reveal": "Revelar",
+    "guessed": "Has elegido la número **{number}**. Puedes cambiar tu respuesta hasta que se revele la mentira.",
+    "answer": "¡La número **{number}** es la mentira!",
+    "true": "Verdad",
+    "lie": "Mentira",
+    "right": "**Han acertado:** {users}",
+    "fooled": "**Han caído:** {count}",
+    "everyone": "¡{user} ha engañado a todo el mundo!",
+    "nobody": "Nadie ha respondido.",
+    "mine": "Me toca",
+    "writtenBy": "Escrito por {user}",
+    "error": {
+      "author": "Estas frases son tuyas. Les toca adivinar a los demás.",
+      "onlyAuthor": "Ahora solo {user} puede revelar la respuesta. Los demás podrán hacerlo {time}.",
+      "gone": "Esta ronda ha terminado y la respuesta ya no está guardada.",
+      "disabled": "Dos verdades y una mentira está desactivado en este servidor.",
+      "permission": "Para jugar necesitas permiso para enviar mensajes en este canal.",
+      "different": "Escribe tres frases diferentes. Esto es lo que has escrito:",
+      "links": "No se permiten enlaces en tus frases. Esto es lo que has escrito:",
+      "hidden": "Solo tú puedes ver esta ronda, porque este servidor oculta los mensajes de las aplicaciones que no se han añadido. Juega en un mensaje directo, un chat de grupo o un servidor que tenga el bot."
     }
   },
   "Premium": {
