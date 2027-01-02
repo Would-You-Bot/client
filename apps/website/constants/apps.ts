@@ -2,6 +2,8 @@ import type { AppStore, MobileApp } from "@/types/app";
 
 export const APP_DEVELOPER = { name: "Dominik Koch", url: "https://dominikkoch.dev" } as const;
 
+export const APP_DEVELOPER_AVATAR = "/staff/dominik-koch.webp";
+
 export const SCREENSHOT_WIDTH = 780;
 
 export const APP_STORE_NAMES: Readonly<Record<AppStore, string>> = {

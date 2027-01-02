@@ -7,7 +7,7 @@ import { DownloadButtons } from "@/components/Apps/DownloadButtons";
 import { OtherApps } from "@/components/Apps/OtherApps";
 import { Screenshots } from "@/components/Apps/Screenshots";
 import { Page, PageHeading } from "@/components/Page";
-import { APP_DEVELOPER, MOBILE_APPS } from "@/constants/apps";
+import { APP_DEVELOPER, APP_DEVELOPER_AVATAR, MOBILE_APPS } from "@/constants/apps";
 import { appAsset, appPath, findApp } from "@/utils/app-paths";
 
 interface AppPageProps {
@@ -56,8 +56,9 @@ const AppPage = async ({ params }: AppPageProps) => {
         />
         <PageHeading description={app.tagline}>{app.name}</PageHeading>
         <DownloadButtons downloads={app.downloads} />
-        <p className="text-sm text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           Made and published by{" "}
+          <Image src={APP_DEVELOPER_AVATAR} alt="" width={48} height={48} className="size-6 rounded-full" />
           <a
             href={APP_DEVELOPER.url}
             target="_blank"
