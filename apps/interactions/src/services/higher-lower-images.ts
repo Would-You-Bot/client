@@ -1,6 +1,6 @@
 import { GlobalFonts, loadImage } from "@napi-rs/canvas";
 import { FONTS, type FontName, fontPath } from "@would-you/content";
-import { Cache, Context, Effect, Layer } from "effect";
+import { Cache, Context, Effect, Layer, Semaphore } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { PICTURE_QUALITY } from "../constants/higher-lower-image.ts";
 import { HIGHER_LOWER_IMAGE_URL } from "../constants/links.ts";
@@ -9,6 +9,7 @@ import type { HigherLowerPicture } from "../types/higher-lower.ts";
 import { drawRound } from "../utils/canvas/draw-round.ts";
 
 const FALLBACK_IMAGE = "error";
+const PARALLEL_DRAWINGS = 4;
 const failed = (cause: unknown) => new ServiceError({ service: "HigherLowerImages", cause });
 
 export class HigherLowerImages extends Context.Service<
@@ -26,6 +27,7 @@ export class HigherLowerImages extends Context.Service<
         HttpClient.mapRequest(HttpClientRequest.prependUrl(HIGHER_LOWER_IMAGE_URL)),
       );
 
+      const drawings = yield* Semaphore.make(PARALLEL_DRAWINGS);
       const downloads = yield* Cache.make({
         capacity: 200,
         timeToLive: "1 hour",
@@ -43,16 +45,19 @@ export class HigherLowerImages extends Context.Service<
       const photoOrFallback = (name: string) => photo(name).pipe(Effect.catch(() => photo(FALLBACK_IMAGE)));
 
       return HigherLowerImages.of({
-        render: Effect.fn("HigherLowerImages.render")(function* (picture) {
-          const [previous, current] = yield* Effect.all(
-            [photoOrFallback(picture.previous.id), photoOrFallback(picture.current.id)],
-            { concurrency: 2 },
-          );
-          return yield* Effect.tryPromise({
-            try: () => drawRound({ previous, current }, picture).encode("jpeg", PICTURE_QUALITY),
-            catch: failed,
-          });
-        }),
+        render: Effect.fn("HigherLowerImages.render")(
+          function* (picture) {
+            const [previous, current] = yield* Effect.all(
+              [photoOrFallback(picture.previous.id), photoOrFallback(picture.current.id)],
+              { concurrency: 2 },
+            );
+            return yield* Effect.tryPromise({
+              try: () => drawRound({ previous, current }, picture).encode("jpeg", PICTURE_QUALITY),
+              catch: failed,
+            });
+          },
+          (effect) => drawings.withPermits(1)(effect),
+        ),
       });
     }),
   );

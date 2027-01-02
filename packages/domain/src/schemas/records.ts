@@ -94,6 +94,7 @@ export const HigherLowerItem = Schema.Struct({
   value: Schema.Number,
   author: Schema.String,
   link: Schema.String,
+  incompleteImage: Schema.optionalKey(Schema.Boolean),
 });
 export type HigherLowerItem = typeof HigherLowerItem.Type;
 

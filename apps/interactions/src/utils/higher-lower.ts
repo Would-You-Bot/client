@@ -1,10 +1,10 @@
-import { higherLowerItems } from "@would-you/content";
+import { playableHigherLowerItems } from "@would-you/content";
 import type { HigherLowerItem } from "@would-you/domain";
 import { Array, Effect, Random } from "effect";
 
 export const pickItem = (usedIds: ReadonlyArray<string>): Effect.Effect<HigherLowerItem | null> => {
   const used = new Set(usedIds);
-  const available = higherLowerItems.filter(({ id }) => !used.has(id));
+  const available = playableHigherLowerItems.filter(({ id }) => !used.has(id));
   return Array.isReadonlyArrayNonEmpty(available) ? Random.choice(available) : Effect.succeed(null);
 };
 
