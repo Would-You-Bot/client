@@ -1,0 +1,65 @@
+import { createServer, type IncomingMessage } from "node:http";
+import { Context, Effect, Layer } from "effect";
+
+export interface DiscordRequest {
+  readonly method: string;
+  readonly path: string;
+  readonly body: Record<string, unknown>;
+}
+
+const CHANNEL_ID = "300000000000000001";
+
+const readBody = async (request: IncomingMessage) => {
+  const chunks: Buffer[] = [];
+  for await (const chunk of request) chunks.push(chunk);
+  const text = Buffer.concat(chunks).toString("utf8");
+  return text.startsWith("{") ? JSON.parse(text) : { raw: text };
+};
+
+const answer = (method: string, path: string): unknown => {
+  if (path.endsWith("/emojis")) return { items: [] };
+  if (path.endsWith("/commands")) return [];
+  if (method === "POST" && /\/channels\/\d+\/webhooks$/.test(path))
+    return { id: "400000000000000001", token: "token" };
+  return { id: "500000000000000001", channel_id: CHANNEL_ID };
+};
+
+export class FakeDiscord extends Context.Service<
+  FakeDiscord,
+  {
+    readonly url: string;
+    readonly requests: Array<DiscordRequest>;
+    readonly failures: Map<RegExp, { readonly status: number; readonly code: number }>;
+  }
+>()("@would-you/interactions/test/FakeDiscord") {
+  static readonly layer = Layer.effect(
+    FakeDiscord,
+    Effect.gen(function* () {
+      const requests: Array<DiscordRequest> = [];
+      const failures = new Map<RegExp, { status: number; code: number }>();
+      const server = createServer(async (request, response) => {
+        const method = request.method ?? "GET";
+        const path = (request.url ?? "").replace(/\?.*$/, "");
+        requests.push({ method, path, body: await readBody(request) });
+        const failure = [...failures].find(([pattern]) => pattern.test(`${method} ${path}`))?.[1];
+        response.writeHead(failure?.status ?? 200, { "content-type": "application/json" });
+        response.end(
+          JSON.stringify(
+            failure === undefined ? answer(method, path) : { code: failure.code, message: "No" },
+          ),
+        );
+      });
+      yield* Effect.acquireRelease(
+        Effect.promise(() => new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))),
+        () =>
+          Effect.promise(() => {
+            server.closeAllConnections();
+            return new Promise<void>((resolve) => server.close(() => resolve()));
+          }),
+      );
+      const address = server.address();
+      const port = typeof address === "object" && address !== null ? address.port : 0;
+      return FakeDiscord.of({ url: `http://127.0.0.1:${port}/api`, requests, failures });
+    }),
+  );
+}

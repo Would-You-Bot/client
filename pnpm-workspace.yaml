@@ -1,0 +1,24 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+catalog:
+  "@effect/platform-node": ^4.2.3
+  "@effect/sql-pg": ^4.2.3
+  "@effect/vitest": ^4.2.3
+  "@types/node": ^24.0.0
+  "@webhook-sdk/core": ^0.2.0
+  "@discordjs/core": ^2.8.0
+  "@discordjs/rest": ^2.6.3
+  "@discordjs/ws": ^2.0.4
+  discord-api-types: ^0.38.65
+  drizzle-orm: 1.0.0-rc.6
+  effect: ^4.2.3
+  tsdown: ^0.23.13
+  typescript: ^7.1.2
+  vitest: ^5.1.2
+
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - esbuild
+  - turbo

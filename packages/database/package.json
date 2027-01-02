@@ -1,0 +1,33 @@
+{
+  "name": "@would-you/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "node --env-file-if-exists=../../.env scripts/migrate.ts",
+    "studio": "node --env-file-if-exists=../../.env node_modules/drizzle-kit/bin.cjs studio",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "@effect/sql-pg": "catalog:",
+    "@would-you/domain": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "@would-you/tsconfig": "workspace:*",
+    "drizzle-kit": "1.0.0-rc.6",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

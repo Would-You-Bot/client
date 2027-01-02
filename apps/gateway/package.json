@@ -1,0 +1,31 @@
+{
+  "name": "@would-you/gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node --enable-source-maps dist/main.mjs",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@discordjs/core": "catalog:",
+    "@discordjs/rest": "catalog:",
+    "@discordjs/ws": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@webhook-sdk/core": "catalog:",
+    "@would-you/events": "workspace:*",
+    "discord-api-types": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "@would-you/tsconfig": "workspace:*",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
