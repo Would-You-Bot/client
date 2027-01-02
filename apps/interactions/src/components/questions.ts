@@ -42,6 +42,7 @@ export const questionButtons: ReadonlyArray<ComponentHandler> = [
   replay("neverhaveiever"),
   replay("wwyd"),
   replay("topic"),
+  replay("mostlikelyto"),
   replay("truth"),
   replay("dare"),
   replay("random"),

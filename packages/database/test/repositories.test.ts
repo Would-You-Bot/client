@@ -10,6 +10,7 @@ import {
   GuildQuestions,
   Guilds,
   HigherLowerGames,
+  MemberVotes,
   QuestionMessages,
   Questions,
   RepositoriesLive,
@@ -20,6 +21,7 @@ import {
 import {
   higherLowerRounds,
   higherLowerStats,
+  memberVoteEntries,
   questionStats,
   votes as votesTable,
 } from "../src/schema/index.ts";
@@ -212,6 +214,59 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
         assert.deepStrictEqual(yield* votes.voters("new", "one", page), [
           { userId: "voter", votePrivacy: false },
         ]);
+      }),
+    );
+
+    it.effect("makes the people of old member votes anonymous and keeps how the votes are spread", () =>
+      Effect.gen(function* () {
+        const db = yield* Database;
+        const memberVotes = yield* MemberVotes;
+        const ballots = [
+          ["a", "anna"],
+          ["b", "anna"],
+          ["anna", "anna"],
+          ["c", "ben"],
+        ] as const;
+        for (const id of ["old-members", "new-members"]) {
+          yield* (yield* Votes).create({
+            id,
+            guildId: null,
+            channelId: "1",
+            type: "mostlikelyto",
+            question: "?",
+          });
+          for (const [userId, targetId] of ballots) yield* memberVotes.cast({ voteId: id, userId, targetId });
+        }
+        yield* db
+          .update(votesTable)
+          .set({ createdAt: sql`now() - interval '2 years'` })
+          .where(eq(votesTable.id, "old-members"));
+        const { forgetBefore } = yield* VoterPrivacy;
+        const yearAgo = new Date(Date.now() - 365 * 86_400_000);
+        assert.strictEqual(yield* forgetBefore(yearAgo), 8);
+        assert.strictEqual(yield* forgetBefore(yearAgo), 0);
+
+        const kept = yield* db
+          .select()
+          .from(memberVoteEntries)
+          .where(eq(memberVoteEntries.voteId, "old-members"));
+        for (const { targetId, userId } of kept) {
+          assert.match(userId, /^anonymous:/);
+          assert.match(targetId, /^anonymous:/);
+          assert.notStrictEqual(userId, targetId);
+        }
+        const old = yield* memberVotes.standings("old-members", 10);
+        assert.deepStrictEqual(
+          old.leaders.map(({ rank, votePrivacy, votes }) => [rank, votes, votePrivacy]),
+          [
+            [1, 3, true],
+            [2, 1, true],
+          ],
+        );
+        assert.deepStrictEqual(yield* memberVotes.standings("new-members", 1), {
+          total: 4,
+          leaders: [{ targetId: "anna", votePrivacy: false, votes: 3, rank: 1 }],
+        });
       }),
     );
 

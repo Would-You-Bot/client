@@ -50,7 +50,7 @@
     "turnOff": "Ausschalten",
     "on": "Ein",
     "off": "Aus",
-    "desc": "Wenn du den Privatsphäre-Modus einschaltest, wird dein Benutzername nicht mehr in den Abstimmungsergebnissen angezeigt! Deine Stimmen sind dann völlig anonym."
+    "desc": "Wenn du den Privatsphäre-Modus einschaltest, wird dein Benutzername nicht mehr in den Abstimmungsergebnissen angezeigt! Deine Stimmen sind dann völlig anonym. Bei „Wer würde am ehesten“ kann dann auch niemand für dich stimmen."
   },
   "Leaderboard": {
     "none": "Es wurden keine Daten für die Bestenliste gefunden.",
@@ -101,6 +101,7 @@
         "descWYR": "Würdest du lieber",
         "descNHIE": "Ich habe noch nie",
         "descWWYD": "Was würdest du tun, wenn",
+        "descMLT": "Wer würde am ehesten",
         "footerDisable": "Dieser Button wird in 30 Sekunden deaktiviert.",
         "success": "\"{type}\" wurde erfolgreich am Anfang des Textes hinzugefügt!"
       },
@@ -121,12 +122,14 @@
         "descCatDARE": "**Kategorie**: Pflicht",
         "descCatWWYD": "**Kategorie**: Was würdest du tun",
         "descCatTOPIC": "**Kategorie**: Thema",
+        "descCatMLT": "**Kategorie**: Wer würde am ehesten",
         "catNHIE": "Ich habe noch nie",
         "catWYR": "Würdest du lieber",
         "catTRUTH": "Wahrheit",
         "catDARE": "Pflicht",
         "catWWYD": "Was würdest du tun",
         "catTOPIC": "Thema",
+        "catMLT": "Wer würde am ehesten",
         "all": "Alle Kategorien",
         "selectPlaceholder": "Wähle eine Kategorie",
         "page": "Seite {current} / {total}",
@@ -169,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## Was ist Would You? \n\n **Would You** ist ein Bot, mit dem du und deine Freunde auf Discord Spiele spielen, Spaß haben und euch besser kennenlernen könnt. \n## Die wichtigsten Spielmodi \n Zu den Spielmodi von <:roundyou:1009964111045607525> **Would You** gehören </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> und natürlich </truth:{truth}> oder </dare:{dare}>! \n## Bot einrichten \n Mit den **/settings**-Befehlen kannst du die **Cooldowns** der Buttons ändern und die **Frage des Tages** oder die **Willkommensnachrichten** ein- und ausschalten. \n## Privatsphäre \n Wenn du nicht in Bestenlisten oder Abstimmungen auftauchen möchtest, kannst du deine Datenschutzeinstellungen mit </privacy:{privacy}> anpassen. Welche Daten wir speichern, erfährst du in unserer [**Datenschutzerklärung**](https://wouldyoubot.gg/privacy)"
+      "description": "## Was ist Would You? \n\n **Would You** ist ein Bot, mit dem du und deine Freunde auf Discord Spiele spielen, Spaß haben und euch besser kennenlernen könnt. \n## Die wichtigsten Spielmodi \n Zu den Spielmodi von <:roundyou:1009964111045607525> **Would You** gehören </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}> und natürlich </truth:{truth}> oder </dare:{dare}>! \n## Bot einrichten \n Mit den **/settings**-Befehlen kannst du die **Cooldowns** der Buttons ändern und die **Frage des Tages** oder die **Willkommensnachrichten** ein- und ausschalten. \n## Privatsphäre \n Wenn du nicht in Bestenlisten oder Abstimmungen auftauchen möchtest, kannst du deine Datenschutzeinstellungen mit </privacy:{privacy}> anpassen. Welche Daten wir speichern, erfährst du in unserer [**Datenschutzerklärung**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Would You Support",
@@ -251,8 +254,8 @@
         "sections": {
           "1": {
             "label": "Fragen",
-            "hint": "Sieben Befehle zur Auswahl",
-            "text": "</wouldyourather:{wouldyourather}> Wähle eine von zwei Möglichkeiten\n</neverhaveiever:{neverhaveiever}> Sag, ob du es schon getan hast\n</whatwouldyoudo:{whatwouldyoudo}> Sag, was du tun würdest\n</truth:{truth}>, </dare:{dare}> oder </random:{random}> Wahrheit oder Pflicht\n</topic:{topic}> Starte ein Gespräch"
+            "hint": "Acht Befehle zur Auswahl",
+            "text": "</wouldyourather:{wouldyourather}> Wähle eine von zwei Möglichkeiten\n</neverhaveiever:{neverhaveiever}> Sag, ob du es schon getan hast\n</whatwouldyoudo:{whatwouldyoudo}> Sag, was du tun würdest\n</truth:{truth}>, </dare:{dare}> oder </random:{random}> Wahrheit oder Pflicht\n</mostlikelyto:{mostlikelyto}> Stimme ab, zu wem es am besten passt\n</topic:{topic}> Starte ein Gespräch"
           },
           "2": {
             "label": "Höher oder niedriger",
@@ -676,6 +679,13 @@
     }
   },
   "Voting": {
+    "Member": {
+      "placeholder": "Wer ist es?",
+      "youVoted": "Du hast für {user} gestimmt. Du kannst dich noch umentscheiden.",
+      "unavailable": "Du kannst nur für Leute stimmen, die diesen Kanal sehen können, und nicht für Bots.",
+      "private": "Für diese Person kannst du wegen ihrer Privatsphäre-Einstellungen nicht stimmen. Wähle jemand anderen!",
+      "others": "Alle anderen"
+    },
     "Yes": "Ja",
     "No": "Nein",
     "Vote": "Stimme: ",

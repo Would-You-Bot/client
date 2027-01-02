@@ -13,8 +13,9 @@ const questionCommand = (
   game: QuestionGameId,
   description: string,
   localizations: LocalizationMap,
+  needsOthers = false,
 ): Command => ({
-  data: commandData(name, description, { localizations, everywhere: true }),
+  data: commandData(name, description, { localizations, everywhere: true, needsOthers }),
   access: "anyone",
   cooldown: true,
   run: Effect.fn(`commands.${name}`)(function* (context) {
@@ -74,4 +75,16 @@ export const questionCommands: ReadonlyArray<Command> = [
     fr: "Te donne un sujet de discussion au hasard",
     it: "Ti dà un argomento casuale su cui parlare",
   }),
+  questionCommand(
+    "mostlikelyto",
+    "mostlikelyto",
+    "Gives you a 'Most Likely To' question to vote on",
+    {
+      de: "Gibt dir eine „Wer würde am ehesten“-Frage zum Abstimmen",
+      "es-ES": "Te da una pregunta de Quién es más probable para votar",
+      fr: "Te donne une question Qui est le plus susceptible avec un vote",
+      it: "Ti dà una domanda di Chi è più probabile da votare",
+    },
+    true,
+  ),
 ];

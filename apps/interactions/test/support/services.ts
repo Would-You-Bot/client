@@ -72,7 +72,9 @@ const SeedLive = Layer.effectDiscard(
   Effect.gen(function* () {
     const questions = yield* Questions;
     yield* questions.seed(
-      (["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic"] as const).map(question),
+      (["wouldyourather", "neverhaveiever", "truth", "dare", "wwyd", "topic", "mostlikelyto"] as const).map(
+        question,
+      ),
     );
   }),
 );

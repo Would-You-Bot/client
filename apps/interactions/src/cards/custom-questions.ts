@@ -14,6 +14,7 @@ const CATEGORIES = [
   { type: "truth", key: "TRUTH" },
   { type: "dare", key: "DARE" },
   { type: "topic", key: "TOPIC" },
+  { type: "mostlikelyto", key: "MLT" },
 ] as const satisfies ReadonlyArray<{ type: QuestionType; key: string }>;
 
 const PAGE_SIZE = 5;
@@ -99,7 +100,9 @@ const typeLabel = (t: Translator, type: QuestionType): string =>
       ? "wyCustom.success.embedAdd.descWYR"
       : type === "wwyd"
         ? "wyCustom.success.embedAdd.descWWYD"
-        : "wyCustom.success.embedAdd.descNHIE",
+        : type === "mostlikelyto"
+          ? "wyCustom.success.embedAdd.descMLT"
+          : "wyCustom.success.embedAdd.descNHIE",
   );
 
 type AddedState = "added" | "suggested" | "reworded" | "kept";

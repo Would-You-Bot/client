@@ -50,7 +50,7 @@
     "turnOff": "Turn Off",
     "on": "On",
     "off": "Off",
-    "desc": "Enabling privacy will remove your username from being displayed on vote results! Your votes will be completely anonymous if this is enabled."
+    "desc": "Enabling privacy will remove your username from being displayed on vote results! Your votes will be completely anonymous if this is enabled. Nobody can vote for you in Most Likely To either."
   },
   "Leaderboard": {
     "none": "No leaderboard information could be found.",
@@ -101,6 +101,7 @@
         "descWYR": "Would You Rather",
         "descNHIE": "Never Have I Ever",
         "descWWYD": "What Would You Do",
+        "descMLT": "Who's most likely to",
         "footerDisable": "This button will be disabled in 30 seconds.",
         "success": "Successfully added \"{type}\" to the beginning of the text!"
       },
@@ -121,12 +122,14 @@
         "descCatDARE": "**Category**: Dare",
         "descCatWWYD": "**Category**: What Would You Do",
         "descCatTOPIC": "**Category**: Topic",
+        "descCatMLT": "**Category**: Most Likely To",
         "catNHIE": "Never Have I Ever",
         "catWYR": "Would You Rather",
         "catTRUTH": "Truth",
         "catDARE": "Dare",
         "catWWYD": "What Would You Do",
         "catTOPIC": "Topic",
+        "catMLT": "Most Likely To",
         "all": "All Categories",
         "selectPlaceholder": "Select a category",
         "page": "Page {current} / {total}",
@@ -169,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## What is Would You? \n\n **Would You** is a bot that allows you to play games with your friends on Discord while having fun and getting to know each other. \n## Main Game Modes \n The game modes of  <:roundyou:1009964111045607525> **Would You** include </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> and last but not least there is </truth:{truth}> or </dare:{dare}>! \n## Configure the bot \n You can use the **/settings** commands to modify button **cooldowns**, enable and disable the **question of the day** feature or the **welcomer**. \n## Privacy \n If you don't want to show up on leaderboards or votes, you can adjust your privacy settings using </privacy:{privacy}>. To find out what data we store visit our [**Privacy Policy**](https://wouldyoubot.gg/privacy)"
+      "description": "## What is Would You? \n\n **Would You** is a bot that allows you to play games with your friends on Discord while having fun and getting to know each other. \n## Main Game Modes \n The game modes of  <:roundyou:1009964111045607525> **Would You** include </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}> and last but not least there is </truth:{truth}> or </dare:{dare}>! \n## Configure the bot \n You can use the **/settings** commands to modify button **cooldowns**, enable and disable the **question of the day** feature or the **welcomer**. \n## Privacy \n If you don't want to show up on leaderboards or votes, you can adjust your privacy settings using </privacy:{privacy}>. To find out what data we store visit our [**Privacy Policy**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Would You Support",
@@ -251,8 +254,8 @@
         "sections": {
           "1": {
             "label": "Questions",
-            "hint": "Seven commands to choose from",
-            "text": "</wouldyourather:{wouldyourather}> Pick one of two options\n</neverhaveiever:{neverhaveiever}> Say if you've done it\n</whatwouldyoudo:{whatwouldyoudo}> Say what you'd do\n</truth:{truth}>, </dare:{dare}> or </random:{random}> Truth or dare\n</topic:{topic}> Start a conversation"
+            "hint": "Eight commands to choose from",
+            "text": "</wouldyourather:{wouldyourather}> Pick one of two options\n</neverhaveiever:{neverhaveiever}> Say if you've done it\n</whatwouldyoudo:{whatwouldyoudo}> Say what you'd do\n</truth:{truth}>, </dare:{dare}> or </random:{random}> Truth or dare\n</mostlikelyto:{mostlikelyto}> Vote for who fits best\n</topic:{topic}> Start a conversation"
           },
           "2": {
             "label": "Higher or Lower",
@@ -676,6 +679,13 @@
     }
   },
   "Voting": {
+    "Member": {
+      "placeholder": "Who is it?",
+      "youVoted": "You voted for {user}. You can still change your mind.",
+      "unavailable": "You can only vote for people who can see this channel, and not for bots.",
+      "private": "You can't vote for this person because of their privacy settings. Pick someone else!",
+      "others": "Everyone else"
+    },
     "Yes": "Yes",
     "No": "No",
     "Vote": "Vote: ",

@@ -20,6 +20,7 @@ const ImportFile = Schema.Struct({
   dare: entries,
   wwyd: entries,
   topic: entries,
+  mostlikelyto: entries,
 });
 
 const decode = Schema.decodeUnknownOption(ImportFile);

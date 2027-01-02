@@ -50,7 +50,7 @@
     "turnOff": "Desactivar",
     "on": "Activado",
     "off": "Desactivado",
-    "desc": "Si activas la privacidad, tu nombre de usuario no aparecerá en los resultados de las votaciones. Tus votos serán completamente anónimos."
+    "desc": "Si activas la privacidad, tu nombre de usuario no aparecerá en los resultados de las votaciones. Tus votos serán completamente anónimos. Tampoco podrán votar por ti en Quién es más probable."
   },
   "Leaderboard": {
     "none": "No se encontró información de la clasificación.",
@@ -101,6 +101,7 @@
         "descWYR": "¿Preferirías",
         "descNHIE": "Nunca he",
         "descWWYD": "¿Qué harías",
+        "descMLT": "¿Quién es más probable que",
         "footerDisable": "Este botón se desactivará en 30 segundos.",
         "success": "¡Se ha añadido \"{type}\" al principio del texto!"
       },
@@ -121,12 +122,14 @@
         "descCatDARE": "**Categoría**: Reto",
         "descCatWWYD": "**Categoría**: Qué harías",
         "descCatTOPIC": "**Categoría**: Tema",
+        "descCatMLT": "**Categoría**: Quién es más probable",
         "catNHIE": "Yo nunca",
         "catWYR": "Qué prefieres",
         "catTRUTH": "Verdad",
         "catDARE": "Reto",
         "catWWYD": "Qué harías",
         "catTOPIC": "Tema",
+        "catMLT": "Quién es más probable",
         "all": "Todas las categorías",
         "selectPlaceholder": "Selecciona una categoría",
         "page": "Página {current} / {total}",
@@ -169,7 +172,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot para jugar con tus amigos en Discord, pasarlo bien y conocer mejor a los demás. \n## Modos de juego principales \n Los modos de juego de <:roundyou:1009964111045607525> **Would You** son </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> y, por último, </truth:{truth}> o </dare:{dare}>. \n## Configura el bot \n Puedes usar los comandos **/settings** para cambiar los **tiempos de espera** de los botones y activar o desactivar la **pregunta del día** o los **mensajes de bienvenida**. \n## Privacidad \n Si no quieres aparecer en las clasificaciones ni en las votaciones, puedes cambiar tus ajustes de privacidad con </privacy:{privacy}>. Para saber qué datos guardamos, consulta nuestra [**política de privacidad**](https://wouldyoubot.gg/privacy)"
+      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot para jugar con tus amigos en Discord, pasarlo bien y conocer mejor a los demás. \n## Modos de juego principales \n Los modos de juego de <:roundyou:1009964111045607525> **Would You** son </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </mostlikelyto:{mostlikelyto}>, </higherlower:{higherlower}> y, por último, </truth:{truth}> o </dare:{dare}>. \n## Configura el bot \n Puedes usar los comandos **/settings** para cambiar los **tiempos de espera** de los botones y activar o desactivar la **pregunta del día** o los **mensajes de bienvenida**. \n## Privacidad \n Si no quieres aparecer en las clasificaciones ni en las votaciones, puedes cambiar tus ajustes de privacidad con </privacy:{privacy}>. Para saber qué datos guardamos, consulta nuestra [**política de privacidad**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Soporte de Would You",
@@ -251,8 +254,8 @@
         "sections": {
           "1": {
             "label": "Preguntas",
-            "hint": "Siete comandos para elegir",
-            "text": "</wouldyourather:{wouldyourather}> Elige una de dos opciones\n</neverhaveiever:{neverhaveiever}> Di si lo has hecho\n</whatwouldyoudo:{whatwouldyoudo}> Di qué harías\n</truth:{truth}>, </dare:{dare}> o </random:{random}> Verdad o reto\n</topic:{topic}> Empieza una conversación"
+            "hint": "Ocho comandos para elegir",
+            "text": "</wouldyourather:{wouldyourather}> Elige una de dos opciones\n</neverhaveiever:{neverhaveiever}> Di si lo has hecho\n</whatwouldyoudo:{whatwouldyoudo}> Di qué harías\n</truth:{truth}>, </dare:{dare}> o </random:{random}> Verdad o reto\n</mostlikelyto:{mostlikelyto}> Vota por quien mejor encaje\n</topic:{topic}> Empieza una conversación"
           },
           "2": {
             "label": "Mayor o menor",
@@ -676,6 +679,13 @@
     }
   },
   "Voting": {
+    "Member": {
+      "placeholder": "¿Quién es?",
+      "youVoted": "Has votado por {user}. Todavía puedes cambiar de opinión.",
+      "unavailable": "Solo puedes votar por personas que puedan ver este canal, y no por bots.",
+      "private": "No puedes votar por esta persona debido a sus ajustes de privacidad. ¡Elige a alguien más!",
+      "others": "Los demás"
+    },
     "Yes": "Sí",
     "No": "No",
     "Vote": "Voto: ",

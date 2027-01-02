@@ -17,6 +17,7 @@ export const GUIDE_COMMANDS = [
   "higherlower",
   "language",
   "leaderboard",
+  "mostlikelyto",
   "neverhaveiever",
   "placeholders",
   "random",
