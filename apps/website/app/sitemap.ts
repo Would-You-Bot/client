@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { MOBILE_APPS } from "@/constants/apps";
+import { appPath } from "@/utils/app-paths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -103,5 +105,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...MOBILE_APPS.map(({ slug }) => ({
+      url: `https://wouldyoubot.gg${appPath(slug)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 1,
+    })),
   ];
 }

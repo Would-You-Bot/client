@@ -1,4 +1,6 @@
+import { MOBILE_APPS } from "@/constants/apps";
 import type { FooterColumn } from "@/types/navigation";
+import { appPath } from "@/utils/app-paths";
 
 export const FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
   {
@@ -9,6 +11,10 @@ export const FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
       { name: "Team", href: "/team" },
       { name: "Reddit", href: "/reddit", newTab: true },
     ],
+  },
+  {
+    title: "Apps",
+    links: MOBILE_APPS.map(({ name, slug }) => ({ name, href: appPath(slug) })),
   },
   {
     title: "Links",

@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer className="mt-24 border-t sm:mt-32">
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-full flex flex-col items-start gap-4 lg:col-span-1">
             <div className="flex items-center gap-2.5">
               <Image src="/Logo.svg" alt="Logo" className="rounded-full" width="28" height="28" />
