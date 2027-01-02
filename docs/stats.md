@@ -14,6 +14,7 @@ SELECT * FROM higher_lower_stats WHERE answered >= 20 ORDER BY correct_rate LIMI
 
 - `question_messages` has one row per sent question, with its language and place: `server`, `personal` (the bot is only installed by the user), `dm`, `group`, `daily` or `welcome`. Discord does not tell bots who saw a message, so "sent" is the closest number to views.
 - A person counts once per question, with their latest vote, no matter how often they got the question.
+- Votes from before January 2, 2027 were matched to their questions by reading the old messages in Discord (`pnpm --filter @would-you/migrate import-questions`, which continues where it stopped). Those rows are `imported`: their votes count, but not as sent. Messages that were deleted or that the bot cannot see are missing, and so are direct messages. `question_imports` has the result for each channel.
 - Questions of a server itself (`custom`) are not part of `question_stats`.
 - Reactions of classic questions and daily messages are read once, a day after sending, without the bot's own.
 - Item ids are the ids in `packages/content/data/higher-lower.json`.

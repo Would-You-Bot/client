@@ -21,6 +21,7 @@ export const questionMessages = snakeCase.table(
     id: text().primaryKey(),
     questionId: text().notNull(),
     custom: boolean().notNull(),
+    imported: boolean().notNull().default(false),
     type: text({ enum: QUESTION_TYPES }).notNull(),
     language: text({ enum: LANGUAGES }).notNull(),
     place: text({ enum: QUESTION_PLACES }).notNull(),
@@ -43,6 +44,14 @@ export const questionMessages = snakeCase.table(
     check("question_messages_place_check", isOneOf(table.place, QUESTION_PLACES)),
   ],
 );
+
+export const questionImports = snakeCase.table("question_imports", {
+  channelId: text().primaryKey(),
+  status: integer().notNull(),
+  found: integer().notNull(),
+  missing: integer().notNull(),
+  checkedAt: instant().notNull().defaultNow(),
+});
 
 export const higherLowerRounds = snakeCase.table(
   "higher_lower_rounds",
@@ -92,8 +101,8 @@ export const questionStats = snakeCase
       GROUP BY question_id
     )
     SELECT question.id AS question_id, question.type, question.question,
-      count(*)::int AS sent,
-      (count(*) FILTER (WHERE message.sent_at > now() - interval '30 days'))::int AS sent_last_30_days,
+      (count(*) FILTER (WHERE NOT message.imported))::int AS sent,
+      (count(*) FILTER (WHERE NOT message.imported AND message.sent_at > now() - interval '30 days'))::int AS sent_last_30_days,
       count(DISTINCT message.guild_id)::int AS servers,
       coalesce(max(ballots.one), 0)::int AS votes_one,
       coalesce(max(ballots.two), 0)::int AS votes_two,

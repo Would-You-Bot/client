@@ -1,0 +1,12 @@
+export const REQUEST_SPACING_MS = 200;
+export const CHANNEL_CONCURRENCY = 3;
+export const PAGE_SIZE = 100;
+export const PAGE_MARGIN_MS = 30_000;
+export const MAX_RATE_LIMITS = 5;
+export const RATE_LIMIT_PAUSE_MS = 60_000;
+export const REQUEST_TIMEOUT = "45 seconds";
+export const REQUEST_ATTEMPTS = 3;
+export const PROGRESS_EVERY = 250;
+export const DISCORD_EPOCH_MS = 1_420_070_400_000n;
+export const INSERT_SIZE = 500;
+export const LOST_CHANNEL_STATUSES: ReadonlySet<number> = new Set([403, 404]);

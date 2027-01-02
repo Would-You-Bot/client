@@ -63,5 +63,6 @@ services:
     env_file: .env
     environment:
       DATABASE_MAX_CONNECTIONS: "5"
+      DISCORD_API_URL: http://nirn-proxy:8080/api
     command: ["sleep", "infinity"]
     profiles: [migrate]

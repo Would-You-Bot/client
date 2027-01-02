@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "import-questions": "node --env-file-if-exists=../../.env src/import-questions.ts",
     "seed": "node --env-file-if-exists=../../.env src/seed.ts",
     "test": "vitest run",
     "check-types": "tsc --noEmit"
