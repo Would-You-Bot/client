@@ -43,7 +43,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
 
       yield* handle(event("guild.joined", { guild: server, shardId: 1, shardGuildCount: 19_234 }));
       const joined = requests.find(({ path }) => path.includes("/600000000000000002/"));
-      assert.match(String(joined?.body.content), /Joined 238428824 @everyone .*I'm now in 37,234 guilds\.$/);
+      assert.match(String(joined?.body.content), /Joined 238428824 @everyone .*I'm now in 37234 guilds\.$/);
       assert.deepStrictEqual(joined?.body.allowed_mentions, { parse: [] });
       assert.include(
         textOf(requests.find(({ path }) => path.includes("/600000000000000001/"))?.body),
@@ -55,7 +55,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
       yield* handle(event("guild.left", { guild: server, shardId: 1, shardGuildCount: 19_233 }));
       assert.match(
         String(requests.at(-1)?.body.content ?? requests.at(-2)?.body.content),
-        /Left .*37,233 guilds\.$/,
+        /Left .*37233 guilds\.$/,
       );
       assert.isFalse((yield* guilds.find(server.id))?.dailyEnabled);
       assert.isNull(yield* webhooks.find("1"));

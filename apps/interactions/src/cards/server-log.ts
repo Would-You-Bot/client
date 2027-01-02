@@ -51,7 +51,7 @@ export const publicServerLog = (
   const verb = change === "joined" ? "Joined" : "Left";
   const name = [server.name, badgeOf(server)].filter((part) => part !== "").join(" ");
   return {
-    content: `${TEXT_EMOJIS[change]} ${verb} ${name}. I'm now in ${serverCount.toLocaleString("en-US")} guilds.`,
+    content: `${TEXT_EMOJIS[change]} ${verb} ${name}. I'm now in ${serverCount} guilds.`,
     username: webhookName(server.name),
     ...(icon === undefined ? {} : { avatar_url: `${icon}?size=1024` }),
     allowed_mentions: { parse: [] },
