@@ -34,7 +34,7 @@ pnpm commands:register
 pnpm dev
 ```
 
-Fill in the first four values of `.env` before registering the commands. `GATEWAY_FORWARD_SECRET` is `whsec_` followed by 32 random bytes in base64: `echo "whsec_$(openssl rand -base64 32)"`.
+Fill in the first four values of `.env` before registering the commands. `pnpm commands:register` is only needed once, it also copies the emojis to your test bot. After that the bot updates its commands when it starts. `GATEWAY_FORWARD_SECRET` is `whsec_` followed by 32 random bytes in base64: `echo "whsec_$(openssl rand -base64 32)"`.
 
 Without QStash keys, daily messages use an in-memory queue.
 

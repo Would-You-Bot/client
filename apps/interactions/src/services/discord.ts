@@ -6,6 +6,7 @@ import {
   type APIInteractionResponse,
   type APIMessage,
   MessageFlags,
+  type RESTPostAPIChatInputApplicationCommandsJSONBody,
   Routes,
 } from "discord-api-types/v10";
 import { Context, Effect, Layer, Redacted, Schedule } from "effect";
@@ -21,6 +22,9 @@ export class Discord extends Context.Service<
   {
     readonly call: <A>(operation: string, run: (api: API) => Promise<A>) => Effect.Effect<A, DiscordError>;
     readonly commands: Effect.Effect<ReadonlyArray<APIApplicationCommand>, DiscordError>;
+    readonly registerCommands: (
+      commands: ReadonlyArray<RESTPostAPIChatInputApplicationCommandsJSONBody>,
+    ) => Effect.Effect<ReadonlyArray<APIApplicationCommand>, DiscordError>;
     readonly localize: <A>(payload: A) => A;
     readonly respond: (
       interaction: InteractionRef,
@@ -114,6 +118,10 @@ export class Discord extends Context.Service<
       return Discord.of({
         call,
         commands: commands.pipe(Effect.tapError(() => forgetCommands)),
+        registerCommands: (wanted) =>
+          call("registerCommands", (client) =>
+            client.applicationCommands.bulkOverwriteGlobalCommands(applicationId, [...wanted]),
+          ).pipe(Effect.tap(() => forgetCommands)),
         localize,
         respond: ({ id, token: interactionToken }, response) =>
           call("respond", () =>
