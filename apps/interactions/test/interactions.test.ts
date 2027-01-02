@@ -37,7 +37,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
       assert.isUndefined(card.embeds);
       assert.match(
         textOf(card),
-        /## Would You Rather.*"accessory":\{"type":11.*voting_.*Requested by player • Type: WYR/,
+        /## Would You Rather.*"accessory":\{"type":11.*voting_.*Requested by player • Type: Would You Rather/,
       );
 
       yield* pick("classic");

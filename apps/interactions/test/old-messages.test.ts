@@ -92,7 +92,7 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("old m
       yield* Effect.sleep("400 millis");
       assert.notInclude(textOf(replay), "went wrong");
       const fresh = [bodyOf(replay), ...discord.requests.slice(-3).map(({ body }) => body)];
-      assert.include(textOf(fresh), "Type: WYR");
+      assert.include(textOf(fresh), "Type: Would You Rather");
     }),
   );
 

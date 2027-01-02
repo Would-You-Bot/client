@@ -4,6 +4,7 @@ import { type APIUser, ButtonStyle } from "discord-api-types/v10";
 import { Effect, Random } from "effect";
 import {
   CLASSIC_REACTIONS,
+  GAME_TITLES,
   QUESTION_GAMES,
   QUESTION_TITLES,
   type QuestionGameId,
@@ -78,7 +79,7 @@ class QuestionCard extends GameCard {
       description: question.formatted,
       card: { title: QUESTION_TITLES[question.type], thumbnail: avatarUrl(user) },
       footer: {
-        text: `Requested by ${user.username} | Type: ${QUESTION_GAMES[game].label} | ID: ${question.id}`,
+        text: `Requested by ${user.username} | Type: ${GAME_TITLES[game]} | ID: ${question.id}`,
         icon: avatarUrl(user),
       },
       rows,

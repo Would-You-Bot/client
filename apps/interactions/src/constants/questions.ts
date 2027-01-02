@@ -3,19 +3,18 @@ import type { QuestionType } from "@would-you/domain";
 export type QuestionGameId = QuestionType | "random";
 
 interface QuestionGame {
-  readonly label: string;
   readonly replayId: string;
   readonly style: "vote" | "replay" | "truthOrDare";
 }
 
 export const QUESTION_GAMES: Readonly<Record<QuestionGameId, QuestionGame>> = {
-  wouldyourather: { label: "WYR", replayId: "wouldyourather", style: "vote" },
-  neverhaveiever: { label: "NEVERHAVEIEVER", replayId: "neverhaveiever", style: "vote" },
-  wwyd: { label: "WWYD", replayId: "wwyd", style: "replay" },
-  topic: { label: "TOPIC", replayId: "topic", style: "replay" },
-  truth: { label: "TRUTH", replayId: "truth", style: "truthOrDare" },
-  dare: { label: "DARE", replayId: "dare", style: "truthOrDare" },
-  random: { label: "RANDOM", replayId: "random", style: "truthOrDare" },
+  wouldyourather: { replayId: "wouldyourather", style: "vote" },
+  neverhaveiever: { replayId: "neverhaveiever", style: "vote" },
+  wwyd: { replayId: "wwyd", style: "replay" },
+  topic: { replayId: "topic", style: "replay" },
+  truth: { replayId: "truth", style: "truthOrDare" },
+  dare: { replayId: "dare", style: "truthOrDare" },
+  random: { replayId: "random", style: "truthOrDare" },
 };
 
 export const QUESTION_TYPE_CHOICES = [
@@ -30,6 +29,8 @@ export const QUESTION_TYPE_CHOICES = [
 export const QUESTION_TITLES = Object.fromEntries(
   QUESTION_TYPE_CHOICES.map(({ name, value }) => [value, name]),
 ) as Readonly<Record<QuestionType, string>>;
+
+export const GAME_TITLES: Readonly<Record<QuestionGameId, string>> = { ...QUESTION_TITLES, random: "Random" };
 
 export const CLASSIC_REACTIONS: Readonly<Partial<Record<QuestionType, ReadonlyArray<string>>>> = {
   wouldyourather: ["🅰️", "🇧"],
