@@ -32,6 +32,5 @@ export const SchedulerLive = Layer.effectDiscard(
     }
     yield* every("7 * * * *", cleanUp);
     yield* every("3 * * * *", directories.postServerCount);
-    yield* every("11,41 * * * *", directories.publishFeaturedServers);
   }),
 );

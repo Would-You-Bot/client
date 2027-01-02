@@ -1,4 +1,4 @@
-'use server'
+"use server";
 
 export async function BlogListSkeleton() {
   return (
@@ -7,12 +7,9 @@ export async function BlogListSkeleton() {
       <ListItemSkeleton />
       <ListItemSkeleton />
     </>
-  )
+  );
 }
 
-/**
- * @private
- */
 function ListItemSkeleton() {
   return (
     <div className="w-full animate-pulse rounded-lg bg-foreground/10 dark:bg-foreground/5 p-4">
@@ -27,5 +24,5 @@ function ListItemSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }

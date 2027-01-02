@@ -1,2 +1,2 @@
-export { discordOAuthClient } from './DiscordOAuthClient'
-export { getIdToken } from './helpers'
+export { discordOAuthClient } from "./discord-oauth-client";
+export { getIdToken } from "./helpers";

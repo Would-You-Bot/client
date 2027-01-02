@@ -1,10 +1,10 @@
-'use client'
+"use client";
 
-import { useCookiePreferences } from '@/helpers/hooks/useCookies'
-import Script from 'next/script'
+import Script from "next/script";
+import { useCookiePreferences } from "@/helpers/hooks/useCookies";
 
 export function AnalyticsScript() {
-  const { hasAnalytics } = useCookiePreferences()
+  const { hasAnalytics } = useCookiePreferences();
 
   if (hasAnalytics()) {
     return (
@@ -14,7 +14,7 @@ export function AnalyticsScript() {
           data-site-id="1"
           src="https://rybbit.rivo.gg/api/script.js"
           crossOrigin="anonymous"
-					strategy="afterInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://cdn.databuddy.cc/databuddy.js"
@@ -26,8 +26,8 @@ export function AnalyticsScript() {
           defer
         />
       </>
-    )
+    );
   } else {
-    return null
+    return null;
   }
 }

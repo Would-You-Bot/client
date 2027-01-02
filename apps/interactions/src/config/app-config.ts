@@ -18,7 +18,6 @@ const settings = Config.all({
   publicUrl: url("PUBLIC_URL", "http://127.0.0.1:3000"),
   scheduler: Config.Literals(["internal", "external"], "SCHEDULER").pipe(Config.withDefault("internal")),
   jobsSecret: optional(Config.Redacted("JOBS_SECRET")),
-  statusSecret: optional(Config.Redacted("AUTH")),
   privateLogWebhook: optional(Config.Redacted("LOG_PRIVATE")),
   guildLogWebhook: optional(Config.Redacted("LOG_GUILDS")),
   voteLogWebhook: optional(Config.Redacted("LOG_VOTES")),
@@ -26,8 +25,6 @@ const settings = Config.all({
   topggWebhookSecret: optional(Config.Redacted("TOPGG_WEBHOOK_SECRET")),
   dscbotAuth: optional(Config.Redacted("DSCBOT_AUTH")),
   topggToken: optional(Config.Redacted("TOPGG_TOKEN")),
-  stripeKey: optional(Config.Redacted("STRIPE_SECRET_KEY")),
-  redis: optional(Config.all({ url: Config.String("REDIS_URL"), token: Config.Redacted("REDIS_TOKEN") })),
   r2: optional(
     Config.all({
       accountId: Config.String("CLOUDFLARE_ACCOUNT_ID"),

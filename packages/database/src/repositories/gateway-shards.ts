@@ -7,6 +7,10 @@ import { gatewayShards } from "../schema/index.ts";
 import { excluded } from "../utils/excluded.ts";
 import { operation } from "../utils/query.ts";
 
+export interface StoredShard extends ShardReport {
+  readonly updatedAt: Date;
+}
+
 export class GatewayShards extends Context.Service<
   GatewayShards,
   {
@@ -15,7 +19,7 @@ export class GatewayShards extends Context.Service<
       shards: ReadonlyArray<ShardReport>,
     ) => Effect.Effect<void, DatabaseError>;
     readonly setGuildCount: (shardId: number, guildCount: number) => Effect.Effect<void, DatabaseError>;
-    readonly list: Effect.Effect<ReadonlyArray<ShardReport>, DatabaseError>;
+    readonly list: Effect.Effect<ReadonlyArray<StoredShard>, DatabaseError>;
     readonly guildCount: Effect.Effect<number, DatabaseError>;
   }
 >()("@would-you/database/repositories/GatewayShards") {
@@ -62,6 +66,7 @@ export class GatewayShards extends Context.Service<
             guildCount: gatewayShards.guildCount,
             memberCount: gatewayShards.memberCount,
             featuredGuilds: gatewayShards.featuredGuilds,
+            updatedAt: gatewayShards.updatedAt,
           })
           .from(gatewayShards)
           .orderBy(asc(gatewayShards.shardId))

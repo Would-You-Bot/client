@@ -1,3 +1,4 @@
+import { Subscriptions } from "@would-you/billing";
 import { GatewayShards, Guilds } from "@would-you/database";
 import { Clock, Effect } from "effect";
 import { helpPanel } from "../cards/help.ts";
@@ -6,7 +7,6 @@ import { COLORS } from "../constants/colors.ts";
 import { EMOJIS, TEXT_EMOJIS } from "../constants/emojis.ts";
 import { GUIDE_IMAGE_URL, STATUS_URL, SUPPORT_URL, VOTE_URL, WEBSITE_URL } from "../constants/links.ts";
 import { Discord } from "../services/discord.ts";
-import { Subscriptions } from "../services/subscriptions.ts";
 import { Welcomes } from "../services/welcomes.ts";
 import type { Command } from "../types/handler.ts";
 import { commandData } from "../utils/command-data.ts";

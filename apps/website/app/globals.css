@@ -129,7 +129,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   align-items: center;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   overflow-x: hidden;
   overflow-y: auto;
 }

@@ -1,122 +1,69 @@
-import { getAuthTokenOrNull } from '@/helpers/oauth/helpers'
-import { NextResponse } from 'next/server'
-import connectDb from '@/lib/mongodb'
-import { stripe } from '@/lib/stripe'
-import { prisma } from '@/lib/prisma'
+import { StripeClient } from "@would-you/billing";
+import { Guilds } from "@would-you/database";
+import { isPremium } from "@would-you/domain";
+import { Effect } from "effect";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { getAuthTokenOrNull } from "@/helpers/oauth/helpers";
+import { requireEnv, websiteUrl } from "@/lib/env";
+import { problem } from "@/lib/respond";
+import { runtime } from "@/lib/runtime";
 
-interface StripeSubscriptionRequest {
-  monthly: string
-  serverId: string
-  priceId: string
-}
+const Checkout = z.object({
+  serverId: z.string().regex(/^\d{17,20}$/),
+  plan: z.enum(["monthly", "yearly"]),
+});
 
-export async function POST(req: Request) {
-  await connectDb()
+type Plan = z.infer<typeof Checkout>["plan"];
 
-  const user = await getAuthTokenOrNull()
+const priceOf = (plan: Plan): string =>
+  requireEnv(plan === "monthly" ? "PREMIUM_MONTHLY_PRICE_ID" : "PREMIUM_YEARLY_PRICE_ID");
 
-  if (!user) {
-    return NextResponse.json(
-      { message: 'You must be logged in to subscribe', status: 401 },
-      { status: 401 }
-    )
-  }
+const hasPremium = Effect.fn("checkout.hasPremium")(function* (serverId: string) {
+  return isPremium(yield* (yield* Guilds).find(serverId), Date.now());
+});
 
-  const userId = user?.payload?.id
-
-  const { priceId, serverId, monthly } =
-    (await req.json()) as StripeSubscriptionRequest
-
-  const server = await prisma.guild.findFirst({
-    where: {
-      guildID: serverId
-    },
-    select: {
-      premiumExpiration: true
-    }
-  })
-
-  if (!serverId) {
-    return NextResponse.json(
-      { message: 'Missing ServerId Parameter', status: 422 },
-      { status: 422 }
-    )
-  }
-
-  if (!priceId) {
-    return NextResponse.json(
-      { message: 'Missing PriceId Parameter', status: 422 },
-      { status: 422 }
-    )
-  }
-
-  if (!userId) {
-    return NextResponse.json(
-      { message: 'Missing UserId Parameter', status: 422 },
-      { status: 422 }
-    )
-  }
-
-  if (!monthly) {
-    return NextResponse.json(
-      { message: 'Missing Monthly Parameter', status: 422 },
-      { status: 422 }
-    )
-  }
-
-  if (server && server?.premiumExpiration !== null) {
-    return NextResponse.json(
-      {
-        message: 'This server already has an active premium subscription',
-        status: 409,
-        action: true
-      },
-      { status: 409 }
-    )
-  }
-
-  const jwt = await getAuthTokenOrNull()
-
-  try {
-    const session = await stripe.checkout.sessions.create({
-      customer: jwt?.payload?.customerId ? jwt.payload.customerId : undefined,
+const createCheckout = Effect.fn("checkout.create")(function* (
+  { plan, serverId }: z.infer<typeof Checkout>,
+  userId: string,
+  customer: string,
+) {
+  const { call } = yield* StripeClient;
+  const price = priceOf(plan);
+  const session = yield* call("checkout.sessions.create", (stripe) =>
+    stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer,
+      line_items: [{ price, quantity: 1 }],
       subscription_data: {
-        metadata: {
-          priceId: priceId,
-          userId: userId,
-          serverId: serverId,
-          monthly: monthly
-        }
+        metadata: { priceId: price, userId, serverId, monthly: String(plan === "monthly") },
       },
       allow_promotion_codes: true,
-      payment_method_types: ['card', 'paypal', 'link'],
-      line_items: [
-        {
-          price: priceId,
-          quantity: 1
-        }
-      ],
-      mode: 'subscription',
+      allowed_payment_method_types: ["card", "paypal", "link"],
+      success_url: websiteUrl(`/premium/success?type=${plan}&server=${serverId}`),
+      cancel_url: websiteUrl("/premium"),
+    }),
+  );
+  return session.url;
+});
 
-      // normally you would redirect to a succes page/onboarding page
-      success_url: `${req.headers.get('referer')}/success?type=${monthly ? 'monthly' : 'annualy'}&server=${serverId}`,
+export async function POST(request: Request) {
+  const session = await getAuthTokenOrNull();
+  if (session === null) return problem(401, "You must be logged in to subscribe");
 
-      cancel_url: `${req.headers.get('referer')}`
-    })
+  const checkout = Checkout.safeParse(await request.json().catch(() => null));
+  if (!checkout.success) return problem(422, "Select a server to continue");
 
-    return NextResponse.json({ id: session.id })
-  } catch (error: unknown) {
-    console.error(error)
-    if (error instanceof Error) {
-      return NextResponse.json(
-        { message: error.message, status: 500 },
-        { status: 500 }
-      )
-    } else {
-      return NextResponse.json(
-        { message: 'An unknown error occurred', status: 500 },
-        { status: 500 }
-      )
+  try {
+    if (await runtime.runPromise(hasPremium(checkout.data.serverId))) {
+      return problem(409, "This server already has an active premium subscription", { action: true });
     }
+    const { customerId, id } = session.payload;
+    return NextResponse.json({
+      url: await runtime.runPromise(createCheckout(checkout.data, id, customerId)),
+    });
+  } catch (error) {
+    console.error("The checkout could not be created", error);
+    return problem(500, "The checkout could not be started. Please try again later.");
   }
 }

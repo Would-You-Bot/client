@@ -1,3 +1,4 @@
+import type { BillingError, Subscriptions } from "@would-you/billing";
 import type { Translator } from "@would-you/content";
 import type { DatabaseError, Repositories } from "@would-you/database";
 import type { Guild, Language } from "@would-you/domain";
@@ -17,7 +18,6 @@ import type { ServiceError } from "../errors/service-error.ts";
 import type { AvatarStorage } from "../services/avatar-storage.ts";
 import type { Discord } from "../services/discord.ts";
 import type { HigherLowerImages } from "../services/higher-lower-images.ts";
-import type { Subscriptions } from "../services/subscriptions.ts";
 import type { Welcomes } from "../services/welcomes.ts";
 
 export type HandlerServices =
@@ -30,7 +30,7 @@ export type HandlerServices =
   | Subscriptions
   | Welcomes;
 
-export type HandlerError = DatabaseError | DiscordError | ServiceError;
+export type HandlerError = BillingError | DatabaseError | DiscordError | ServiceError;
 
 export interface HandlerContext<Interaction> {
   readonly interaction: Interaction;

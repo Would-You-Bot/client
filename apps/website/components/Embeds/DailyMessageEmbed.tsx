@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import {
   DiscordEmbed,
   DiscordEmbedDescription,
@@ -7,23 +7,20 @@ import {
   DiscordMessage,
   DiscordMessages,
   DiscordThread,
-  DiscordThreadMessage
-} from '@skyra/discord-components-react'
-import profiles from '@/data/profiles.json'
-import { useTheme } from 'next-themes'
-import { FC } from 'react'
+  DiscordThreadMessage,
+} from "@skyra/discord-components-react";
+import { useTheme } from "next-themes";
+import type { FC } from "react";
+import profiles from "@/data/profiles.json";
 
 interface MainProps {
-  threadName: string
+  threadName: string;
 }
 
 const DailyMessageEmbed: FC<MainProps> = ({ threadName }) => {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   return (
-    <DiscordMessages
-      lightTheme={theme === 'light'}
-      className="min-w-fit overflow-x-hidden rounded-lg shadow"
-    >
+    <DiscordMessages lightTheme={theme === "light"} className="min-w-fit overflow-x-hidden rounded-lg shadow">
       <DiscordMessage
         profile="wouldyou"
         author={profiles.wouldyou.author}
@@ -32,28 +29,16 @@ const DailyMessageEmbed: FC<MainProps> = ({ threadName }) => {
         bot={profiles.wouldyou.bot}
         verified={profiles.wouldyou.verified}
       >
-        <DiscordMention
-          type="role"
-          color="#1e99"
-        >
+        <DiscordMention type="role" color="#1e99">
           QOTD
         </DiscordMention>
-        <DiscordEmbed
-          slot="embeds"
-          color="#1e88e5"
-        >
+        <DiscordEmbed slot="embeds" color="#1e88e5">
           <DiscordEmbedDescription slot="description">
             Would you rather be able to control fire 🔥 or water 💧?
           </DiscordEmbedDescription>
-          <DiscordEmbedFooter slot="footer">
-            Daily Message | Type: Mixed | ID: 34
-          </DiscordEmbedFooter>
+          <DiscordEmbedFooter slot="footer">Daily Message | Type: Mixed | ID: 34</DiscordEmbedFooter>
         </DiscordEmbed>
-        <DiscordThread
-          slot="thread"
-          name={threadName}
-          lightTheme={theme === 'light'}
-        >
+        <DiscordThread slot="thread" name={threadName} lightTheme={theme === "light"}>
           <DiscordThreadMessage
             profile="Nightkiller"
             author={profiles.nightkiller.author}
@@ -65,6 +50,6 @@ const DailyMessageEmbed: FC<MainProps> = ({ threadName }) => {
         </DiscordThread>
       </DiscordMessage>
     </DiscordMessages>
-  )
-}
-export default DailyMessageEmbed
+  );
+};
+export default DailyMessageEmbed;

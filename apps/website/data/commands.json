@@ -1,5 +1,12 @@
 [
   {
+    "name": "custom",
+    "category": "Settings",
+    "description": "Lets you manage your own questions.",
+    "usage": "/custom <subcommand>",
+    "subcommands": ["add", "export", "import", "remove", "removeall", "view"]
+  },
+  {
     "name": "dare",
     "category": "Games",
     "description": "Gives you a random dare to answer.",
@@ -33,8 +40,8 @@
     "name": "language",
     "category": "Settings",
     "description": "Changes the language for your server.",
-    "usage": "/language <language>",
-    "options": ["Deutsch", "English", "Espanol", "Français", "Italiano"]
+    "usage": "/language <type> <language>",
+    "options": ["User", "Server", "Deutsch", "English", "Español", "Français", "Italiano"]
   },
   {
     "name": "leaderboard",
@@ -77,14 +84,20 @@
     "name": "settings",
     "category": "Settings",
     "description": "Lets you change different bot settings.",
-    "usage": "/settings <category>",
-    "options": ["QOTD", "Utility", "Cooldowns", "Welcome"]
+    "usage": "/settings <subcommand>",
+    "subcommands": ["cooldowns", "qotd", "question-types", "utility", "welcome"]
   },
   {
     "name": "support",
     "category": "Utility",
     "description": "Gives you a link to get help.",
     "usage": "/support"
+  },
+  {
+    "name": "sync",
+    "category": "Utility",
+    "description": "Syncs the server's premium status.",
+    "usage": "/sync"
   },
   {
     "name": "topic",
@@ -99,16 +112,17 @@
     "usage": "/truth"
   },
   {
+    "name": "type",
+    "category": "Settings",
+    "description": "Changes the kind of questions you get.",
+    "usage": "/type <subcommand>",
+    "subcommands": ["custom", "mixed", "regular"]
+  },
+  {
     "name": "vote",
     "category": "Utility",
     "description": "Lets you vote for 'Would You'.",
     "usage": "/vote"
-  },
-  {
-    "name": "wouldyourather",
-    "category": "Games",
-    "description": "Gives you a 'Would You Rather' question.",
-    "usage": "/wouldyourather"
   },
   {
     "name": "whatwouldyoudo",
@@ -117,10 +131,9 @@
     "usage": "/whatwouldyoudo"
   },
   {
-    "name": "custom",
-    "category": "Settings",
-    "description": "Lets you manage your own questions.",
-    "usage": "/custom <subcommand>",
-    "subcommands": ["add", "export", "import", "remove", "removeall", "view"]
+    "name": "wouldyourather",
+    "category": "Games",
+    "description": "Gives you a 'Would You Rather' question.",
+    "usage": "/wouldyourather"
   }
 ]

@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
 import { WebhookVerifier } from "@webhook-sdk/core";
+import { StripeClient, Subscriptions } from "@would-you/billing";
 import { DatabaseLive, MigrationsLive, RepositoriesLive } from "@would-you/database";
 import { Effect, Layer } from "effect";
 import { FetchHttpClient, HttpRouter } from "effect/http";
@@ -10,6 +11,7 @@ import { WebhooksLive } from "./layers/webhooks.ts";
 import { DailyRoutes } from "./routes/daily.ts";
 import { GatewayRoutes } from "./routes/gateway.ts";
 import { InteractionRoutes } from "./routes/interactions.ts";
+import { StatsRoutes } from "./routes/stats.ts";
 import { StatusRoutes } from "./routes/status.ts";
 import { VoteRoutes } from "./routes/votes.ts";
 import { AvatarStorage } from "./services/avatar-storage.ts";
@@ -23,7 +25,6 @@ import { InteractionVerifier } from "./services/interaction-verifier.ts";
 import { Interactions } from "./services/interactions.ts";
 import { LogWebhooks } from "./services/log-webhooks.ts";
 import { ServerLogs } from "./services/server-logs.ts";
-import { Subscriptions } from "./services/subscriptions.ts";
 import { VoteLogs } from "./services/vote-logs.ts";
 import { Welcomes } from "./services/welcomes.ts";
 
@@ -39,7 +40,7 @@ const IntegrationsLive = Layer.mergeAll(
   HigherLowerImages.layer,
   InteractionVerifier.layer,
   ServerLogs.layer,
-  Subscriptions.layer,
+  Subscriptions.layer.pipe(Layer.provide(StripeClient.layer)),
   VoteLogs.layer,
   Welcomes.layer,
   WebhookVerifier.layer,
@@ -54,7 +55,14 @@ const ServicesLive = Layer.mergeAll(DailyEndpoint.layer, DailyMessages.layer, Ga
   Layer.provideMerge(AppConfig.layer),
 );
 
-const RoutesLive = Layer.mergeAll(InteractionRoutes, GatewayRoutes, DailyRoutes, StatusRoutes, VoteRoutes);
+const RoutesLive = Layer.mergeAll(
+  InteractionRoutes,
+  GatewayRoutes,
+  DailyRoutes,
+  StatsRoutes,
+  StatusRoutes,
+  VoteRoutes,
+);
 
 HttpRouter.serve(RoutesLive).pipe(
   Layer.merge(SchedulerLive),

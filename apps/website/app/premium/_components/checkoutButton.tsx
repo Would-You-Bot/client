@@ -1,91 +1,61 @@
-'use client'
-import { useToast } from '@/components/ui/use-toast'
-import { ToastAction } from '@/components/ui/toast'
-import { loadStripe } from '@stripe/stripe-js'
-import { useState } from 'react'
+"use client";
+import { useState } from "react";
+import { ToastAction } from "@/components/ui/toast";
+import { useToast } from "@/components/ui/use-toast";
 
 interface CheckoutButtonProps {
-  monthly: string
-  serverId: string | undefined
-  priceId: string
+  plan: "monthly" | "yearly";
+  serverId: string | undefined;
 }
 
-// sub button
-export default function CheckoutButton({
-  monthly,
-  serverId,
-  priceId
-}: CheckoutButtonProps) {
-  const { toast } = useToast()
-  const [loading, setLoading] = useState(false)
+interface CheckoutAnswer {
+  url?: string;
+  message?: string;
+  action?: boolean;
+}
+
+const startCheckout = (body: CheckoutButtonProps): Promise<CheckoutAnswer> =>
+  fetch("/api/subs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }).then(
+    (response) => response.json(),
+    () => ({}),
+  );
+
+export default function CheckoutButton({ plan, serverId }: CheckoutButtonProps) {
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
   const handleCheckout = async () => {
-    setLoading(true)
-    const stripePromise = loadStripe(
-      process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
-    )
-    const stripe = await stripePromise
-
-    const response = await fetch('/api/subs', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        priceId: priceId,
-        monthly: monthly,
-        serverId: serverId
-      })
-    })
-
-    const data = await response.json()
-
-    if (data?.action) {
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: data.message,
-        action: (
-          <ToastAction
-            onClick={() => window.open('/api/subs/manage', '_blank')}
-            altText="Manage"
-          >
-            Manage
-          </ToastAction>
-        )
-      })
-      setLoading(false)
-      return
+    setLoading(true);
+    const { action, message, url } = await startCheckout({ plan, serverId });
+    if (url) {
+      window.location.assign(url);
+      return;
     }
-
-    if (
-      data.status === 409 ||
-      data.status === 422 ||
-      data.status === 500 ||
-      data.status === 401
-    ) {
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: data.message
-      })
-      setLoading(false)
-      return
-    }
-
-    const stripeSession = data as { id: string }
-    console.log(stripeSession.id)
-    await stripe?.redirectToCheckout({ sessionId: stripeSession.id })
-    setLoading(false)
-  }
+    toast({
+      variant: "destructive",
+      title: "Uh oh! Something went wrong.",
+      description: message ?? "The checkout could not be started. Please try again later.",
+      action: action ? (
+        <ToastAction onClick={() => window.open("/api/subs/manage", "_blank")} altText="Manage">
+          Manage
+        </ToastAction>
+      ) : undefined,
+    });
+    setLoading(false);
+  };
 
   return (
     <button
+      type="button"
       disabled={!serverId || loading}
       onClick={handleCheckout}
       className="ml-auto mt-4 flex w-fit items-center justify-center rounded-lg bg-brand-blue-100 px-5 py-1 text-sm font-bold leading-loose text-white disabled:cursor-not-allowed disabled:bg-background-darker disabled:text-foreground/40"
     >
-      {loading ?
+      {loading ? (
         <>
           <svg
             width="100"
@@ -95,7 +65,7 @@ export default function CheckoutButton({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <g clip-path="url(#clip0_353_3030)">
+            <g clipPath="url(#clip0_353_3030)">
               <path
                 d="M100 50.5907C100 78.205 77.6142 100.591 50 100.591C22.3858 100.591 0 78.205 0 50.5907C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5907ZM9.08144 50.5907C9.08144 73.1894 27.4013 91.5092 50 91.5092C72.5987 91.5092 90.9186 73.1894 90.9186 50.5907C90.9186 27.9921 72.5987 9.67224 50 9.67224C27.4013 9.67224 9.08144 27.9921 9.08144 50.5907Z"
                 fill="#171717"
@@ -107,17 +77,15 @@ export default function CheckoutButton({
             </g>
             <defs>
               <clipPath id="clip0_353_3030">
-                <rect
-                  width="100"
-                  height="101"
-                  fill="white"
-                />
+                <rect width="100" height="101" fill="white" />
               </clipPath>
             </defs>
           </svg>
           Loading...
         </>
-      : 'Checkout'}
+      ) : (
+        "Checkout"
+      )}
     </button>
-  )
+  );
 }

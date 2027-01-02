@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import {
   DiscordActionRow,
   DiscordAttachments,
@@ -9,40 +9,37 @@ import {
   DiscordEmbedFooter,
   DiscordMessage,
   DiscordMessages,
-  DiscordReply
-} from '@skyra/discord-components-react'
-import { getRandomQuestion } from '@/helpers/getRandomQuestion'
-import profiles from '@/data/profiles.json'
-import { useTheme } from 'next-themes'
-import { FC, useState } from 'react'
+  DiscordReply,
+} from "@skyra/discord-components-react";
+import { useTheme } from "next-themes";
+import { type FC, useState } from "react";
+import profiles from "@/data/profiles.json";
+import { getRandomQuestion } from "@/helpers/getRandomQuestion";
 
 interface MainProps {
-  initialQuestion: string
+  initialQuestion: string;
 }
 
-type MessageType = 'vote' | 'results' | null
+type MessageType = "vote" | "results" | null;
 
 const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
-  const { theme } = useTheme()
-  const [haveDone, setHaveDone] = useState<boolean | null>(null)
-  const [messageType, setMessageType] = useState<MessageType>(null)
-  const [replayedRounds, setReplayedRounds] = useState(0)
-  const [currentQuestion, setCurrentQuestion] = useState(initialQuestion)
+  const { theme } = useTheme();
+  const [haveDone, setHaveDone] = useState<boolean | null>(null);
+  const [messageType, setMessageType] = useState<MessageType>(null);
+  const [replayedRounds, setReplayedRounds] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(initialQuestion);
 
   const replay = () => {
     if (replayedRounds < 3) {
-      setMessageType(null)
-      setHaveDone(null)
-      setCurrentQuestion(getRandomQuestion('nhie'))
-      setReplayedRounds(replayedRounds + 1)
+      setMessageType(null);
+      setHaveDone(null);
+      setCurrentQuestion(getRandomQuestion("nhie"));
+      setReplayedRounds(replayedRounds + 1);
     }
-  }
+  };
 
   return (
-    <DiscordMessages
-      lightTheme={theme === 'light' ? true : false}
-      className="overflow-x-hidden rounded-lg text-left shadow"
-    >
+    <DiscordMessages lightTheme={theme === "light"} className="overflow-x-hidden rounded-lg text-left shadow">
       <DiscordMessage
         profile="wouldyou"
         author={profiles.wouldyou.author}
@@ -60,17 +57,9 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
           roleColor={profiles.pod.roleColor}
           command="/neverhaveiever"
         />
-        <DiscordEmbed
-          slot="embeds"
-          color="#1e88e5"
-        >
-          <DiscordEmbedDescription slot="description">
-            {currentQuestion}
-          </DiscordEmbedDescription>
-          <DiscordEmbedFooter
-            slot="footer"
-            footerImage="./staff/Pod.webp"
-          >
+        <DiscordEmbed slot="embeds" color="#1e88e5">
+          <DiscordEmbedDescription slot="description">{currentQuestion}</DiscordEmbedDescription>
+          <DiscordEmbedFooter slot="footer" footerImage="./staff/Pod.webp">
             Requested by podskio | Type: NHIE | ID: 124
           </DiscordEmbedFooter>
         </DiscordEmbed>
@@ -98,8 +87,8 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
             <DiscordButton
               type="primary"
               onClick={() => {
-                setHaveDone(false)
-                setMessageType('vote')
+                setHaveDone(false);
+                setMessageType("vote");
               }}
             >
               <svg
@@ -117,7 +106,7 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
             </DiscordButton>
           </DiscordActionRow>
           <DiscordActionRow>
-            {replayedRounds < 3 ?
+            {replayedRounds < 3 ? (
               <DiscordButton
                 type="primary"
                 onClick={() => replay()}
@@ -126,22 +115,21 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
               >
                 New Question
               </DiscordButton>
-            : <DiscordButton
+            ) : (
+              <DiscordButton
                 type="secondary"
-                onClick={() =>
-                  window.open('https://wouldyoubot.gg/invite', '_blank')
-                }
+                onClick={() => window.open("https://wouldyoubot.gg/invite", "_blank")}
                 emoji="/emojis/external.svg"
                 emojiName="external"
               >
                 Invite Would You
               </DiscordButton>
-            }
+            )}
           </DiscordActionRow>
         </DiscordAttachments>
       </DiscordMessage>
       <DiscordMessage
-        className={messageType == 'vote' ? 'mb-2' : 'hidden'}
+        className={messageType === "vote" ? "mb-2" : "hidden"}
         profile="wouldyou"
         author={profiles.wouldyou.author}
         avatar={profiles.wouldyou.avatar}
@@ -150,7 +138,7 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
         verified={profiles.wouldyou.verified}
         dismissMessageClicked={() => setMessageType(null)}
         ephemeral
-        lightTheme={theme === 'light'}
+        lightTheme={theme === "light"}
       >
         <DiscordReply
           slot="reply"
@@ -160,21 +148,18 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
           roleColor={profiles.wouldyou.roleColor}
           bot={profiles.wouldyou.bot}
           verified={profiles.wouldyou.verified}
-          lightTheme={theme === 'light'}
+          lightTheme={theme === "light"}
           command={true}
         >
-          <p style={{ whiteSpace: 'initial' }}>Click to see command</p>
+          <p style={{ whiteSpace: "initial" }}>Click to see command</p>
         </DiscordReply>
         <p>
-          You&apos;ve voted that you{' '}
-          <span className="font-bold">
-            {haveDone ? 'have' : 'have not'} done it
-          </span>
-          .
+          You&apos;ve voted that you{" "}
+          <span className="font-bold">{haveDone ? "have" : "have not"} done it</span>.
         </p>
       </DiscordMessage>
       <DiscordMessage
-        className={messageType == 'results' ? '' : 'hidden'}
+        className={messageType === "results" ? "" : "hidden"}
         profile="wouldyou"
         author={profiles.wouldyou.author}
         avatar={profiles.wouldyou.avatar}
@@ -192,25 +177,23 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
           roleColor={profiles.wouldyou.roleColor}
           bot={profiles.wouldyou.bot}
           verified={profiles.wouldyou.verified}
-          lightTheme={theme === 'light'}
+          lightTheme={theme === "light"}
           command={true}
         >
-          <p style={{ whiteSpace: 'initial' }}>Click to see command</p>
+          <p style={{ whiteSpace: "initial" }}>Click to see command</p>
         </DiscordReply>
         <DiscordEmbed
           slot="embeds"
-          color={haveDone ? '#0091ff' : '#f00404'}
+          color={haveDone ? "#0091ff" : "#f00404"}
           image={
-            haveDone == null ? '/nhie-chart-50-50.webp'
-            : haveDone ?
-              '/nhie-chart-100-have.webp'
-            : '/nhie-chart-100-not.webp'
+            haveDone == null
+              ? "/nhie-chart-50-50.webp"
+              : haveDone
+                ? "/nhie-chart-100-have.webp"
+                : "/nhie-chart-100-not.webp"
           }
         >
-          <DiscordEmbedFooter
-            slot="footer"
-            footerImage={profiles.wouldyou.avatar}
-          >
+          <DiscordEmbedFooter slot="footer" footerImage={profiles.wouldyou.avatar}>
             {profiles.wouldyou.author} | Page 1/2
           </DiscordEmbedFooter>
         </DiscordEmbed>
@@ -218,9 +201,7 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
           <DiscordActionRow>
             <DiscordButton
               type="secondary"
-              onClick={() =>
-                window.open('https://wouldyoubot.gg/invite', '_blank')
-              }
+              onClick={() => window.open("https://wouldyoubot.gg/invite", "_blank")}
               emoji="/emojis/external.svg"
               emojiName="external"
             >
@@ -230,6 +211,6 @@ const NeverHaveIEverEmbed: FC<MainProps> = ({ initialQuestion }) => {
         </DiscordAttachments>
       </DiscordMessage>
     </DiscordMessages>
-  )
-}
-export default NeverHaveIEverEmbed
+  );
+};
+export default NeverHaveIEverEmbed;

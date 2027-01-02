@@ -1,14 +1,8 @@
-import type { SVGProps } from 'react'
+import type { SVGProps } from "react";
 
 export function CheckIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="1em"
-      height="1em"
-      viewBox="0 0 24 24"
-      {...props}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <path
         fill="none"
         stroke="currentColor"
@@ -18,35 +12,23 @@ export function CheckIcon(props: SVGProps<SVGSVGElement>) {
         d="M20 6L9 17l-5-5"
       ></path>
     </svg>
-  )
+  );
 }
 
 export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="1em"
-      height="1em"
-      viewBox="0 0 24 24"
-      {...props}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <path
         fill="currentColor"
         d="M5.293 5.293a1 1 0 0 1 1.414 0L12 10.586l5.293-5.293a1 1 0 1 1 1.414 1.414L13.414 12l5.293 5.293a1 1 0 0 1-1.414 1.414L12 13.414l-5.293 5.293a1 1 0 0 1-1.414-1.414L10.586 12L5.293 6.707a1 1 0 0 1 0-1.414"
       ></path>
     </svg>
-  )
+  );
 }
 
 export const ApplePay = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -59,18 +41,12 @@ export const ApplePay = () => {
         fill="black"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const GooglePay = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -97,18 +73,12 @@ export const GooglePay = () => {
         fill="#EA4335"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const Link = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -134,35 +104,19 @@ export const Link = () => {
       </g>
       <defs>
         <clipPath id="clip0_443_581">
-          <rect
-            width="23.075"
-            height="10.65"
-            fill="white"
-            transform="translate(18 11)"
-          />
+          <rect width="23.075" height="10.65" fill="white" transform="translate(18 11)" />
         </clipPath>
         <clipPath id="clip1_443_581">
-          <rect
-            width="10.65"
-            height="10.65"
-            fill="white"
-            transform="translate(5 11)"
-          />
+          <rect width="10.65" height="10.65" fill="white" transform="translate(5 11)" />
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const MasterCard = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -181,18 +135,12 @@ export const MasterCard = () => {
         fill="#FF5E00"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const PayPal = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -223,8 +171,8 @@ export const PayPal = () => {
         fill="#253B80"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const Stripe = () => {
   return (
@@ -301,50 +249,31 @@ export const Stripe = () => {
           d="M107.019 10.771L109.532 10.2463V8.25781L107.019 8.78255V10.771Z"
           fill="hsl(var(--foreground))"
         />
-        <path
-          d="M109.532 11.6084H107.019V20.4829H109.532V11.6084Z"
-          fill="hsl(var(--foreground))"
-        />
+        <path d="M109.532 11.6084H107.019V20.4829H109.532V11.6084Z" fill="hsl(var(--foreground))" />
       </g>
       <defs>
         <clipPath id="clip0_437_604">
-          <rect
-            width="138.088"
-            height="31.3"
-            fill="hsl(var(--foreground))"
-          />
+          <rect width="138.088" height="31.3" fill="hsl(var(--foreground))" />
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export function StripeSquare(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="1em"
-      height="1em"
-      viewBox="0 0 16 16"
-      {...props}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16" {...props}>
       <path
         fill="currentColor"
         d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm6.226 5.385c-.584 0-.937.164-.937.593c0 .468.607.674 1.36.93c1.228.415 2.844.963 2.851 2.993C11.5 11.868 9.924 13 7.63 13a7.7 7.7 0 0 1-3.009-.626V9.758c.926.506 2.095.88 3.01.88c.617 0 1.058-.165 1.058-.671c0-.518-.658-.755-1.453-1.041C6.026 8.49 4.5 7.94 4.5 6.11C4.5 4.165 5.988 3 8.226 3a7.3 7.3 0 0 1 2.734.505v2.583c-.838-.45-1.896-.703-2.734-.703"
       ></path>
     </svg>
-  )
+  );
 }
 
 export const Visa = () => {
   return (
-    <svg
-      width="45"
-      height="32"
-      viewBox="0 0 45 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width="45" height="32" viewBox="0 0 45 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M40.1085 0.978516H4.89107C2.72996 0.978516 0.978027 2.73044 0.978027 4.89156V26.4133C0.978027 28.5744 2.72996 30.3263 4.89107 30.3263H40.1085C42.2696 30.3263 44.0215 28.5744 44.0215 26.4133V4.89156C44.0215 2.73044 42.2696 0.978516 40.1085 0.978516Z"
         fill="white"
@@ -355,5 +284,5 @@ export const Visa = () => {
         fill="#172B85"
       />
     </svg>
-  )
-}
+  );
+};

@@ -8,12 +8,12 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 The interactions service listens on `127.0.0.1:3000`. Put your HTTPS proxy in front of it and expose these paths:
 
-| Path                                   | Caller                        |
-| -------------------------------------- | ----------------------------- |
-| `/interactions`                        | Discord                       |
-| `/daily/deliveries`, `/daily/messages` | QStash and the service itself |
-| `/api/status`                          | The website                   |
-| `/votes/topgg`, `/votes/dscbot`        | top.gg and dsc.bot            |
+| Path                                   | Caller                                    |
+| -------------------------------------- | ----------------------------------------- |
+| `/interactions`                        | Discord                                   |
+| `/daily/deliveries`, `/daily/messages` | QStash and the service itself             |
+| `/api/stats`                           | Anyone, see [server count](#server-count) |
+| `/votes/topgg`, `/votes/dscbot`        | top.gg and dsc.bot                        |
 
 Keep `/gateway/events` private. Requests to it must be signed, but nothing outside needs it.
 
@@ -28,9 +28,8 @@ Keep `/gateway/events` private. Requests to it must be signed, but nothing outsi
 | `SCHEDULER`, `JOBS_SECRET`                                                            | `external` stops the built-in minute timer. Call `POST /jobs/daily` with the secret as a bearer token every minute instead |
 | `LOG_PRIVATE`, `LOG_GUILDS`                                                           | Joined and left server logs                                                                                                |
 | `LOG_VOTES`, `TOPGG_WEBHOOK_SECRET`, `TOPGG_AUTH`, `DSCBOT_AUTH`                      | Vote messages, see [votes](#votes)                                                                                         |
-| `AUTH`                                                                                | The status endpoint for the website                                                                                        |
-| `STRIPE_SECRET_KEY`                                                                   | `/sync`                                                                                                                    |
-| `TOPGG_TOKEN`, `REDIS_URL`, `REDIS_TOKEN`                                             | Server counts on top.gg and the website                                                                                    |
+| `STRIPE_SECRET_KEY`                                                                   | `/sync` and the website                                                                                                    |
+| `TOPGG_TOKEN`                                                                         | The server count on top.gg                                                                                                 |
 | `CLOUDFLARE_*`                                                                        | Uploaded webhook avatars                                                                                                   |
 | `SHARD_COUNT`, `SHARD_IDS`                                                            | Only to split the gateway, see [sharding](sharding.md)                                                                     |
 
@@ -42,6 +41,32 @@ This replaces the `vote-logger` service. `LOG_VOTES` is the Discord webhook it p
 - Old top.gg webhooks still work with `TOPGG_AUTH`, and dsc.bot with `DSCBOT_AUTH`. Only use one kind of top.gg webhook at a time, because they have no shared vote id.
 
 Each vote is posted once. New webhooks are recognised by the vote id. Old ones have no id, so a second vote of the same person within an hour is ignored. The answer is sent before the message is posted, so top.gg does not run into its 5 second limit and try again.
+
+## Server count
+
+`GET /api/stats` on the interactions service returns the live count, for example `{"serverCount":37500,"shardCount":38,"updatedAt":"2027-01-02T12:00:00.000Z"}`. It needs no key and can be called from a browser. The gateway reports every 30 seconds and the last count stays in Postgres while the bot restarts. It answers 503 only when nothing was reported yet or Postgres is down. It replaces japi.rest.
+
+The website in this repo reads the same rows from Postgres.
+
+## Website
+
+```sh
+docker compose -f deploy/docker-compose.yml --profile website up -d --build website
+```
+
+It listens on `127.0.0.1:2123` and needs no secrets during the build. It reads these values when it runs:
+
+| Variable                                              | Needed for                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| `DATABASE_URL`                                        | Premium, the status page and the server count                              |
+| `WEBSITE_URL`                                         | The public address, `https://wouldyoubot.gg` when empty                    |
+| `DISCORD_APPLICATION_ID`, `DISCORD_CLIENT_SECRET`     | The login. Add `<WEBSITE_URL>/login` as a redirect in the developer portal |
+| `JWT_SECRET`                                          | Login cookies                                                              |
+| `REDIS_URL`, `REDIS_TOKEN`                            | The server list of a logged in person, kept for a day in Upstash Redis     |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`          | Checkout, the billing portal and `<WEBSITE_URL>/api/webhook`               |
+| `PREMIUM_MONTHLY_PRICE_ID`, `PREMIUM_YEARLY_PRICE_ID` | The two prices, called `NEXT_PUBLIC_PREMIUM_*` before                      |
+
+The Stripe webhook needs the events `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` and `invoice.paid`.
 
 ## Moving over from the old bot
 
@@ -55,7 +80,7 @@ The migration can be repeated. It writes the same rows again and never deletes f
    ```
 
    It prints what it filled, repaired and skipped, then compares the counts. It fails when they differ.
-3. Update the website. Its Stripe webhook (`app/api/webhook/route.ts`) and `app/api/subs/route.ts` still use MongoDB. Until they use Postgres, new purchases do not reach the new bot. `/sync` can recover a single server.
+3. Deploy the website from this repo, see [website](#website). The old one writes purchases to MongoDB, so they do not reach the new bot. `/sync` can recover a single server.
 4. Stop the old bot and the separate daily message service, so nothing is sent twice.
 5. Run the copy again with the same command to pick up the last changes. It refuses to run once the new gateway has started, so that it cannot overwrite newer data.
 6. Run `pnpm commands:register` with the production token.

@@ -147,10 +147,10 @@
     "websiteUrl": "https://compiles.me?utm_source=wouldyoubot.gg"
   },
   {
-  "name": "Marc Hoffmann",
-  "categories": ["Contributors"],
-  "description": "Website Design and Development",
-  "imageUrl": "/cdn/staff/special/Marc.webp",
-  "websiteUrl": "https://github.com/MarcWebDev"
+    "name": "Marc Hoffmann",
+    "categories": ["Contributors"],
+    "description": "Website Design and Development",
+    "imageUrl": "/cdn/staff/special/Marc.webp",
+    "websiteUrl": "https://github.com/MarcWebDev"
   }
 ]

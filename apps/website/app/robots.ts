@@ -1,22 +1,22 @@
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/'
+        userAgent: "*",
+        allow: "/",
       },
       {
-        userAgent: 'Cliqzbot',
-        disallow: '/'
+        userAgent: "Cliqzbot",
+        disallow: "/",
       },
       {
-        userAgent: 'MJ12bot',
-        disallow: '/'
-      }
+        userAgent: "MJ12bot",
+        disallow: "/",
+      },
     ],
-    sitemap: 'https://wouldyoubot.gg/sitemap.xml',
-    host: 'https://wouldyoubot.gg'
-  }
+    sitemap: "https://wouldyoubot.gg/sitemap.xml",
+    host: "https://wouldyoubot.gg",
+  };
 }

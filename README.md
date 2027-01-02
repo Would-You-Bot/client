@@ -13,7 +13,9 @@ QStash  ──daily messages─────────────────�
 | `apps/gateway`      | Holds the Discord connection for every shard and forwards events. No bot logic, no database. |
 | `apps/interactions` | Commands, buttons, settings, daily messages, welcomes and server logs.                       |
 | `apps/migrate`      | Copies the old MongoDB into Postgres and checks the result.                                  |
+| `apps/website`      | wouldyoubot.gg: pages, blog, login, Premium checkout and the Stripe webhook.                 |
 | `packages/database` | Drizzle schemas, migrations and repositories.                                                |
+| `packages/billing`  | Reads Stripe subscriptions and turns Premium on and off.                                     |
 | `packages/domain`   | Shared types and rules.                                                                      |
 | `packages/events`   | The signed events between the services.                                                      |
 | `packages/content`  | Questions, translations and fonts.                                                           |
