@@ -87,11 +87,15 @@ The migration can be repeated. It writes the same rows again and never deletes f
 3. Deploy the website from this repo, see [website](#website). The old one writes purchases to MongoDB, so they do not reach the new bot. `/sync` can recover a single server.
 4. Stop the old bot and the separate daily message service, so nothing is sent twice.
 5. Run the copy again with the same command to pick up the last changes. It refuses to run once the new gateway has started, so that it cannot overwrite newer data.
-6. Run `node dist/register.mjs` in the interactions container to register the commands.
+6. Check the log of the interactions container. It says how many commands it registered, see [commands](#commands).
 7. Remove `SCHEDULER=external`, set `DAILY_START_AT` to the time the old bot stopped (for example `2027-01-02T13:16:00Z`) and start the gateway. Without it the new bot sends the daily messages of the last 30 minutes again. The bot works from here, because the gateway also forwards interactions.
 8. Set the Interactions Endpoint URL in the Discord developer portal to `https://<your domain>/interactions`. Commands then reach the service directly and keep working while the gateway restarts.
 
 Messages sent by the old bot keep working. Old embeds stay embeds, and Components V2 cards stay cards when a button updates them.
+
+### Commands
+
+The interactions service compares its commands with the registered ones in the background every time it starts, and updates them on Discord only if something changed. A deploy is all a new or changed command needs. If Discord cannot be reached, the bot keeps running and logs "The commands could not be updated". `node dist/register.mjs` in the interactions container registers them by hand.
 
 ### Going back
 

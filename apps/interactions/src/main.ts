@@ -6,6 +6,7 @@ import { DatabaseLive, MigrationsLive, RepositoriesLive } from "@would-you/datab
 import { Effect, Layer } from "effect";
 import { FetchHttpClient, HttpRouter } from "effect/http";
 import { AppConfig } from "./config/app-config.ts";
+import { CommandsLive } from "./layers/commands.ts";
 import { SchedulerLive } from "./layers/scheduler.ts";
 import { WebhooksLive } from "./layers/webhooks.ts";
 import { DailyRoutes } from "./routes/daily.ts";
@@ -72,7 +73,7 @@ const RoutesLive = Layer.mergeAll(
 );
 
 HttpRouter.serve(RoutesLive, { disableLogger: true }).pipe(
-  Layer.merge(SchedulerLive),
+  Layer.merge(Layer.mergeAll(SchedulerLive, CommandsLive)),
   Layer.provide(ServerLive),
   Layer.provide(ServicesLive),
   Layer.launch,

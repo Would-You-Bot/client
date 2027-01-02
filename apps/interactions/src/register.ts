@@ -44,13 +44,8 @@ const copyEmojis = Effect.gen(function* () {
 
 const register = Effect.gen(function* () {
   const { applicationId } = yield* AppConfig;
-  const { call } = yield* Discord;
-  const registered = yield* call("registerCommands", (api) =>
-    api.applicationCommands.bulkOverwriteGlobalCommands(
-      applicationId,
-      commands.map(({ data }) => data),
-    ),
-  );
+  const { registerCommands } = yield* Discord;
+  const registered = yield* registerCommands(commands.map(({ data }) => data));
   yield* Effect.logInfo(`${registered.length} commands are registered`);
   if (applicationId !== PRODUCTION_APPLICATION_ID) yield* copyEmojis;
 });
