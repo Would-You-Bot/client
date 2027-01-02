@@ -537,7 +537,7 @@
         "card": "Tarjeta",
         "cardDesc": "Todo en una tarjeta, con los botones dentro",
         "classic": "Clásico",
-        "classicDesc": "Solo texto con reacciones en lugar de botones"
+        "classicDesc": "Mensaje incrustado con reacciones en lugar de botones"
       }
     }
   },

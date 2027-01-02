@@ -537,7 +537,7 @@
         "card": "Card",
         "cardDesc": "Everything in one card, with the buttons inside",
         "classic": "Classic",
-        "classicDesc": "Plain text with reactions instead of buttons"
+        "classicDesc": "Embed with reactions instead of buttons"
       }
     }
   },

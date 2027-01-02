@@ -20,6 +20,31 @@ describe("formatRatherQuestion", () => {
     );
   });
 
+  it.each([
+    [
+      "es_ES",
+      "¿Preferiría tener el poder de curar cualquier enfermedad o herida pero perder un año o ser inmortal?",
+      "Tener el poder de curar cualquier enfermedad o herida pero perder un año",
+      "Ser inmortal",
+    ],
+    ["es_ES", "¿Prefieres ser actor u obrero?", "Ser actor", "Obrero"],
+    ["de_DE", "Hättest du lieber ein Pferd oder eine Kuh?", "Ein Pferd", "Eine Kuh"],
+    ["de_DE", "Würdest du dir lieber einen Film ansehen oder lesen?", "Dir einen Film ansehen", "Lesen"],
+    ["de_DE", "Would you rather fly or swim?", "Fly", "Swim"],
+    ["fr_FR", "Préférez-vous chanter ou préférez-vous danser ?", "Chanter", "Danser"],
+    ["it_IT", "Preferisci il mare oppure la montagna?", "Il mare", "La montagna"],
+    ["en_EN", "Would you rather be rich? Or famous?", "Be rich", "Famous"],
+  ] as const)("understands %s: %s", (language, question, first, second) => {
+    assert.strictEqual(formatRatherQuestion(question, language, "|"), `1️⃣ ${first}\n|\n2️⃣ ${second}`);
+  });
+
+  it("keeps a remark after the question out of the second option", () => {
+    assert.strictEqual(
+      formatRatherQuestion("Would you rather get a PC or a Mac? Both cost the same", "en_EN", "or"),
+      "1️⃣ Get a PC\nor\n2️⃣ A Mac\n-# Both cost the same",
+    );
+  });
+
   it("gives up when there is nothing to choose", () => {
     assert.isNull(formatRatherQuestion("What is your name?", "en_EN", "or"));
   });

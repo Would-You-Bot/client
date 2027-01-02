@@ -42,8 +42,8 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
 
       yield* pick("classic");
       const classic = bodyOf(yield* handle(command("neverhaveiever", server)));
-      assert.isString(classic.content);
-      assert.isUndefined(classic.components);
+      assert.lengthOf(classic.embeds ?? [], 1);
+      assert.isEmpty(classic.components ?? []);
       yield* Effect.sleep("400 millis");
       const { requests } = yield* FakeDiscord;
       const reactions = requests.filter(({ path }) => path.includes("/reactions/")).map(({ path }) => path);
@@ -116,6 +116,23 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
         textOf(yield* handle(press("truth", {}, { ...server, userId: "800000000000000003" }))),
         "You can use this button again",
       );
+    }),
+  );
+
+  it.effect("reacts with the numbers of a split question in the classic style", () =>
+    Effect.gen(function* () {
+      const { handle } = yield* Interactions;
+      const server = { guildId: "200000000000000072" };
+      const guilds = yield* Guilds;
+      yield* guilds.update(server.guildId, { messageStyle: "classic", wyrSplit: true });
+      assert.include(textOf(yield* handle(command("wouldyourather", server))), "1️⃣");
+      yield* Effect.sleep("400 millis");
+      const { requests } = yield* FakeDiscord;
+      for (const emoji of ["1️⃣", "2️⃣"]) {
+        assert.isTrue(
+          requests.some(({ path }) => path.endsWith(`/reactions/${encodeURIComponent(emoji)}/@me`)),
+        );
+      }
     }),
   );
 

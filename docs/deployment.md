@@ -27,7 +27,7 @@ Keep `/gateway/events` private. Requests to it must be signed, but nothing outsi
 | `PUBLIC_URL`, `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | Daily messages through QStash                                                                                              |
 | `SCHEDULER`, `JOBS_SECRET`                                                            | `external` stops the built-in minute timer. Call `POST /jobs/daily` with the secret as a bearer token every minute instead |
 | `LOG_PRIVATE`, `LOG_GUILDS`                                                           | Joined and left server logs                                                                                                |
-| `LOG_VOTES`, `TOPGG_WEBHOOK_SECRET`, `TOPGG_AUTH`, `DSCBOT_AUTH` | Vote messages, see [votes](#votes) |
+| `LOG_VOTES`, `TOPGG_WEBHOOK_SECRET`, `TOPGG_AUTH`, `DSCBOT_AUTH`                      | Vote messages, see [votes](#votes)                                                                                         |
 | `AUTH`                                                                                | The status endpoint for the website                                                                                        |
 | `STRIPE_SECRET_KEY`                                                                   | `/sync`                                                                                                                    |
 | `TOPGG_TOKEN`, `REDIS_URL`, `REDIS_TOKEN`                                             | Server counts on top.gg and the website                                                                                    |
