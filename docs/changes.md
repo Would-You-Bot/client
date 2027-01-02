@@ -16,6 +16,8 @@
 - Error messages show an id instead of a stack trace.
 - `/info` shows shards instead of memory.
 - Custom questions can have up to 1,500 characters.
+- Questions that don't fit a server full of strangers are gone, and so are questions that were in the list twice. Every question and text was reviewed in all languages, see [translations](translations.md).
+- `/guide` has five pages.
 
 ## Message styles
 
