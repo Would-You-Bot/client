@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AmbientStrip } from "@/components/Apps/AmbientStrip";
 import { SCREENSHOT_WIDTH } from "@/constants/apps";
 import type { MobileApp } from "@/types/app";
 import { appAsset } from "@/utils/app-paths";
@@ -8,7 +9,7 @@ interface ScreenshotsProps {
 }
 
 export const Screenshots = ({ app }: ScreenshotsProps) => (
-  <ul className="grid snap-x snap-mandatory auto-cols-[14rem] grid-flow-col gap-4 overflow-x-auto p-4 sm:auto-cols-[16rem] sm:gap-5 sm:p-8">
+  <AmbientStrip light={app.screenshots.light}>
     {app.screenshots.captions.map((caption, index) => (
       <li key={caption} className="snap-center">
         <Image
@@ -18,9 +19,10 @@ export const Screenshots = ({ app }: ScreenshotsProps) => (
           height={app.screenshots.height}
           sizes="16rem"
           preload={index < 2}
+          draggable={false}
           className="h-auto w-full rounded-2xl"
         />
       </li>
     ))}
-  </ul>
+  </AmbientStrip>
 );

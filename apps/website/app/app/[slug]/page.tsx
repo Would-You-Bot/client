@@ -6,7 +6,6 @@ import { AppSchema } from "@/components/Apps/AppSchema";
 import { DownloadButtons } from "@/components/Apps/DownloadButtons";
 import { OtherApps } from "@/components/Apps/OtherApps";
 import { Screenshots } from "@/components/Apps/Screenshots";
-import { DitherPanel } from "@/components/DitherPanel";
 import { Page, PageHeading } from "@/components/Page";
 import { APP_DEVELOPER, MOBILE_APPS } from "@/constants/apps";
 import { appAsset, appPath, findApp } from "@/utils/app-paths";
@@ -69,9 +68,9 @@ const AppPage = async ({ params }: AppPageProps) => {
           </a>
         </p>
       </div>
-      <DitherPanel tone="split" className="mt-14">
+      <div className="mt-14">
         <Screenshots app={app} />
-      </DitherPanel>
+      </div>
       <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-5 text-pretty text-muted-foreground sm:text-lg">
           {app.description.map((paragraph) => (

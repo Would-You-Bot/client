@@ -42,6 +42,8 @@ export const MOBILE_APPS: ReadonlyArray<MobileApp> = [
     ],
     screenshots: {
       height: 1695,
+      light:
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAIAAAAiZtkUAAAAV0lEQVR42gFMALP/A/TGFoUKP7FRmP5FlO2pV/n0KgNQREga3fUeCgrJAiTfseJWOoYCJ+X5Llk06fEKA/n9XyydtcIdAq00BAUKB8ntKgP5BBUkw6/APTmEIWtRRmxiAAAAAElFTkSuQmCC",
       captions: [
         "The party game on one phone",
         "Tell the truth or do the dare",
@@ -79,6 +81,8 @@ export const MOBILE_APPS: ReadonlyArray<MobileApp> = [
     ],
     screenshots: {
       height: 1387,
+      light:
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAIAAAAiZtkUAAAAV0lEQVR42gFMALP/ATFn7/v67hUDF0z8C0uC82JpjAQJFAAB7xH2IPQPBLdSdzURJ2sC7d/2/yMI5BXqt9Q6AgQG8OHGAggLDAYT/RK+FfwF8QYHBO/ew71VH4QHBEwYAAAAAElFTkSuQmCC",
       captions: [
         "Act it out and let them guess",
         "Read it in secret, then act it out",

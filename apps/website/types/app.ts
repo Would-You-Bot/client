@@ -7,6 +7,7 @@ export interface AppDownload {
 
 export interface AppScreenshots {
   readonly height: number;
+  readonly light: string;
   readonly captions: ReadonlyArray<string>;
 }
 
