@@ -4,6 +4,7 @@ import { MAX_REPLAY_CHANNELS, type QuestionMode, QuestionType } from "@would-you
 import { Effect, Schema } from "effect";
 import { promptPanel } from "../../cards/settings/layout.ts";
 import { QUESTION_TYPE_CHOICES } from "../../constants/questions.ts";
+import { WEEKDAYS } from "../../constants/weekdays.ts";
 import type { ComponentContext, ComponentHandler, WithGuild } from "../../types/handler.ts";
 import {
   channelSelect,
@@ -15,6 +16,7 @@ import {
   v2,
 } from "../../utils/components.ts";
 import { replyNotice, update } from "../../utils/replies.ts";
+import { questionTypeOptions, weekdayOptions } from "../../utils/select-options.ts";
 
 type Context = WithGuild<ComponentContext>;
 
@@ -31,16 +33,6 @@ const isQuestionType = Schema.is(QuestionType);
 
 export const parseQuestionTypes = (values: ReadonlyArray<string>): ReadonlyArray<QuestionType> =>
   values.map((value) => LEGACY_QUESTION_TYPES[value] ?? value).filter(isQuestionType);
-
-export const WEEKDAYS = [
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-  "sunday",
-] as const;
 
 const MODE_OPTIONS: ReadonlyArray<{ label: string; value: QuestionMode; description: string }> = [
   { label: "Regular", value: "regular", description: "This changes it to use only default messages." },
@@ -132,32 +124,20 @@ export const settingsPrompts: ReadonlyArray<ComponentHandler> = [
   ]),
   prompt("dailyQuestionType", "Settings.dailyQuestionType", ({ guild }) => [
     row(
-      stringSelect(
-        "selectMenuQuestionType",
-        QUESTION_TYPE_CHOICES.map(({ name, value }) => ({
-          label: name,
-          value,
-          default: guild.dailyQuestionTypes.includes(value),
-        })),
-        {
-          placeholder: "Enable/Disable Question Types",
-          min_values: 1,
-          max_values: QUESTION_TYPE_CHOICES.length,
-        },
-      ),
+      stringSelect("selectMenuQuestionType", questionTypeOptions(guild), {
+        placeholder: "Enable/Disable Question Types",
+        min_values: 1,
+        max_values: QUESTION_TYPE_CHOICES.length,
+      }),
     ),
   ]),
   prompt("daySelection", "Settings.daysSelection", ({ guild, t }) => [
     row(
-      stringSelect(
-        "selectMenuDays",
-        WEEKDAYS.map((day, index) => ({
-          label: t(`Settings.select.${day}`),
-          value: String(index),
-          default: guild.dailyExcludedDays.includes(index),
-        })),
-        { placeholder: "Click on any of the days.", min_values: 0, max_values: WEEKDAYS.length - 1 },
-      ),
+      stringSelect("selectMenuDays", weekdayOptions(t, guild), {
+        placeholder: "Click on any of the days.",
+        min_values: 0,
+        max_values: WEEKDAYS.length - 1,
+      }),
     ),
   ]),
   prompt("customTypes", "Settings.button.setGlobal", ({ guild, t }) => [

@@ -1,6 +1,6 @@
 import type { LocalizationMap } from "discord-api-types/v10";
 import { Effect } from "effect";
-import { questionMessage } from "../cards/question.ts";
+import { questionMessage } from "../cards/games/question-card.ts";
 import { addReactions } from "../components/questions.ts";
 import type { QuestionGameId } from "../constants/questions.ts";
 import { Discord } from "../services/discord.ts";

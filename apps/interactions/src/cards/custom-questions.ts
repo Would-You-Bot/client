@@ -4,6 +4,8 @@ import { type APIContainerComponent, ButtonStyle } from "discord-api-types/v10";
 import { COLORS } from "../constants/colors.ts";
 import { PREMIUM_URL } from "../constants/links.ts";
 import { button, linkButton, panel, row, stringSelect } from "../utils/components.ts";
+import { pageButtons } from "../utils/page-buttons.ts";
+import { clampPage } from "../utils/paging.ts";
 
 const CATEGORIES = [
   { type: "wouldyourather", key: "WYR" },
@@ -51,18 +53,11 @@ export const customQuestionsPanel = (
   const pages = (selected === undefined ? groups : [selected]).flatMap((group) =>
     paginate(group.info, group.questions),
   );
-  const index = Math.min(Math.max(Math.trunc(page) || 0, 0), pages.length - 1);
+  const index = clampPage(page, pages.length);
   const current = pages[index];
   if (current === undefined) return null;
 
   const active = selected?.info.type ?? "all";
-  const navigate = (action: "first" | "previous" | "next" | "last", emoji: string, disabled: boolean) =>
-    button(
-      `wycustom_view_${action}_${active}_${index}`,
-      t(`wyCustom.success.paginator.${action}`),
-      ButtonStyle.Secondary,
-      { emoji, disabled },
-    );
   return panel({
     title: t("wyCustom.success.paginator.title"),
     description: `${t(`wyCustom.success.paginator.descCat${current.category.key}`)}\n\n${current.entries.join("\n\n")}`,
@@ -87,10 +82,12 @@ export const customQuestionsPanel = (
         ),
       ),
       row(
-        navigate("first", "⏪", index === 0),
-        navigate("previous", "◀️", index === 0),
-        navigate("next", "▶️", index === pages.length - 1),
-        navigate("last", "⏩", index === pages.length - 1),
+        ...pageButtons({
+          page: index,
+          pageCount: pages.length,
+          customId: (action) => `wycustom_view_${action}_${active}_${index}`,
+          label: (action) => t(`wyCustom.success.paginator.${action}`),
+        }),
       ),
     ],
   });

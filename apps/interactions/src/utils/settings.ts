@@ -1,5 +1,10 @@
 import { Guilds } from "@would-you/database";
-import { type GuildPatch, MAX_COOLDOWN_SECONDS, MIN_COOLDOWN_SECONDS } from "@would-you/domain";
+import {
+  canonicalTimezone,
+  type GuildPatch,
+  MAX_COOLDOWN_SECONDS,
+  MIN_COOLDOWN_SECONDS,
+} from "@would-you/domain";
 import type { APIInteraction } from "discord-api-types/v10";
 import { Effect, Option, Schema } from "effect";
 import { settingsPage } from "../cards/settings/index.ts";
@@ -40,11 +45,5 @@ export const parseCooldown = (
   return { milliseconds: Math.round(seconds.value * 1000) };
 };
 
-export const resolveTimezone = (value: string): string | null => {
-  if (!value.includes("/")) return null;
-  try {
-    return new Intl.DateTimeFormat("en-US", { timeZone: value }).resolvedOptions().timeZone;
-  } catch {
-    return null;
-  }
-};
+export const resolveTimezone = (value: string): string | null =>
+  value.includes("/") ? canonicalTimezone(value) : null;

@@ -1,8 +1,7 @@
 import { Effect } from "effect";
-import { leaderboardCard } from "../cards/leaderboard.ts";
+import { leaderboardCard } from "../cards/games/leaderboard-card.ts";
 import type { Command } from "../types/handler.ts";
 import { choiceOption, commandData } from "../utils/command-data.ts";
-import { gameMessage } from "../utils/game-message.ts";
 import { stringOption } from "../utils/interactions.ts";
 import { reply, replyNotice } from "../utils/replies.ts";
 
@@ -39,6 +38,6 @@ export const leaderboardCommand: Command = {
       userId: user.id,
       page: 0,
     });
-    return card === null ? replyNotice(t("Leaderboard.none")) : reply(gameMessage(card));
+    return card === null ? replyNotice(t("Leaderboard.none")) : reply(card.toMessage());
   }),
 };

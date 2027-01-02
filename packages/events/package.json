@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@webhook-sdk/core": "catalog:",
+    "@would-you/domain": "workspace:*",
     "discord-api-types": "catalog:",
     "effect": "catalog:"
   },

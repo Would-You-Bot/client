@@ -5,7 +5,7 @@ import { type Guild, isPremium } from "@would-you/domain";
 import { DailyMessageDue } from "@would-you/events";
 import type { RESTPostAPIWebhookWithTokenJSONBody } from "discord-api-types/v10";
 import { Clock, Context, Effect, Layer, Random } from "effect";
-import { dailyMessage } from "../cards/daily.ts";
+import { DailyCard } from "../cards/games/daily-card.ts";
 import { AppConfig } from "../config/app-config.ts";
 import {
   BROKEN_WEBHOOK_CODES,
@@ -175,10 +175,9 @@ export class DailyMessages extends Context.Service<
           }).pipe(Effect.provideService(Questions, questions));
           if (question === null) return yield* Effect.logWarning("There was no question for a daily message");
 
-          const { content, ...message } = dailyMessage(question, guild.questionMode, guild.dailyRoleId);
+          const card = new DailyCard(question, guild.questionMode, guild.dailyRoleId);
           const sent = yield* post(guildId, channelId, {
-            ...message,
-            ...(content == null ? {} : { content }),
+            ...card.toMessage(),
             username: (premium ? guild.webhookName : null) ?? DEFAULT_WEBHOOK_NAME,
             avatar_url: (premium ? guild.webhookAvatar : null) ?? LOGO_URL,
           } as RESTPostAPIWebhookWithTokenJSONBody);

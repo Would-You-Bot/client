@@ -1,12 +1,11 @@
 import { Votes } from "@would-you/database";
 import { MessageFlags } from "discord-api-types/v10";
 import { Effect } from "effect";
-import { resultsCard, voteLabels, votePercentages } from "../cards/results.ts";
+import { resultsCard, voteLabels, votePercentages } from "../cards/games/results-card.ts";
 import { Discord } from "../services/discord.ts";
 import type { ComponentHandler } from "../types/handler.ts";
 import type { MessageBody } from "../types/message.ts";
-import { gameMessage } from "../utils/game-message.ts";
-import { isV2, selectedValues } from "../utils/interactions.ts";
+import { selectedValues } from "../utils/interactions.ts";
 import { enableResults } from "../utils/old-messages.ts";
 import { deferUpdate, reply, replyNotice, update } from "../utils/replies.ts";
 import { parseResultRequest } from "../utils/result-request.ts";
@@ -21,8 +20,8 @@ const results: ComponentHandler = {
     const card = yield* resultsCard(t, request.voteId, request.view, request.page);
     if (card === null) return replyNotice(t("Voting.VotingResultsError"), "danger");
     return request.opens
-      ? reply({ ...gameMessage(card), flags: MessageFlags.Ephemeral })
-      : update(gameMessage(card, isV2(interaction.message) ? "v2" : "embed"));
+      ? reply(card.toMessage({ ephemeral: true }))
+      : update(card.toUpdateOf(interaction.message));
   }),
 };
 

@@ -1,4 +1,5 @@
 import { defineEvent } from "@webhook-sdk/core";
+import { ShardReport } from "@would-you/domain";
 import type { APIEntitlement, APIInteraction, APIUser } from "discord-api-types/v10";
 import { Predicate, Schema } from "effect";
 
@@ -41,24 +42,6 @@ const GuildChange = Schema.Struct({
   shardGuildCount: Schema.Int,
 });
 
-const Shard = Schema.Struct({
-  shardId: Schema.Int,
-  status: Schema.String,
-  ping: Schema.Int,
-  guildCount: Schema.Int,
-  memberCount: Schema.Int,
-  featuredGuilds: Schema.Array(
-    Schema.Struct({
-      id: Schema.String,
-      name: Schema.String,
-      features: Schema.Array(Schema.String),
-      memberCount: Schema.Int,
-      icon: Schema.NullOr(Schema.String),
-      vanityUrlCode: Schema.NullOr(Schema.String),
-    }),
-  ),
-});
-
 export const InteractionCreated = defineEvent("interaction.created", Schema.Struct({ interaction }));
 export const GuildJoined = defineEvent("guild.joined", GuildChange);
 export const GuildLeft = defineEvent("guild.left", GuildChange);
@@ -69,7 +52,7 @@ export const EntitlementChanged = defineEvent(
 );
 export const ShardsReported = defineEvent(
   "shards.reported",
-  Schema.Struct({ shardCount: Schema.Int, shards: Schema.Array(Shard) }),
+  Schema.Struct({ shardCount: Schema.Int, shards: Schema.Array(ShardReport) }),
 );
 
 export const gatewayEvents = [

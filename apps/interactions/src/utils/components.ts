@@ -21,6 +21,7 @@ import {
 } from "discord-api-types/v10";
 import { COLORS, type Tone } from "../constants/colors.ts";
 import type { MessageBody, PanelChild } from "../types/message.ts";
+import { defined } from "./defined.ts";
 
 export type Row = APIActionRowComponent<APIComponentInMessageActionRow>;
 
@@ -43,9 +44,9 @@ interface CollapsibleItem {
 }
 
 interface PanelOptions {
-  readonly title?: string;
-  readonly description?: string;
-  readonly color?: number;
+  readonly title?: string | undefined;
+  readonly description?: string | undefined;
+  readonly color?: number | undefined;
   readonly menu?: APIOverflowMenuComponent;
   readonly children?: ReadonlyArray<PanelChild>;
   readonly image?: string | undefined;
@@ -57,6 +58,8 @@ interface PanelOptions {
 
 const emojiOf = (emoji: string): APIMessageComponentEmoji =>
   /^\d{15,}$/.test(emoji) ? { id: emoji } : { name: emoji };
+
+const optionalEmoji = (emoji: string | undefined) => (emoji === undefined ? undefined : emojiOf(emoji));
 
 export const text = (content: string): APITextDisplayComponent => ({
   type: ComponentType.TextDisplay,
@@ -72,15 +75,16 @@ export const button = (
   customId: string,
   label: string,
   style: ButtonTone = ButtonStyle.Secondary,
-  options: { readonly emoji?: string; readonly disabled?: boolean } = {},
-): APIButtonComponent => ({
-  type: ComponentType.Button,
-  custom_id: customId,
-  label,
-  style,
-  ...(options.emoji === undefined ? {} : { emoji: emojiOf(options.emoji) }),
-  ...(options.disabled ? { disabled: true } : {}),
-});
+  { disabled, emoji }: { readonly emoji?: string; readonly disabled?: boolean } = {},
+): APIButtonComponent =>
+  defined({
+    type: ComponentType.Button as const,
+    custom_id: customId,
+    label,
+    style,
+    emoji: optionalEmoji(emoji),
+    disabled: disabled || undefined,
+  });
 
 export const emojiButton = (customId: string, emoji: string, style: ButtonTone): APIButtonComponent => ({
   type: ComponentType.Button,
@@ -89,13 +93,14 @@ export const emojiButton = (customId: string, emoji: string, style: ButtonTone):
   emoji: emojiOf(emoji),
 });
 
-export const linkButton = (label: string, url: string, emoji?: string): APIButtonComponent => ({
-  type: ComponentType.Button,
-  style: ButtonStyle.Link,
-  label,
-  url,
-  ...(emoji === undefined ? {} : { emoji: emojiOf(emoji) }),
-});
+export const linkButton = (label: string, url: string, emoji?: string): APIButtonComponent =>
+  defined({
+    type: ComponentType.Button as const,
+    style: ButtonStyle.Link as const,
+    label,
+    url,
+    emoji: optionalEmoji(emoji),
+  });
 
 export const channelSelect = (customId: string, placeholder: string): APIChannelSelectComponent => ({
   type: ComponentType.ChannelSelect,
@@ -128,12 +133,12 @@ export const overflowMenu = (
   groups: groups.map(({ label, items }) => ({
     label,
     components: items.map(({ customId, danger, description, emoji, label, url }) => {
-      const base = {
+      const base = defined({
         type: ComponentType.MenuActionItem as const,
         label,
-        ...(description === undefined ? {} : { description }),
-        ...(emoji === undefined ? {} : { emoji: emojiOf(emoji) }),
-      };
+        description,
+        emoji: optionalEmoji(emoji),
+      });
       return url === undefined
         ? {
             ...base,
@@ -147,12 +152,9 @@ export const overflowMenu = (
 
 export const collapsible = (items: ReadonlyArray<CollapsibleItem>): APICollapsibleComponent => ({
   type: ComponentType.Collapsible,
-  items: items.map(({ children, description, expanded, label }) => ({
-    label,
-    components: children,
-    ...(description === undefined ? {} : { description }),
-    ...(expanded === undefined ? {} : { expanded }),
-  })),
+  items: items.map(({ children, description, expanded, label }) =>
+    defined({ label, components: children, description, expanded }),
+  ),
 });
 
 export const fields = (items: ReadonlyArray<{ readonly name: string; readonly value: string }>) =>
