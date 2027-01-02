@@ -32,12 +32,16 @@ export async function BlogList() {
                     width={48}
                     height={48}
                     className="size-6 rounded-full"
+                    data-ai-ignore
                   />
                   <p>{data.date}</p>
                 </div>
               </div>
               {data.thumbnail?.large && (
-                <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border sm:w-64 sm:self-start">
+                <div
+                  className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border sm:w-64 sm:self-start"
+                  data-ai-ignore
+                >
                   <Image
                     src={data.thumbnail.large}
                     alt={data.thumbnail.alt || data.title}

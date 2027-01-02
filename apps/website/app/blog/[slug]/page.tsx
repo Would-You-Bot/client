@@ -80,6 +80,7 @@ const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
             width={80}
             height={80}
             className="size-10 rounded-full"
+            data-ai-ignore
           />
           <div className="text-sm">
             <p className="font-medium">{author.name}</p>

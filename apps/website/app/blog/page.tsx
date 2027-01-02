@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
-import { BlogList, BlogListSkeleton } from "@/app/blog/_components";
+import { BlogList } from "@/app/blog/_components";
 import { Page, PageHeading } from "@/components/Page";
 
 export const metadata: Metadata = {
@@ -35,9 +34,7 @@ const BlogPosts = () => (
       <span className="text-brand-red">Would</span> <span className="text-brand-blue">You</span> Blog
     </PageHeading>
     <div className="mt-10">
-      <Suspense fallback={<BlogListSkeleton />}>
-        <BlogList />
-      </Suspense>
+      <BlogList />
     </div>
   </Page>
 );
