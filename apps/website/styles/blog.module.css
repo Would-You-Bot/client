@@ -1,0 +1,47 @@
+.markdown {
+  @apply leading-relaxed;
+}
+
+.markdown img {
+  max-width: 70%;
+  height: auto;
+}
+
+.markdown img.horizontal {
+  width: 450px;
+}
+
+.markdown img.vertical {
+  height: 250px;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown blockquote {
+  @apply my-6;
+}
+
+.markdown h2 {
+  @apply mb-4 mt-8 text-3xl leading-snug text-foreground;
+}
+
+.markdown h3 {
+  @apply text-xl leading-snug text-foreground/90;
+}
+
+.markdown a {
+  @apply text-foreground underline;
+}
+
+.markdown pre {
+  @apply rounded-lg bg-background/80 px-2 py-1 text-sm;
+}
+
+.markdown ul {
+  @apply list-inside list-disc marker:text-foreground/50;
+}
+
+.markdown ol {
+  @apply list-inside list-decimal marker:text-foreground/50;
+}

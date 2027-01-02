@@ -1,46 +1,72 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-	"files": {
-		"includes": ["**", "!**/.vscode/launch.json"],
-		"ignoreUnknown": true
-	},
-	"formatter": {
-		"lineWidth": 120
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"preset": "recommended",
-			"correctness": {
-				"noUnusedImports": "error"
-			},
-			"style": {
-				"noNamespace": "error",
-				"noNegationElse": "error",
-				"noNonNullAssertion": "off",
-				"useCollapsedElseIf": "error",
-				"useShorthandAssign": "error",
-				"useConsistentArrayType": {
-					"level": "error",
-					"options": { "syntax": "shorthand" }
-				}
-			},
-			"suspicious": {
-				"noApproximativeNumericConstant": "error",
-				"noConstEnum": "off",
-				"noExplicitAny": "off",
-				"noMisrefactoredShorthandAssign": "error"
-			},
-			"complexity": {
-				"noCommaOperator": "off"
-			}
-		}
-	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
-	"vcs": {
-		"clientKind": "git",
-		"defaultBranch": "main",
-		"enabled": true,
-		"useIgnoreFile": true
-	}
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!packages/content/data", "!apps/website/public", "!apps/website/posts"],
+    "ignoreUnknown": true
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 110
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
+      },
+      "style": {
+        "useImportType": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noShadowRestrictedNames": "off"
+      }
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/website/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off",
+            "noStaticElementInteractions": "off",
+            "useKeyWithClickEvents": "off"
+          },
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "off",
+            "noDocumentCookie": "off",
+            "noUnknownAtRules": {
+              "level": "error",
+              "options": {
+                "ignore": ["tailwind"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

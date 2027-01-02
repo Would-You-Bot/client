@@ -1,0 +1,5 @@
+export const CUSTOM_QUESTIONS_PER_TYPE = 100;
+export const MAX_REPLAY_CHANNELS = 15;
+export const MIN_COOLDOWN_SECONDS = 2;
+export const MAX_COOLDOWN_SECONDS = 21_600;
+export const DAILY_MAX_LATENESS_MINUTES = 5;

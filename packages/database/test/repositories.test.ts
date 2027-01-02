@@ -1,0 +1,221 @@
+import { assert, layer } from "@effect/vitest";
+import { EMPTY_WELCOME_EMBED, type Question } from "@would-you/domain";
+import { Effect, Layer } from "effect";
+import {
+  Cooldowns,
+  DailyRuns,
+  GatewayShards,
+  GuildQuestions,
+  Guilds,
+  HigherLowerGames,
+  Questions,
+  RepositoriesLive,
+  Users,
+  Votes,
+} from "../src/index.ts";
+import { TestDatabase } from "../src/testing/index.ts";
+
+const question = (id: string, type: Question["type"] = "truth"): Question => ({
+  id,
+  type,
+  question: `Question ${id}`,
+  translations: { de: `Frage ${id}` },
+});
+
+layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 seconds" })(
+  "repositories",
+  (it) => {
+    it.effect("creates a server with defaults and keeps patched values", () =>
+      Effect.gen(function* () {
+        const guilds = yield* Guilds;
+        const created = yield* guilds.ensure("1");
+        assert.strictEqual(created.replayCooldownMs, 30_000);
+        assert.deepStrictEqual(created.dailyQuestionTypes, ["wouldyourather", "wwyd", "neverhaveiever"]);
+        assert.deepStrictEqual(created.welcomeEmbed, EMPTY_WELCOME_EMBED);
+
+        const updated = yield* guilds.update("1", {
+          dailyExcludedDays: [5, 6],
+          dailyQuestionTypes: ["truth"],
+          welcomeEmbed: { ...EMPTY_WELCOME_EMBED, title: "Hello", titleUrl: "https://example.com" },
+        });
+        assert.deepStrictEqual(updated.dailyExcludedDays, [5, 6]);
+        assert.deepStrictEqual(updated.dailyQuestionTypes, ["truth"]);
+        assert.strictEqual(updated.welcomeEmbed.titleUrl, "https://example.com");
+        assert.deepStrictEqual(yield* guilds.find("1"), updated);
+        assert.isNull(yield* guilds.find("missing"));
+      }),
+    );
+
+    it.effect("keeps the later premium end date", () =>
+      Effect.gen(function* () {
+        const guilds = yield* Guilds;
+        const late = new Date("2030-01-01T00:00:00Z");
+        const early = new Date("2029-01-01T00:00:00Z");
+        yield* guilds.grantPremium("premium", { expiresAt: late, userId: "9" });
+        const kept = yield* guilds.grantPremium("premium", { expiresAt: early, userId: null });
+        assert.deepStrictEqual(kept.premiumExpiresAt, late);
+        assert.strictEqual(kept.premiumUserId, "9");
+        yield* guilds.revokePremium("premium");
+        assert.isFalse((yield* guilds.ensure("premium")).premium);
+      }),
+    );
+
+    it.effect("draws questions by source and starts over when all were used", () =>
+      Effect.gen(function* () {
+        const guilds = yield* Guilds;
+        const questions = yield* Questions;
+        const custom = yield* GuildQuestions;
+        yield* guilds.ensure("q");
+        yield* questions.seed([question("t1"), question("t2"), question("d1", "dare")]);
+        yield* custom.add([{ guildId: "q", id: "c1", type: "truth", question: "Custom" }]);
+
+        const regular = yield* questions.pick({
+          type: "truth",
+          source: "regular",
+          guildId: "q",
+          avoidRepeats: false,
+        });
+        assert.isFalse(regular?.custom);
+        const own = yield* questions.pick({
+          type: "truth",
+          source: "custom",
+          guildId: "q",
+          avoidRepeats: false,
+        });
+        assert.strictEqual(own?.id, "c1");
+        const fallback = yield* questions.pick({
+          type: "dare",
+          source: "custom",
+          guildId: "q",
+          avoidRepeats: false,
+        });
+        assert.strictEqual(fallback?.id, "d1");
+
+        const mixed = { type: "truth", source: "mixed", guildId: "q", avoidRepeats: true } as const;
+        const seen = new Set<string | undefined>();
+        for (let index = 0; index < 3; index++) seen.add((yield* questions.pick(mixed))?.id);
+        assert.deepStrictEqual(seen, new Set(["t1", "t2", "c1"]));
+        assert.isNotNull(yield* questions.pick(mixed));
+      }),
+    );
+
+    it.effect("moves a vote instead of counting it twice", () =>
+      Effect.gen(function* () {
+        const votes = yield* Votes;
+        yield* votes.create({
+          id: "v",
+          guildId: null,
+          channelId: "1",
+          type: "wouldyourather",
+          question: "?",
+        });
+        assert.deepStrictEqual(yield* votes.cast("v", "a", "one"), { one: 1, two: 0 });
+        assert.deepStrictEqual(yield* votes.cast("v", "a", "two"), { one: 0, two: 1 });
+        const users = yield* Users;
+        assert.isTrue(yield* users.toggleVotePrivacy("a"));
+        assert.deepStrictEqual(yield* votes.voters("v", "two", { limit: 10, offset: 0 }), [
+          { userId: "a", votePrivacy: true },
+        ]);
+      }),
+    );
+
+    it.effect("counts usage and ranks scores", () =>
+      Effect.gen(function* () {
+        const guilds = yield* Guilds;
+        const users = yield* Users;
+        yield* guilds.ensure("s");
+        yield* users.countUse("u1", "wwyd", "commandUses");
+        yield* users.countUse("u1", "wwyd", "commandUses");
+        yield* users.recordScore("u1", "s", 4);
+        yield* users.recordScore("u1", "s", 2);
+        yield* users.recordScore("u2", "s", 4);
+        yield* users.recordScore("u3", "s", 1);
+        const board = yield* users.leaderboard("s", { limit: 10, offset: 0 });
+        assert.strictEqual(board.total, 3);
+        assert.deepStrictEqual(
+          board.rows.map(({ rank, score }) => [rank, score]),
+          [
+            [1, 4],
+            [1, 4],
+            [3, 1],
+          ],
+        );
+      }),
+    );
+
+    it.effect("accepts only one answer for each round of higher or lower", () =>
+      Effect.gen(function* () {
+        const games = yield* HigherLowerGames;
+        yield* games.create({
+          id: "g",
+          creatorId: "1",
+          guildId: null,
+          score: 0,
+          currentItemId: "b",
+          previousItemIds: ["a"],
+          finished: false,
+        });
+        assert.isTrue(yield* games.advance("g", 0, "c"));
+        assert.isFalse(yield* games.advance("g", 0, "d"));
+        const game = yield* games.find("g");
+        assert.deepStrictEqual(game?.previousItemIds, ["a", "b"]);
+        assert.strictEqual(game?.score, 1);
+      }),
+    );
+
+    it.effect("runs cooldowns and sums the shard counts", () =>
+      Effect.gen(function* () {
+        const cooldowns = yield* Cooldowns;
+        assert.isNull(yield* cooldowns.start("k", 60_000));
+        assert.instanceOf(yield* cooldowns.start("k", 60_000), Date);
+        const shards = yield* GatewayShards;
+        const shard = { status: "Ready", ping: 1, memberCount: 5, featuredGuilds: [] };
+        yield* shards.report(2, [
+          { ...shard, shardId: 0, guildCount: 3 },
+          { ...shard, shardId: 1, guildCount: 4 },
+        ]);
+        yield* shards.setGuildCount(1, 5);
+        assert.strictEqual(yield* shards.guildCount, 8);
+      }),
+    );
+
+    it.effect("claims each daily message once, in the server's own time zone", () =>
+      Effect.gen(function* () {
+        const guilds = yield* Guilds;
+        const runs = yield* DailyRuns;
+        const daily = { dailyEnabled: true, dailyChannelId: "1" } as const;
+        yield* guilds.update("berlin", { ...daily, dailyTimezone: "Europe/Berlin", dailyTime: "12:00" });
+        yield* guilds.update("late", { ...daily, dailyTimezone: "Europe/Berlin", dailyTime: "23:59" });
+        yield* guilds.update("dst", { ...daily, dailyTimezone: "America/New_York", dailyTime: "02:30" });
+        yield* guilds.update("off", {
+          ...daily,
+          dailyTimezone: "UTC",
+          dailyTime: "11:00",
+          dailyExcludedDays: [0],
+        });
+
+        const noon = new Date("2027-01-04T11:00:20Z");
+        assert.strictEqual((yield* runs.claimDue(noon, new Date("2027-01-04T11:00:10Z"))).length, 0);
+        const due = yield* runs.claimDue(noon);
+        assert.deepStrictEqual(
+          due.map(({ guildId, localDate }) => [guildId, localDate]),
+          [["berlin", "2027-01-04"]],
+        );
+        assert.strictEqual((yield* runs.claimDue(noon)).length, 1);
+        yield* runs.markQueued(due);
+        assert.strictEqual((yield* runs.claimDue(noon)).length, 0);
+
+        const pastMidnight = yield* runs.claimDue(new Date("2027-01-04T23:01:00Z"));
+        assert.deepStrictEqual(
+          pastMidnight.map(({ guildId, localDate }) => [guildId, localDate]),
+          [["late", "2027-01-04"]],
+        );
+        const spring = yield* runs.claimDue(new Date("2027-03-14T07:31:00Z"));
+        assert.deepStrictEqual(
+          spring.map(({ guildId, localDate }) => [guildId, localDate]),
+          [["dst", "2027-03-14"]],
+        );
+      }),
+    );
+  },
+);

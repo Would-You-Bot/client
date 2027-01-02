@@ -1,9 +1,10 @@
-Dockerfile
-.dockerignore
-node_modules
-npm-debug.log
-README.md
+**/node_modules
+**/dist
+**/.turbo
 .git
 .env
-dist
-docker-compose.yaml
+.env.*
+*.tgz
+dumps
+migration-reports
+**/.next

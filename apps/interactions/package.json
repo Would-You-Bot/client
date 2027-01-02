@@ -1,0 +1,38 @@
+{
+  "name": "@would-you/interactions",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node dist/main.mjs",
+    "test": "vitest run",
+    "commands:register": "node --env-file-if-exists=../../.env src/register.ts",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@discordjs/core": "catalog:",
+    "@discordjs/rest": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@napi-rs/canvas": "^1.2.1",
+    "@webhook-sdk/core": "catalog:",
+    "@would-you/billing": "workspace:*",
+    "@would-you/content": "workspace:*",
+    "@would-you/database": "workspace:*",
+    "@would-you/domain": "workspace:*",
+    "@would-you/events": "workspace:*",
+    "aws4fetch": "^1.0.20",
+    "discord-api-types": "catalog:",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "@would-you/tsconfig": "workspace:*",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

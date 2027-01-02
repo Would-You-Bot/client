@@ -1,0 +1,58 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0d74cb57-1f67-41f1-af8f-0d75f290048d",
+  "prevIds": ["7bc3b412-6ca6-453e-8a42-6c747306c77f"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "guilds", "message_style"],
+      "writes": [
+        "s|col|public.guilds.message_style",
+        "n|col|public.guilds.message_style",
+        "e|col|public.guilds.message_style"
+      ],
+      "reads": ["n|tbl|public.guilds", "n|sch|public"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "guilds"],
+      "writes": [
+        "s|ck|public.guilds.guilds_message_style_check",
+        "n|ck|public.guilds.guilds_message_style_check",
+        "e|ck|public.guilds.guilds_message_style_check",
+        "n|con|public.guilds.guilds_message_style_check"
+      ],
+      "reads": ["n|tbl|public.guilds", "n|sch|public", "n|col|public.guilds.message_style"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "guilds",
+        "name": "message_style",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'embed'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "guilds",
+        "name": "guilds_message_style_check",
+        "value": "\"message_style\" IN ('embed', 'card', 'classic')",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

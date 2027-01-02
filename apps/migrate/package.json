@@ -1,0 +1,28 @@
+{
+  "name": "@would-you/migrate",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "seed": "node --env-file-if-exists=../../.env src/seed.ts",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "@would-you/content": "workspace:*",
+    "@would-you/database": "workspace:*",
+    "@would-you/domain": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:",
+    "mongodb": "^8.0.0"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "@would-you/tsconfig": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

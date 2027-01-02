@@ -1,0 +1,64 @@
+name: would-you
+services:
+  nirn-proxy:
+    image: ghcr.io/davfsa/nirn-proxy:v0.0.32e
+    restart: unless-stopped
+    environment:
+      REQUEST_TIMEOUT: "30000"
+      ENABLE_METRICS: "false"
+    mem_limit: 128m
+
+  interactions:
+    build:
+      context: .
+      target: interactions
+    image: would-you/interactions
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DISCORD_API_URL: http://nirn-proxy:8080/api
+      DATABASE_MAX_CONNECTIONS: "10"
+    expose: ["3000"]
+    depends_on: [nirn-proxy]
+    mem_limit: 512m
+
+  gateway:
+    build:
+      context: .
+      target: gateway
+    image: would-you/gateway
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DISCORD_API_URL: http://nirn-proxy:8080/api
+      INTERACTIONS_URL: http://interactions:3000
+    depends_on:
+      interactions:
+        condition: service_healthy
+    profiles: [gateway]
+    mem_limit: 256m
+
+  website:
+    build:
+      context: .
+      target: website
+    image: would-you/website
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "2123"
+    ports: ["127.0.0.1:${WEBSITE_PORT:-2123}:2123"]
+    profiles: [website]
+    mem_limit: 512m
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    image: would-you/migrate
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_MAX_CONNECTIONS: "5"
+    command: ["sleep", "infinity"]
+    profiles: [migrate]
