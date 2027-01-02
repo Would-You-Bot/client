@@ -62,6 +62,14 @@ describe("servers", () => {
     });
   });
 
+  it("gives premium back to servers that renewed after the old bot had already ended it", () => {
+    const premiumExpiration = new Date("2027-01-21T00:00:00Z");
+    const renewed = transformGuild({ guildID: "1", premium: 0, premiumExpiration });
+    const ended = transformGuild({ guildID: "2", premium: 0, premiumExpiration: null });
+    assert.deepInclude(renewed.rows.guilds?.[0], { premium: true, premiumExpiresAt: premiumExpiration });
+    assert.isFalse(ended.rows.guilds?.[0]?.premium);
+  });
+
   it("keeps questions that share an id and reports what cannot be kept", () => {
     const { notes, rows } = transformGuild({
       guildID: "1",

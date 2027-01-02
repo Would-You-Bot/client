@@ -30,6 +30,7 @@ export const saveAndShow = Effect.fn("settings.saveAndShow")(function* (
 const CooldownSeconds = Schema.FiniteFromString.check(
   Schema.isBetween({ minimum: 0, maximum: Number.MAX_SAFE_INTEGER }),
 );
+const PLAIN_NUMBER = /^\d*\.?\d+$/;
 const decodeSeconds = Schema.decodeUnknownOption(CooldownSeconds);
 
 export type CooldownProblem =
@@ -38,7 +39,7 @@ export type CooldownProblem =
 export const parseCooldown = (
   value: string,
 ): { readonly milliseconds: number } | { readonly problem: CooldownProblem } => {
-  const seconds = value === "" ? Option.none() : decodeSeconds(value);
+  const seconds = PLAIN_NUMBER.test(value) ? decodeSeconds(value) : Option.none();
   if (Option.isNone(seconds)) return { problem: "Settings.cooldownInvalid" };
   if (seconds.value < MIN_COOLDOWN_SECONDS) return { problem: "Settings.replayCooldownMin" };
   if (seconds.value > MAX_COOLDOWN_SECONDS) return { problem: "Settings.cooldownTooLong" };

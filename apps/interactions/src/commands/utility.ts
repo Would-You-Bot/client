@@ -105,6 +105,8 @@ const info: Command = {
   }),
 };
 
+const latencyText = (milliseconds: number) => (milliseconds < 0 ? "**–**" : `**${milliseconds}**ms`);
+
 const ping: Command = {
   access: "server",
   cooldown: true,
@@ -126,7 +128,7 @@ const ping: Command = {
           title: t("Ping.embed.title"),
           description: [
             `**${t("Ping.embed.client")}**\n> **${Math.abs(now - createdAt(interaction.id))}**ms`,
-            `**${t("Ping.embed.api")}**\n> **${Math.max(0, shard?.ping ?? 0)}**ms`,
+            `**${t("Ping.embed.api")}**\n> ${latencyText(shard?.ping ?? -1)}`,
           ].join("\n\n"),
           footer: t("Ping.embed.footer"),
           timestamp: true,

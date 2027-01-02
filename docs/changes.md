@@ -59,4 +59,6 @@ The history of the old bot was checked for earlier fixes.
 | Missing time zones and `24:00`                                                    | Repaired by the migration, checked when saved                |
 | Leaderboard showed undefined or zero scores                                       | `NOT NULL` columns, zero scores left out                     |
 | Memory leaks from caches and page timers                                          | No server cache beyond a summary, no page state in memory    |
+| Renewed servers lost premium, so their daily avatar and name were ignored         | Premium and its end date are saved together, migration fixed |
+| Higher or Lower edited its first message too early and could lose the game        | The game is the first message, nothing is overwritten        |
 | The bot welcomed bots                                                             | Bots are ignored                                             |

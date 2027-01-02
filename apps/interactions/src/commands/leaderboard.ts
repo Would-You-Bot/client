@@ -41,6 +41,6 @@ export const leaderboardCommand: Command = {
     });
     return card === null
       ? replyNotice(t("Leaderboard.none"))
-      : reply(card.toMessage({ format: cardFormat(guild) }));
+      : reply(card.toMessage({ ephemeral: true, format: cardFormat(guild) }));
   }),
 };
