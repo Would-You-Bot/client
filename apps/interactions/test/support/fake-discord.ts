@@ -16,9 +16,13 @@ const readBody = async (request: IncomingMessage) => {
   return text.startsWith("{") ? JSON.parse(text) : { raw: text };
 };
 
+export const DISCORD_PREMIUM_SERVER_ID = "210000000000000012";
+
 const answer = (method: string, path: string): unknown => {
   if (path.endsWith("/emojis")) return { items: [] };
   if (path.endsWith("/commands")) return [];
+  if (path.endsWith("/entitlements"))
+    return [{ id: "700000000000000001", guild_id: DISCORD_PREMIUM_SERVER_ID, ends_at: null, deleted: false }];
   if (/\/users\/\d+$/.test(path)) return { id: path.split("/").at(-1), username: "voter", avatar: null };
   if (method === "POST" && /\/channels\/\d+\/webhooks$/.test(path))
     return { id: "400000000000000001", token: "token" };

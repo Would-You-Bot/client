@@ -10,6 +10,7 @@ import { AppConfig } from "../../src/config/app-config.ts";
 import { AvatarStorage } from "../../src/services/avatar-storage.ts";
 import { DailyMessages } from "../../src/services/daily-messages.ts";
 import { Discord } from "../../src/services/discord.ts";
+import { DiscordPremium } from "../../src/services/discord-premium.ts";
 import { GatewayEvents } from "../../src/services/gateway-events.ts";
 import { HigherLowerImages } from "../../src/services/higher-lower-images.ts";
 import { Interactions } from "../../src/services/interactions.ts";
@@ -20,6 +21,16 @@ import { Welcomes } from "../../src/services/welcomes.ts";
 import { FakeDiscord } from "./fake-discord.ts";
 
 export const APPLICATION_ID = "100000000000000001";
+export const PAYING_SERVER_ID = "210000000000000011";
+
+const paidSubscription = () => ({
+  id: "sub_paid",
+  status: "active",
+  cancel_at: null,
+  cancel_at_period_end: false,
+  metadata: { serverId: PAYING_SERVER_ID },
+  items: { data: [{ current_period_start: 0, current_period_end: Math.floor(Date.now() / 1000) + 86_400 }] },
+});
 
 const question = (type: Question["type"]): Question => ({
   id: `${type}-1`,
@@ -63,11 +74,22 @@ const SeedLive = Layer.effectDiscard(
   }),
 );
 
+const FakeStripeLive = Layer.succeed(
+  StripeClient,
+  StripeClient.fromStripe({
+    subscriptions: {
+      search: async ({ query }: { query: string }) => ({
+        data: query.includes(PAYING_SERVER_ID) ? [paidSubscription()] : [],
+      }),
+    },
+  } as unknown as Parameters<typeof StripeClient.fromStripe>[0]),
+);
+
 const IntegrationsLive = Layer.mergeAll(
   AvatarStorage.layer,
   HigherLowerImages.layer,
   ServerLogs.layer,
-  Subscriptions.layer.pipe(Layer.provide(StripeClient.layer)),
+  Subscriptions.layer.pipe(Layer.provide(FakeStripeLive)),
   VoteLogs.layer,
   Welcomes.layer,
 ).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));
@@ -78,7 +100,7 @@ const WebhooksLive = Webhooks.layer.pipe(
 );
 
 export const TestServices = Layer.mergeAll(DailyMessages.layer, GatewayEvents.layer).pipe(
-  Layer.provideMerge(Interactions.layer),
+  Layer.provideMerge(Layer.mergeAll(Interactions.layer, DiscordPremium.layer)),
   Layer.provideMerge(WebhooksLive),
   Layer.provideMerge(IntegrationsLive),
   Layer.provideMerge(SeedLive),

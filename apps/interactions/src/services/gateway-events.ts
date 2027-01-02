@@ -1,4 +1,5 @@
 import type { ReceivedEvent } from "@webhook-sdk/core";
+import type { BillingError } from "@would-you/billing";
 import { ChannelWebhooks, type DatabaseError, GatewayShards, Guilds } from "@would-you/database";
 import {
   EntitlementChanged,
@@ -9,23 +10,25 @@ import {
   MemberJoined,
   ShardsReported,
 } from "@would-you/events";
-import { Clock, Context, Effect, FiberSet, Layer } from "effect";
+import { Context, Effect, FiberSet, Layer } from "effect";
+import { DiscordPremium } from "./discord-premium.ts";
 import { Interactions } from "./interactions.ts";
 import { ServerLogs } from "./server-logs.ts";
 import { Welcomes } from "./welcomes.ts";
 
-const DEFAULT_PREMIUM_DAYS = 30;
-
 export class GatewayEvents extends Context.Service<
   GatewayEvents,
   {
-    readonly handle: (event: ReceivedEvent<GatewayEvent>) => Effect.Effect<void, DatabaseError>;
+    readonly handle: (
+      event: ReceivedEvent<GatewayEvent>,
+    ) => Effect.Effect<void, BillingError | DatabaseError>;
   }
 >()("@would-you/interactions/services/GatewayEvents") {
   static readonly layer = Layer.effect(
     GatewayEvents,
     Effect.gen(function* () {
       const interactions = yield* Interactions;
+      const discordPremium = yield* DiscordPremium;
       const serverLogs = yield* ServerLogs;
       const welcomes = yield* Welcomes;
       const guilds = yield* Guilds;
@@ -62,23 +65,6 @@ export class GatewayEvents extends Context.Service<
         if (guild !== null) yield* welcomes.send(guild, server, user);
       });
 
-      const entitlementChanged = Effect.fn("GatewayEvents.entitlementChanged")(function* ({
-        change,
-        entitlement,
-      }: typeof EntitlementChanged.data.Type) {
-        const guildId = entitlement.guild_id;
-        if (guildId === undefined) return;
-        if (change === "deleted") return yield* guilds.revokePremium(guildId);
-        const now = yield* Clock.currentTimeMillis;
-        yield* guilds.grantPremium(guildId, {
-          userId: entitlement.user_id ?? null,
-          expiresAt:
-            entitlement.ends_at == null
-              ? new Date(now + DEFAULT_PREMIUM_DAYS * 86_400_000)
-              : new Date(entitlement.ends_at),
-        });
-      });
-
       return GatewayEvents.of({
         handle: (event) => {
           switch (event.type) {
@@ -93,7 +79,7 @@ export class GatewayEvents extends Context.Service<
             case MemberJoined.type:
               return memberJoined(event.data);
             case EntitlementChanged.type:
-              return entitlementChanged(event.data);
+              return discordPremium.change(event.data);
             case ShardsReported.type:
               return shards.report(event.data.shardCount, event.data.shards);
           }

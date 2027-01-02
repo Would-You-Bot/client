@@ -1,0 +1,2 @@
+export const ONGOING_PREMIUM_MS = 3 * 86_400_000;
+export const ENTITLEMENT_PAGE_SIZE = 100;

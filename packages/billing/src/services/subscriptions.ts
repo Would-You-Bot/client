@@ -10,6 +10,10 @@ export class Subscriptions extends Context.Service<
   Subscriptions,
   {
     readonly findActive: (guildId: string) => Effect.Effect<ActiveSubscription | null, BillingError>;
+    readonly end: (
+      guildId: string,
+      subscriptionId: string | null,
+    ) => Effect.Effect<void, BillingError | DatabaseError>;
     readonly sync: (subscriptionId: string) => Effect.Effect<void, BillingError | DatabaseError>;
   }
 >()("@would-you/billing/services/Subscriptions") {
@@ -32,7 +36,7 @@ export class Subscriptions extends Context.Service<
         );
       });
 
-      const end = Effect.fn("Subscriptions.end")(function* (guildId: string, subscriptionId: string) {
+      const end = Effect.fn("Subscriptions.end")(function* (guildId: string, subscriptionId: string | null) {
         const guild = yield* guilds.find(guildId);
         if (guild === null || (guild.premium && guild.premiumExpiresAt === null)) return;
         const other = yield* findOther(guildId, subscriptionId);
@@ -42,6 +46,7 @@ export class Subscriptions extends Context.Service<
 
       return Subscriptions.of({
         findActive: (guildId) => findOther(guildId, null),
+        end,
         sync: Effect.fn("Subscriptions.sync")(function* (subscriptionId: string) {
           const subscription = yield* stripe.call("subscriptions.retrieve", (client) =>
             client.subscriptions.retrieve(subscriptionId),

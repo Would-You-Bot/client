@@ -6,9 +6,7 @@ import { generateState } from "oslo/oauth2";
 import { COOKIES, OAUTH_SCOPES, SESSION_SECONDS } from "@/constants/auth";
 import { signJwt } from "@/helpers/jwt";
 import { discordOAuthClient } from "@/helpers/oauth";
-import { customerOf } from "@/lib/customer";
 import { discordUser } from "@/lib/discord-user";
-import { runtime } from "@/lib/runtime";
 import { saveServers } from "@/lib/server-list";
 import { safeRedirect } from "@/utils/safe-redirect";
 
@@ -41,13 +39,9 @@ const finishLogin = async (code: string) => {
   if (missing.length > 0) throw new Error(`The login is missing the scopes ${missing.join(", ")}`);
 
   const { profile, servers } = await discordUser(access_token);
-  const [customerId] = await Promise.all([
-    runtime.runPromise(customerOf(profile)),
-    saveServers(profile.id, servers),
-  ]);
-  const user = { ...profile, customerId };
+  await saveServers(profile.id, servers);
   const discord = { access_token, refresh_token, exp: Date.now() + expires_in * 1000 };
-  return { accessToken: await signJwt({ ...user, discord }), idToken: await signJwt(user) };
+  return { accessToken: await signJwt({ ...profile, discord }), idToken: await signJwt({ ...profile }) };
 };
 
 export async function GET(request: NextRequest) {

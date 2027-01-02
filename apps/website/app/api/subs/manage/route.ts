@@ -1,24 +1,28 @@
 import { StripeClient } from "@would-you/billing";
 import { Effect } from "effect";
 import { redirect } from "next/navigation";
+import { MANAGE_PATH, PREMIUM_PATH } from "@/constants/site";
 import { getAuthTokenOrNull } from "@/helpers/oauth/helpers";
+import { findCustomer } from "@/lib/customer";
 import { websiteUrl } from "@/lib/env";
 import { problem } from "@/lib/respond";
 import { runtime } from "@/lib/runtime";
 
-const openPortal = Effect.fn("openPortal")(function* (customer: string) {
+const openPortal = Effect.fn("openPortal")(function* (userId: string) {
+  const customer = yield* findCustomer(userId);
+  if (customer === null) return PREMIUM_PATH;
   const { call } = yield* StripeClient;
   const session = yield* call("billingPortal.sessions.create", (stripe) =>
-    stripe.billingPortal.sessions.create({ customer, return_url: websiteUrl("/premium") }),
+    stripe.billingPortal.sessions.create({ customer, return_url: websiteUrl(PREMIUM_PATH) }),
   );
   return session.url;
 });
 
 export async function GET() {
   const session = await getAuthTokenOrNull();
-  if (session === null) return problem(401, "You must be logged in to manage your subscriptions");
+  if (session === null) redirect(`/login?redirect=${encodeURIComponent(MANAGE_PATH)}`);
 
-  const url = await runtime.runPromise(openPortal(session.payload.customerId)).catch((error: unknown) => {
+  const url = await runtime.runPromise(openPortal(session.payload.id)).catch((error: unknown) => {
     console.error("The billing portal could not be opened", error);
     return null;
   });

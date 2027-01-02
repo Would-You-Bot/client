@@ -60,5 +60,10 @@ The history of the old bot was checked for earlier fixes.
 | Leaderboard showed undefined or zero scores                                       | `NOT NULL` columns, zero scores left out                     |
 | Memory leaks from caches and page timers                                          | No server cache beyond a summary, no page state in memory    |
 | Renewed servers lost premium, so their daily avatar and name were ignored         | Premium and its end date are saved together, migration fixed |
+| Premium stopped for an hour or more at every renewal, until Stripe was paid       | Premium stays on while Stripe still charges the renewal      |
+| A server could get a second subscription while its renewal was open               | The checkout also asks Stripe                                |
+| Premium bought on Discord stopped after 30 days although it was still paid        | Ongoing Discord subscriptions are renewed every 10 minutes   |
+| Losing Discord premium also removed premium paid with Stripe or given for life    | Premium ends only when nothing else pays for the server      |
+| The website login failed when Stripe did not answer                               | The Stripe customer is created at the checkout               |
 | Higher or Lower edited its first message too early and could lose the game        | The game is the first message, nothing is overwritten        |
 | The bot welcomed bots                                                             | Bots are ignored                                             |

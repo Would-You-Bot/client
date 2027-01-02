@@ -17,6 +17,7 @@ export const subscriptionOfEvent = (event: Stripe.Event): string | null => {
     case "customer.subscription.deleted":
       return event.data.object.id;
     case "invoice.paid":
+    case "invoice.payment_failed":
     case "invoice.payment_succeeded": {
       const invoice: Stripe.Invoice & { readonly subscription?: unknown } = event.data.object;
       return idOf(invoice.parent?.subscription_details?.subscription) ?? idOf(invoice.subscription);

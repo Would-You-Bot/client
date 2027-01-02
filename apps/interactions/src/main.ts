@@ -19,6 +19,7 @@ import { DailyEndpoint } from "./services/daily-endpoint.ts";
 import { DailyMessages } from "./services/daily-messages.ts";
 import { Directories } from "./services/directories.ts";
 import { Discord } from "./services/discord.ts";
+import { DiscordPremium } from "./services/discord-premium.ts";
 import { GatewayEvents } from "./services/gateway-events.ts";
 import { HigherLowerImages } from "./services/higher-lower-images.ts";
 import { InteractionVerifier } from "./services/interaction-verifier.ts";
@@ -47,7 +48,7 @@ const IntegrationsLive = Layer.mergeAll(
 ).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));
 
 const ServicesLive = Layer.mergeAll(DailyEndpoint.layer, DailyMessages.layer, GatewayEvents.layer).pipe(
-  Layer.provideMerge(Interactions.layer),
+  Layer.provideMerge(Layer.mergeAll(Interactions.layer, DiscordPremium.layer)),
   Layer.provideMerge(WebhooksLive),
   Layer.provideMerge(IntegrationsLive),
   Layer.provideMerge(DataLive),

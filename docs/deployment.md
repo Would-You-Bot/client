@@ -69,7 +69,7 @@ It listens on `127.0.0.1:2123` and needs no secrets during the build. It reads t
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`          | Checkout, the billing portal and `<WEBSITE_URL>/api/webhook`               |
 | `PREMIUM_MONTHLY_PRICE_ID`, `PREMIUM_YEARLY_PRICE_ID` | The two prices, called `NEXT_PUBLIC_PREMIUM_*` before                      |
 
-The Stripe webhook needs the events `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` and `invoice.paid`.
+The Stripe webhook needs the events `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`.
 
 ## Moving over from the old bot
 

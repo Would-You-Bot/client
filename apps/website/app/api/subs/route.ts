@@ -1,10 +1,12 @@
-import { StripeClient } from "@would-you/billing";
+import { StripeClient, Subscriptions } from "@would-you/billing";
 import { Guilds } from "@would-you/database";
 import { isPremium } from "@would-you/domain";
 import { Effect } from "effect";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthTokenOrNull } from "@/helpers/oauth/helpers";
+import type { IdTokenData } from "@/helpers/oauth/types";
+import { customerOf } from "@/lib/customer";
 import { requireEnv, websiteUrl } from "@/lib/env";
 import { problem } from "@/lib/respond";
 import { runtime } from "@/lib/runtime";
@@ -20,15 +22,16 @@ const priceOf = (plan: Plan): string =>
   requireEnv(plan === "monthly" ? "PREMIUM_MONTHLY_PRICE_ID" : "PREMIUM_YEARLY_PRICE_ID");
 
 const hasPremium = Effect.fn("checkout.hasPremium")(function* (serverId: string) {
-  return isPremium(yield* (yield* Guilds).find(serverId), Date.now());
+  if (isPremium(yield* (yield* Guilds).find(serverId), Date.now())) return true;
+  return (yield* (yield* Subscriptions).findActive(serverId)) !== null;
 });
 
 const createCheckout = Effect.fn("checkout.create")(function* (
   { plan, serverId }: z.infer<typeof Checkout>,
-  userId: string,
-  customer: string,
+  user: Pick<IdTokenData, "id" | "username">,
 ) {
   const { call } = yield* StripeClient;
+  const customer = yield* customerOf(user);
   const price = priceOf(plan);
   const session = yield* call("checkout.sessions.create", (stripe) =>
     stripe.checkout.sessions.create({
@@ -36,7 +39,7 @@ const createCheckout = Effect.fn("checkout.create")(function* (
       customer,
       line_items: [{ price, quantity: 1 }],
       subscription_data: {
-        metadata: { priceId: price, userId, serverId, monthly: String(plan === "monthly") },
+        metadata: { priceId: price, userId: user.id, serverId, monthly: String(plan === "monthly") },
       },
       allow_promotion_codes: true,
       allowed_payment_method_types: ["card", "paypal", "link"],
@@ -58,9 +61,8 @@ export async function POST(request: Request) {
     if (await runtime.runPromise(hasPremium(checkout.data.serverId))) {
       return problem(409, "This server already has an active premium subscription", { action: true });
     }
-    const { customerId, id } = session.payload;
     return NextResponse.json({
-      url: await runtime.runPromise(createCheckout(checkout.data, id, customerId)),
+      url: await runtime.runPromise(createCheckout(checkout.data, session.payload)),
     });
   } catch (error) {
     console.error("The checkout could not be created", error);
