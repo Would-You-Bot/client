@@ -8,6 +8,7 @@ import { Report } from "./services/report.ts";
 import { Target } from "./services/target.ts";
 import { copyAll } from "./steps/copy.ts";
 import { verifyCounts } from "./steps/verify.ts";
+import { describeError } from "./utils/root-cause.ts";
 
 const MainLive = Layer.mergeAll(Mongo.layer, Target.layer, Report.layer).pipe(
   Layer.provideMerge(MigrationConfig.layer),
@@ -28,4 +29,8 @@ const program = Effect.gen(function* () {
   yield* verifyCounts;
 });
 
-program.pipe(Effect.provide(MainLive), NodeRuntime.runMain);
+program.pipe(
+  Effect.provide(MainLive),
+  Effect.tapError((error) => Effect.logError(`The copy stopped: ${describeError(error)}`)),
+  NodeRuntime.runMain({ disableErrorReporting: true }),
+);

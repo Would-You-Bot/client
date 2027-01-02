@@ -8,6 +8,7 @@ import { transformUsedQuestions } from "../src/transforms/used-questions.ts";
 import { transformUser } from "../src/transforms/user.ts";
 import { transformVote } from "../src/transforms/vote.ts";
 import { transformWebhooks } from "../src/transforms/webhooks.ts";
+import { describeError, rootCause } from "../src/utils/root-cause.ts";
 
 const encrypt = (token: string, secret: string) => {
   const salt = randomBytes(64);
@@ -177,5 +178,14 @@ describe("everything else", () => {
       withoutKey.rows.channelWebhooks?.map(({ webhookId }) => webhookId),
       ["old"],
     );
+  });
+});
+
+describe("errors", () => {
+  it("finds the database error below the query text", () => {
+    const deadlock = Object.assign(new Error("deadlock detected"), { code: "40P01" });
+    const error = new Error("Failed query: insert ...", { cause: { reason: { cause: deadlock } } });
+    assert.strictEqual(rootCause(error).code, "40P01");
+    assert.strictEqual(describeError(error), "40P01 | deadlock detected");
   });
 });
