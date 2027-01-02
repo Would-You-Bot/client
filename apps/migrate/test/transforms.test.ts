@@ -1,5 +1,6 @@
 import { createCipheriv, pbkdf2Sync, randomBytes } from "node:crypto";
 import { assert, describe, it } from "@effect/vitest";
+import { Cause } from "effect";
 import { ObjectId } from "mongodb";
 import { transformGuild } from "../src/transforms/guild.ts";
 import { transformHigherLowerGame } from "../src/transforms/higher-lower-game.ts";
@@ -184,7 +185,9 @@ describe("everything else", () => {
 describe("errors", () => {
   it("finds the database error below the query text", () => {
     const deadlock = Object.assign(new Error("deadlock detected"), { code: "40P01" });
-    const error = new Error("Failed query: insert ...", { cause: { reason: { cause: deadlock } } });
+    const error = new Error("Failed query: insert ...", {
+      cause: Cause.fail({ reason: { cause: deadlock } }),
+    });
     assert.strictEqual(rootCause(error).code, "40P01");
     assert.strictEqual(describeError(error), "40P01 | deadlock detected");
   });
