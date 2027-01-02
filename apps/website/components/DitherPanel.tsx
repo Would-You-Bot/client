@@ -1,7 +1,8 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
-import { DITHER_BACKGROUNDS, DITHER_LAYERS, DITHER_SHADER } from "@/constants/dither";
+import { DITHER_BACKGROUNDS, DITHER_COLORS, DITHER_COVERS, DITHER_SHADER } from "@/constants/dither";
 import { useDither } from "@/helpers/hooks/useDither";
 import { cn } from "@/lib/utils";
 import type { DitherTone } from "@/types/dither";
@@ -14,6 +15,7 @@ interface DitherPanelProps {
 
 export const DitherPanel = ({ children, className, tone }: DitherPanelProps) => {
   const { dither, hostRef } = useDither();
+  const { resolvedTheme } = useTheme();
 
   return (
     <div className={cn("relative isolate overflow-hidden rounded-3xl", DITHER_BACKGROUNDS[tone], className)}>
@@ -22,17 +24,16 @@ export const DitherPanel = ({ children, className, tone }: DitherPanelProps) => 
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-20 dark:opacity-25"
       >
-        {dither &&
-          DITHER_LAYERS[tone].map(({ clip, color }) => (
+        {dither && (
+          <div className={cn("absolute inset-0 animate-in fade-in duration-500", DITHER_COLORS[tone])}>
             <dither.Shader
-              key={color}
               {...DITHER_SHADER}
               speed={dither.still ? 0 : DITHER_SHADER.speed}
-              colorFront={color}
-              className="absolute inset-0 size-full animate-in fade-in duration-500"
-              style={{ clipPath: clip }}
+              colorFront={resolvedTheme === "dark" ? DITHER_COVERS.dark : DITHER_COVERS.light}
+              className="size-full"
             />
-          ))}
+          </div>
+        )}
       </div>
       {children}
     </div>

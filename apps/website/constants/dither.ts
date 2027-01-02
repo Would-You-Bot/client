@@ -1,21 +1,17 @@
-import type { DitherLayer, DitherTone } from "@/types/dither";
+import type { DitherTone } from "@/types/dither";
 
-const RED = "#f00605";
-const BLUE = "#0598f4";
-
-export const DITHER_LAYERS: Readonly<Record<DitherTone, ReadonlyArray<DitherLayer>>> = {
-  red: [{ color: RED }],
-  blue: [{ color: BLUE }],
-  split: [
-    { color: RED, clip: "inset(0 50% 0 0)" },
-    { color: BLUE, clip: "inset(0 0 0 50%)" },
-  ],
+export const DITHER_COLORS: Readonly<Record<DitherTone, string>> = {
+  red: "bg-[#f00605]",
+  blue: "bg-[#0598f4]",
+  split: "bg-linear-to-r/oklab from-[#f00605] via-[#9a4a9c] to-[#0598f4]",
 };
+
+export const DITHER_COVERS = { light: "#ffffff", dark: "#0d0f12" } as const;
 
 export const DITHER_BACKGROUNDS: Readonly<Record<DitherTone, string>> = {
   red: "bg-red-tint",
   blue: "bg-blue-tint",
-  split: "bg-split",
+  split: "bg-linear-to-r/oklab from-red-tint to-blue-tint",
 };
 
 export const DITHER_SHADER = {
@@ -24,6 +20,7 @@ export const DITHER_SHADER = {
   type: "4x4",
   size: 2.9,
   scale: 0.53,
+  rotation: 180,
   speed: 0.5,
   fit: "cover",
   maxPixelCount: 1_500_000,
