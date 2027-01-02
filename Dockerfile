@@ -9,7 +9,7 @@ COPY . .
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --offline --frozen-lockfile
 
 FROM workspace AS build
-RUN pnpm exec turbo run build --env-mode=loose
+RUN pnpm exec turbo run build --filter=@would-you/gateway --filter=@would-you/interactions --env-mode=loose
 RUN mkdir -p /canvas && cp -rL node_modules/.pnpm/@napi-rs+canvas@*/node_modules/@napi-rs /canvas/@napi-rs
 
 FROM node:24-slim AS runtime
@@ -34,6 +34,24 @@ COPY --from=build /repo/apps/interactions/dist ./dist
 EXPOSE 3000
 HEALTHCHECK --interval=15s --start-period=1m CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
 CMD ["node", "dist/main.mjs"]
+
+FROM workspace AS website-build
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN pnpm --filter @would-you/website build
+
+FROM node:24-slim AS website
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=2123
+WORKDIR /app
+USER node
+COPY --from=website-build --chown=node:node /repo/apps/website/.next/standalone ./
+COPY --from=website-build --chown=node:node /repo/apps/website/.next/static ./apps/website/.next/static
+COPY --from=website-build --chown=node:node /repo/apps/website/public ./apps/website/public
+EXPOSE 2123
+HEALTHCHECK --interval=15s --start-period=30s CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/2123 && printf 'GET /robots.txt HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
+CMD ["node", "apps/website/server.js"]
 
 FROM workspace AS migrate
 ENV NODE_ENV=production

@@ -1,14 +1,11 @@
-import { createJWT, validateJWT } from 'oslo/jwt'
-import { TimeSpan } from 'oslo'
+import { TimeSpan } from "oslo";
+import { createJWT, validateJWT } from "oslo/jwt";
+import { SESSION_SECONDS } from "@/constants/auth";
+import { requireEnv } from "@/lib/env";
 
-const secret = Buffer.from(process.env.JWT_SECRET!)
+const secret = () => new TextEncoder().encode(requireEnv("JWT_SECRET"));
 
-export function signJwt(payload: Record<string, unknown>) {
-  return createJWT('HS256', secret, payload, {
-    expiresIn: new TimeSpan(1, 'd')
-  })
-}
+export const signJwt = (payload: object) =>
+  createJWT("HS256", secret(), { ...payload }, { expiresIn: new TimeSpan(SESSION_SECONDS, "s") });
 
-export function verifyJwt(token: string) {
-  return validateJWT('HS256', secret, token)
-}
+export const verifyJwt = (token: string) => validateJWT("HS256", secret(), token);

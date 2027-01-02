@@ -1,15 +1,8 @@
-import type { SVGProps } from 'react'
+import type { SVGProps } from "react";
 
 export const Crown = (props: SVGProps<SVGSVGElement>) => {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       <path
         d="M10.5274 13.9413H3.47702C3.18795 13.9413 2.94824 13.7016 2.94824 13.4126C2.94824 13.1235 3.18795 12.8838 3.47702 12.8838H10.5274C10.8164 12.8838 11.0562 13.1235 11.0562 13.4126C11.0562 13.7016 10.8164 13.9413 10.5274 13.9413Z"
         fill="#FFC700"
@@ -19,5 +12,5 @@ export const Crown = (props: SVGProps<SVGSVGElement>) => {
         fill="#FFC700"
       />
     </svg>
-  )
-}
+  );
+};

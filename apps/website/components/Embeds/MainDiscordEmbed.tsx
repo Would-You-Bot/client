@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   DiscordActionRow,
@@ -9,40 +9,40 @@ import {
   DiscordEmbedDescription,
   DiscordEmbedFooter,
   DiscordMessage,
-  DiscordMessages
-} from '@skyra/discord-components-react'
-import { getRandomQuestion } from '@/helpers/getRandomQuestion'
-import profiles from '@/data/profiles.json'
-import { useTheme } from 'next-themes'
-import { motion } from 'motion/react'
-import { FC, useState } from 'react'
+  DiscordMessages,
+} from "@skyra/discord-components-react";
+import { motion } from "motion/react";
+import { useTheme } from "next-themes";
+import { type FC, useState } from "react";
+import profiles from "@/data/profiles.json";
+import { getRandomQuestion } from "@/helpers/getRandomQuestion";
 
 interface MainProps {
-  initialQuestion: string
+  initialQuestion: string;
 }
 
 const MainDiscordEmbed: FC<MainProps> = ({ initialQuestion }) => {
-  const { theme } = useTheme()
-  const [replayedRounds, setReplayedRounds] = useState(0)
-  const [currentQuestion, setCurrentQuestion] = useState(initialQuestion)
+  const { theme } = useTheme();
+  const [replayedRounds, setReplayedRounds] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(initialQuestion);
 
   const replay = () => {
     if (replayedRounds < 3) {
-      setCurrentQuestion(getRandomQuestion('rather'))
-      setReplayedRounds(replayedRounds + 1)
+      setCurrentQuestion(getRandomQuestion("rather"));
+      setReplayedRounds(replayedRounds + 1);
     }
-  }
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, transform: 'translateY(20px)' }}
-      whileInView={{ opacity: 1, transform: 'translateY(0)' }}
-      transition={{ duration: 0.7, ease: 'easeInOut' }}
+      initial={{ opacity: 0, transform: "translateY(20px)" }}
+      whileInView={{ opacity: 1, transform: "translateY(0)" }}
+      transition={{ duration: 0.7, ease: "easeInOut" }}
       viewport={{ once: true }}
-      style={{ width: '90%', marginLeft: 'auto', marginRight: 'auto' }}
+      style={{ width: "90%", marginLeft: "auto", marginRight: "auto" }}
     >
       <DiscordMessages
-        lightTheme={theme === 'light' ? true : false}
+        lightTheme={theme === "light"}
         className="mx-auto w-auto overflow-x-hidden rounded-lg text-left shadow sm:w-2/3 lg:w-auto"
       >
         <DiscordMessage
@@ -64,19 +64,11 @@ const MainDiscordEmbed: FC<MainProps> = ({ initialQuestion }) => {
             clanIcon={profiles.dominik.clanIcon}
             clanTag={profiles.dominik.clanTag}
             command="/wouldyourather"
-            lightTheme={theme === 'light'}
+            lightTheme={theme === "light"}
           />
-          <DiscordEmbed
-            slot="embeds"
-            color="#1e88e5"
-          >
-            <DiscordEmbedDescription slot="description">
-              {currentQuestion}
-            </DiscordEmbedDescription>
-            <DiscordEmbedFooter
-              slot="footer"
-              footerImage="./staff/Dominik.webp"
-            >
+          <DiscordEmbed slot="embeds" color="#1e88e5">
+            <DiscordEmbedDescription slot="description">{currentQuestion}</DiscordEmbedDescription>
+            <DiscordEmbedFooter slot="footer" footerImage="./staff/Dominik.webp">
               Requested by dominikdev | Type: General | ID: 64
             </DiscordEmbedFooter>
           </DiscordEmbed>
@@ -102,18 +94,8 @@ const MainDiscordEmbed: FC<MainProps> = ({ initialQuestion }) => {
                 </svg>
               </DiscordButton>
               <DiscordButton type="primary">
-                <svg
-                  viewBox="0 0 36 36"
-                  width="36"
-                  height="36"
-                  className="h-5 w-5"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 36 36"
-                    width="36"
-                    height="36"
-                  >
+                <svg viewBox="0 0 36 36" width="36" height="36" className="h-5 w-5">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
                     <path
                       fill="#3B88C3"
                       d="M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z"
@@ -127,7 +109,7 @@ const MainDiscordEmbed: FC<MainProps> = ({ initialQuestion }) => {
               </DiscordButton>
             </DiscordActionRow>
             <DiscordActionRow>
-              {replayedRounds < 3 ?
+              {replayedRounds < 3 ? (
                 <DiscordButton
                   type="primary"
                   onClick={() => replay()}
@@ -136,22 +118,21 @@ const MainDiscordEmbed: FC<MainProps> = ({ initialQuestion }) => {
                 >
                   New Question
                 </DiscordButton>
-              : <DiscordButton
+              ) : (
+                <DiscordButton
                   type="secondary"
-                  onClick={() =>
-                    window.open('https://wouldyoubot.gg/invite', '_blank')
-                  }
+                  onClick={() => window.open("https://wouldyoubot.gg/invite", "_blank")}
                   emoji="/emojis/external.svg"
                   emojiName="external"
                 >
                   Invite Would You
                 </DiscordButton>
-              }
+              )}
             </DiscordActionRow>
           </DiscordAttachments>
         </DiscordMessage>
       </DiscordMessages>
     </motion.div>
-  )
-}
-export default MainDiscordEmbed
+  );
+};
+export default MainDiscordEmbed;

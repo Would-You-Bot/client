@@ -17,6 +17,7 @@
     "@effect/platform-node": "catalog:",
     "@napi-rs/canvas": "^1.2.1",
     "@webhook-sdk/core": "catalog:",
+    "@would-you/billing": "workspace:*",
     "@would-you/content": "workspace:*",
     "@would-you/database": "workspace:*",
     "@would-you/domain": "workspace:*",
@@ -24,8 +25,7 @@
     "aws4fetch": "^1.0.20",
     "discord-api-types": "catalog:",
     "drizzle-orm": "catalog:",
-    "effect": "catalog:",
-    "stripe": "^23.4.0"
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

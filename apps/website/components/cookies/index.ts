@@ -1,5 +1,5 @@
-import { CookieProvider, useCookieContext } from './cookie-provider'
-import { CookieBanner } from './cookie-banner'
-import { CookieDialog } from './cookie-dialog'
+import { CookieBanner } from "./cookie-banner";
+import { CookieDialog } from "./cookie-dialog";
+import { CookieProvider, useCookieContext } from "./cookie-provider";
 
-export { CookieProvider, useCookieContext, CookieBanner, CookieDialog }
+export { CookieBanner, CookieDialog, CookieProvider, useCookieContext };

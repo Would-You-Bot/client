@@ -1,35 +1,26 @@
-import PageContent from './_components/PageContent'
-import type { Metadata, Viewport } from 'next'
+import type { Metadata, Viewport } from "next";
+import { shardStatuses } from "@/lib/bot-status";
+import PageContent from "./_components/PageContent";
 
 export const metadata: Metadata = {
-  title: 'Status - Would You Bot',
-  description: 'The current status of the Would You clusters.',
+  title: "Status - Would You Bot",
+  description: "The current status of the Would You shards.",
   twitter: {
-    title: 'Status - Would You Bot',
-    description: 'The current status of the Would You clusters.'
+    title: "Status - Would You Bot",
+    description: "The current status of the Would You shards.",
   },
   openGraph: {
-    title: 'Status - Would You Bot',
-    description: 'The current status of the Would You clusters.'
-  }
-}
+    title: "Status - Would You Bot",
+    description: "The current status of the Would You shards.",
+  },
+};
 export const viewport: Viewport = {
-  themeColor: '#0598F6',
-  maximumScale: 5
-}
+  themeColor: "#0598F6",
+  maximumScale: 5,
+};
 
-const Status = async () => {
-  const cluster = await fetch(process.env.API_URL!, {
-    method: 'GET',
-    headers: {
-      Authorization: process.env.API_KEY!
-    },
-    cache: 'no-cache'
-  })
+export const dynamic = "force-dynamic";
 
-  const clusterData = await cluster.json()
+const Status = async () => <PageContent shards={await shardStatuses()} />;
 
-  return <PageContent clusterData={clusterData} />
-}
-
-export default Status
+export default Status;

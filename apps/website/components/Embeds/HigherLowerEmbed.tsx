@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import {
   DiscordActionRow,
   DiscordAttachments,
@@ -9,23 +9,20 @@ import {
   DiscordEmbedFooter,
   DiscordMessage,
   DiscordMessages,
-  DiscordReply
-} from '@skyra/discord-components-react'
-import profiles from '@/data/profiles.json'
-import { useTheme } from 'next-themes'
-import { FC } from 'react'
+  DiscordReply,
+} from "@skyra/discord-components-react";
+import { useTheme } from "next-themes";
+import type { FC } from "react";
+import profiles from "@/data/profiles.json";
 
 interface MainProps {
-  currentDate: string
+  currentDate: string;
 }
 
 const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   return (
-    <DiscordMessages
-      lightTheme={theme === 'light'}
-      className="overflow-x-hidden rounded-lg shadow"
-    >
+    <DiscordMessages lightTheme={theme === "light"} className="overflow-x-hidden rounded-lg shadow">
       <DiscordMessage
         profile="wouldyou"
         author={profiles.wouldyou.author}
@@ -41,15 +38,11 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
           avatar={profiles.finn.avatar}
           roleColor={profiles.finn.roleColor}
           command="/higherlower"
-          lightTheme={theme === 'light'}
+          lightTheme={theme === "light"}
         />
-        <DiscordEmbed
-          slot="embeds"
-          color="#57f389"
-          image="/higherlower.webp"
-        >
+        <DiscordEmbed slot="embeds" color="#57f389" image="/higherlower.webp">
           <DiscordEmbedDescription slot="description">
-            Do you think that{' '}
+            Do you think that{" "}
             <a
               target="_blank"
               rel="noopener noreferrer"
@@ -57,7 +50,7 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
             >
               <b>Mcdonalds </b>
             </a>
-            has higher or lower searches than{' '}
+            has higher or lower searches than{" "}
             <a
               target="_blank"
               rel="noopener noreferrer"
@@ -67,11 +60,7 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
             </a>
             ?
           </DiscordEmbedDescription>
-          <DiscordEmbedFooter
-            timestamp={currentDate}
-            slot="footer"
-            footerImage="/staff/Finn.webp"
-          >
+          <DiscordEmbedFooter timestamp={currentDate} slot="footer" footerImage="/staff/Finn.webp">
             finndev | Game ID: 32c7b7c4-6e6a
           </DiscordEmbedFooter>
         </DiscordEmbed>
@@ -88,10 +77,9 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
         author={profiles.paulos.author}
         avatar={profiles.paulos.avatar}
         roleColor={profiles.paulos.roleColor}
-        // @ts-ignore
         clanIcon={profiles.paulos.clanIcon}
         clanTag={profiles.paulos.clanTag}
-        lightTheme={theme === 'light'}
+        lightTheme={theme === "light"}
       >
         <DiscordReply
           slot="reply"
@@ -101,9 +89,9 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
           roleColor={profiles.wouldyou.roleColor}
           bot={profiles.wouldyou.bot}
           verified={profiles.wouldyou.verified}
-          lightTheme={theme === 'light'}
+          lightTheme={theme === "light"}
         >
-          <p style={{ whiteSpace: 'initial' }}>Click to see command</p>
+          <p style={{ whiteSpace: "initial" }}>Click to see command</p>
         </DiscordReply>
         McDonalds probably has a lot more
       </DiscordMessage>
@@ -113,10 +101,9 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
         author={profiles.dominik.author}
         avatar={profiles.dominik.avatar}
         roleColor={profiles.dominik.roleColor}
-        // @ts-ignore
         clanIcon={profiles.dominik.clanIcon}
         clanTag={profiles.dominik.clanTag}
-        lightTheme={theme === 'light'}
+        lightTheme={theme === "light"}
       >
         Yep should be McDonalds
       </DiscordMessage>
@@ -126,7 +113,7 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
         author={profiles.gersti.author}
         avatar={profiles.gersti.avatar}
         roleColor={profiles.gersti.roleColor}
-        lightTheme={theme === 'light'}
+        lightTheme={theme === "light"}
       >
         <DiscordReply
           slot="reply"
@@ -134,12 +121,11 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
           author={profiles.dominik.author}
           avatar={profiles.dominik.avatar}
           roleColor={profiles.dominik.roleColor}
-          // @ts-ignore
           clanIcon={profiles.dominik.clanIcon}
           clanTag={profiles.dominik.clanTag}
-          lightTheme={theme === 'light'}
+          lightTheme={theme === "light"}
         >
-          <p style={{ whiteSpace: 'initial' }}>Yep should be McDonalds</p>
+          <p style={{ whiteSpace: "initial" }}>Yep should be McDonalds</p>
         </DiscordReply>
         Soooo, we gonna press higher?
       </DiscordMessage>
@@ -151,11 +137,11 @@ const HigherLowerEmbed: FC<MainProps> = ({ currentDate }) => {
         roleColor={profiles.invalid.roleColor}
         bot={profiles.invalid.bot}
         verified={profiles.invalid.verified}
-        lightTheme={theme === 'light'}
+        lightTheme={theme === "light"}
       >
         Yep!
       </DiscordMessage>
     </DiscordMessages>
-  )
-}
-export default HigherLowerEmbed
+  );
+};
+export default HigherLowerEmbed;

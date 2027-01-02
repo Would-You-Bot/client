@@ -1,28 +1,20 @@
-'use server'
+"use server";
 
-import { getPosts } from '@/app/blog/_data'
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from "next/image";
+import Link from "next/link";
+import { getPosts } from "@/app/blog/_data";
 
 export async function BlogList() {
-  const posts = await getPosts()
+  const posts = await getPosts();
 
   return (
     <>
-      {posts.length === 0 && (
-        <p className="text-lg text-foreground/70">
-          There are no blog posts yet.
-        </p>
-      )}
+      {posts.length === 0 && <p className="text-lg text-foreground/70">There are no blog posts yet.</p>}
       {posts
-        .sort((a, b) =>
-          a.data.pinned === b.data.pinned ? 0
-          : a.data.pinned ? -1
-          : 1
-        )
+        .sort((a, b) => (a.data.pinned === b.data.pinned ? 0 : a.data.pinned ? -1 : 1))
         .map((post) => (
           <Link
-            href={`/blog/${post.filePath.replace(/\.mdx?$/, '')}`}
+            href={`/blog/${post.filePath.replace(/\.mdx?$/, "")}`}
             key={post.filePath}
             className="relative flex flex-col items-start justify-between rounded-lg bg-foreground/5 p-4 text-foreground/70 transition-all duration-300 hover:bg-foreground/10 sm:flex-row"
           >
@@ -36,9 +28,7 @@ export async function BlogList() {
                     height={50}
                     className="h-10 w-10 rounded-full"
                   />
-                  <h4 className="mb-1 text-xl font-bold text-foreground">
-                    {post.data.title}
-                  </h4>
+                  <h4 className="mb-1 text-xl font-bold text-foreground">{post.data.title}</h4>
                 </div>
                 <div className="flex h-fit flex-wrap gap-2">
                   {post.data.tags.slice(0, 4).map((tag) => (
@@ -52,9 +42,7 @@ export async function BlogList() {
                 </div>
               </div>
               <div className="text-left">
-                <p className="mb-2 text-sm text-foreground/40">
-                  {post.data.date}
-                </p>
+                <p className="mb-2 text-sm text-foreground/40">{post.data.date}</p>
                 <p className="text-sm">{post.data.description}</p>
               </div>
             </div>
@@ -83,5 +71,5 @@ export async function BlogList() {
           </Link>
         ))}
     </>
-  )
+  );
 }

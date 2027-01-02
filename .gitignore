@@ -17,3 +17,7 @@ coverage/
 *.bson
 /dumps/
 /migration-reports/
+
+.next/
+out/
+next-env.d.ts

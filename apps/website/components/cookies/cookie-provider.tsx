@@ -1,27 +1,22 @@
-'use client'
+"use client";
 
-import React, {
-  createContext,
-  useContext,
-  useReducer,
-  useCallback,
-  useEffect
-} from 'react'
-import { CookieDialog, CookieBanner } from '@/components/cookies'
-import { CookiePreferences } from '@/helpers/hooks/useCookies'
+import type React from "react";
+import { createContext, useCallback, useContext, useEffect, useReducer } from "react";
+import { CookieBanner, CookieDialog } from "@/components/cookies";
+import type { CookiePreferences } from "@/helpers/hooks/useCookies";
 
 const actionTypes = {
-  SHOW_DIALOG: 'SHOW_DIALOG',
-  HIDE_DIALOG: 'HIDE_DIALOG',
-  SET_PREFERENCES: 'SET_PREFERENCES',
-  REVOKE_PERMISSIONS: 'REVOKE_PERMISSIONS',
-  SET_SHOW_BANNER: 'SET_SHOW_BANNER'
-} as const
+  SHOW_DIALOG: "SHOW_DIALOG",
+  HIDE_DIALOG: "HIDE_DIALOG",
+  SET_PREFERENCES: "SET_PREFERENCES",
+  REVOKE_PERMISSIONS: "REVOKE_PERMISSIONS",
+  SET_SHOW_BANNER: "SET_SHOW_BANNER",
+} as const;
 
 interface CookieState {
-  showDialog: boolean
-  showBanner: boolean
-  preferences: CookiePreferences
+  showDialog: boolean;
+  showBanner: boolean;
+  preferences: CookiePreferences;
 }
 
 const initialState: CookieState = {
@@ -29,80 +24,75 @@ const initialState: CookieState = {
   showBanner: false,
   preferences: {
     necessary: true,
-    analytics: true
-  }
-}
+    analytics: true,
+  },
+};
 
-function cookieReducer(state: CookieState, action: any): CookieState {
+type CookieAction =
+  | { type: "SHOW_DIALOG" | "HIDE_DIALOG" | "REVOKE_PERMISSIONS" }
+  | { type: "SET_PREFERENCES"; payload: CookiePreferences }
+  | { type: "SET_SHOW_BANNER"; payload: boolean };
+
+function cookieReducer(state: CookieState, action: CookieAction): CookieState {
   switch (action.type) {
     case actionTypes.SHOW_DIALOG:
-      return { ...state, showDialog: true }
+      return { ...state, showDialog: true };
     case actionTypes.HIDE_DIALOG:
-      return { ...state, showDialog: false }
+      return { ...state, showDialog: false };
     case actionTypes.SET_PREFERENCES:
-      return { ...state, preferences: action.payload, showBanner: false }
+      return { ...state, preferences: action.payload, showBanner: false };
     case actionTypes.REVOKE_PERMISSIONS:
-      return { ...state, preferences: initialState.preferences }
+      return { ...state, preferences: initialState.preferences };
     case actionTypes.SET_SHOW_BANNER:
-      return { ...state, showBanner: action.payload }
+      return { ...state, showBanner: action.payload };
     default:
-      return state
+      return state;
   }
 }
 
 const CookieContext = createContext<{
-  state: CookieState
-  showCookieDialog: () => void
-  hideCookieDialog: () => void
-  setPreferences: (preferences: CookiePreferences) => void
-  setShowBanner: (show: boolean) => void
+  state: CookieState;
+  showCookieDialog: () => void;
+  hideCookieDialog: () => void;
+  setPreferences: (preferences: CookiePreferences) => void;
+  setShowBanner: (show: boolean) => void;
 }>({
   state: initialState,
   showCookieDialog: () => {},
   hideCookieDialog: () => {},
   setPreferences: () => {},
-  setShowBanner: () => {}
-})
+  setShowBanner: () => {},
+});
 
-export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({
-  children
-}) => {
-  const [state, dispatch] = useReducer(cookieReducer, initialState)
+export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(cookieReducer, initialState);
 
-  const showCookieDialog = useCallback(
-    () => dispatch({ type: actionTypes.SHOW_DIALOG }),
-    []
-  )
-  const hideCookieDialog = useCallback(
-    () => dispatch({ type: actionTypes.HIDE_DIALOG }),
-    []
-  )
+  const showCookieDialog = useCallback(() => dispatch({ type: actionTypes.SHOW_DIALOG }), []);
+  const hideCookieDialog = useCallback(() => dispatch({ type: actionTypes.HIDE_DIALOG }), []);
 
   const setPreferences = useCallback((preferences: CookiePreferences) => {
-    dispatch({ type: actionTypes.SET_PREFERENCES, payload: preferences })
-    document.cookie = `cookiePreferences=${JSON.stringify(preferences)}; path=/`
-  }, [])
+    dispatch({ type: actionTypes.SET_PREFERENCES, payload: preferences });
+    document.cookie = `cookiePreferences=${JSON.stringify(preferences)}; path=/`;
+  }, []);
 
   const setShowBanner = useCallback((show: boolean) => {
-    dispatch({ type: actionTypes.SET_SHOW_BANNER, payload: show })
-  }, [])
+    dispatch({ type: actionTypes.SET_SHOW_BANNER, payload: show });
+  }, []);
 
   useEffect(() => {
-    const cookieString = document.cookie
-    const cookiePreferencesMatch = cookieString.match(
-      /cookiePreferences=([^;]+)/
-    )
+    const cookieString = document.cookie;
+    const cookiePreferencesMatch = cookieString.match(/cookiePreferences=([^;]+)/);
 
     if (cookiePreferencesMatch) {
-      const cookiePreferences = JSON.parse(cookiePreferencesMatch[1])
+      const cookiePreferences = JSON.parse(cookiePreferencesMatch[1]);
       dispatch({
         type: actionTypes.SET_PREFERENCES,
-        payload: cookiePreferences
-      })
+        payload: cookiePreferences,
+      });
     } else {
-      setShowBanner(true)
+      setShowBanner(true);
     }
-  }, [setShowBanner])
+  }, [setShowBanner]);
 
   return (
     <CookieContext.Provider
@@ -111,7 +101,7 @@ export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({
         showCookieDialog,
         hideCookieDialog,
         setPreferences,
-        setShowBanner
+        setShowBanner,
       }}
     >
       {children}
@@ -125,7 +115,7 @@ export const CookieProvider: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
     </CookieContext.Provider>
-  )
-}
+  );
+};
 
-export const useCookieContext = () => useContext(CookieContext)
+export const useCookieContext = () => useContext(CookieContext);

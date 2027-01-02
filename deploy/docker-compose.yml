@@ -36,6 +36,19 @@ services:
         condition: service_healthy
     mem_limit: 256m
 
+  website:
+    build:
+      context: ..
+      target: website
+    image: would-you/website
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      PORT: "2123"
+    ports: ["127.0.0.1:${WEBSITE_PORT:-2123}:2123"]
+    profiles: [website]
+    mem_limit: 512m
+
   migrate:
     build:
       context: ..

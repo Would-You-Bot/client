@@ -1,68 +1,59 @@
-import { MainContent, TableOfContents } from '@/app/blog/[slug]/_components'
-import { getPost } from '@/app/blog/[slug]/_data'
-import type { Metadata, Viewport } from 'next'
-import { postPaths } from '@/utils/mdx'
-import Image from 'next/image'
-import Link from 'next/link'
+import type { Metadata, Viewport } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { MainContent } from "@/app/blog/[slug]/_components";
+import { getPost } from "@/app/blog/[slug]/_data";
+import { postPaths } from "@/utils/mdx";
 
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
-  const { slug } = await params
-  const { frontmatter } = await getPost(slug)
-  const title = `${frontmatter.title}- Would You Bot`
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const { frontmatter } = await getPost(slug);
+  const title = `${frontmatter.title}- Would You Bot`;
 
   return {
     title,
     description: frontmatter.description,
-    metadataBase: new URL('https://wouldyoubot.gg/'),
+    metadataBase: new URL("https://wouldyoubot.gg/"),
     twitter: {
       title,
       description: frontmatter.description,
-      card: 'summary_large_image',
-      images: frontmatter.thumbnail?.large
+      card: "summary_large_image",
+      images: frontmatter.thumbnail?.large,
     },
     openGraph: {
       title,
       publishedTime: frontmatter.seoDate,
-      type: 'article',
+      type: "article",
       description: frontmatter.description,
       authors: frontmatter.author.name,
       tags: frontmatter.tags,
-      images: frontmatter.thumbnail?.large
+      images: frontmatter.thumbnail?.large,
     },
     robots: {
       index: true,
-      follow: true
-    }
-  }
+      follow: true,
+    },
+  };
 }
 
 export const viewport: Viewport = {
   maximumScale: 5,
-  themeColor: '#0598F6'
-}
+  themeColor: "#0598F6",
+};
 
 export function generateStaticParams() {
-  return postPaths
-    .map((path) => path.replace(/\.mdx?$/, ''))
-    .map((slug) => ({ slug }))
+  return postPaths.map((path) => path.replace(/\.mdx?$/, "")).map((slug) => ({ slug }));
 }
 
 const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const { slug } = await params
-  const result = await getPost(slug)
-  const { frontmatter: frontMatter } = result
+  const { slug } = await params;
+  const result = await getPost(slug);
+  const { frontmatter: frontMatter } = result;
 
   return (
     <>
       <div className="w-full max-w-8xl mx-auto px-8 text-foreground/70">
-        <Link
-          href="/blog"
-          className="text-foreground/70 transition-all hover:text-foreground"
-        >
+        <Link href="/blog" className="text-foreground/70 transition-all hover:text-foreground">
           <p className="mb-4">&larr; Back</p>
         </Link>
         {frontMatter.thumbnail?.banner && (
@@ -74,9 +65,7 @@ const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
             className="mb-4 h-auto w-full rounded-lg"
           />
         )}
-        <h1 className="text-4xl font-bold text-foreground">
-          {frontMatter.title}
-        </h1>
+        <h1 className="text-4xl font-bold text-foreground">{frontMatter.title}</h1>
         <p className="mt-4">{frontMatter.description}</p>
         <div className="mt-4 flex items-center">
           <Image
@@ -103,12 +92,9 @@ const BlogPost = async ({ params }: { params: Promise<{ slug: string }> }) => {
         </div>
       </div>
 
-      <MainContent
-        source={result}
-        toc={frontMatter.toc ?? []}
-      />
+      <MainContent source={result} toc={frontMatter.toc ?? []} />
     </>
-  )
-}
+  );
+};
 
-export default BlogPost
+export default BlogPost;

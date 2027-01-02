@@ -1,76 +1,61 @@
-'use client'
+"use client";
 
-import { ClusterCardsListSkeleton } from './ClusterCardsListSkeleton'
-import { ClusterCardsList } from './ClusterCardsList'
-import { ClusterStats } from '../_interfaces'
-import { useEffect, useState } from 'react'
-import { Search } from 'lucide-react'
-
-// Formula to calculate the shardid from the guild id
-// shard_id = (guild_id >> 22) % num_shards
-// Might need to be moved to a simple api route to be used in the frontend
-function shardFromGuild(guildId: string, numShards: number) {
-  return Number(BigInt(guildId) >> 22n) % numShards
-}
+import { Search } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import type { ShardStatus } from "@/types/status";
+import { shardOfServer } from "@/utils/shard-of-server";
+import { ShardList } from "./ShardList";
 
 interface PageContentProps {
-  clusterData: ClusterStats[]
+  shards: ReadonlyArray<ShardStatus> | null;
 }
 
-const PageContent = ({ clusterData }: PageContentProps) => {
-  const [guildId, setGuildId] = useState('')
-  const [filteredClusterData, setFilteredClusterData] = useState(clusterData)
+const summaryOf = (shards: PageContentProps["shards"]): { text: string; color: string } | null => {
+  if (shards === null || shards.length === 0) {
+    return {
+      text: "The status is not available right now",
+      color: "border-status-yellow/25 bg-status-yellow/25",
+    };
+  }
+  if (shards.every(({ state }) => state === "online")) return null;
+  return shards.every(({ state }) => state === "offline")
+    ? { text: "All systems are down", color: "border-status-red/25 bg-status-red/25" }
+    : { text: "Some systems are degraded", color: "border-status-yellow/25 bg-status-yellow/25" };
+};
 
-  useEffect(() => {
-    if (guildId.length > 0) {
-      const numShards = clusterData.flat().length
-      const shardId = shardFromGuild(guildId, numShards)
-      const newFilteredClusterData = clusterData.map((cluster) =>
-        cluster.map((shard) => {
-          if (shard.id === shardId) {
-            return { ...shard, selected: true }
-          }
-          return shard
-        })
-      )
-      setFilteredClusterData(newFilteredClusterData)
-    } else {
-      setFilteredClusterData(clusterData)
-    }
-  }, [clusterData, guildId])
-
-  const areSystemsDegraded = clusterData.some((cluster) =>
-    cluster.some((shard) => shard.status !== 0)
-  )
+const PageContent = ({ shards }: PageContentProps) => {
+  const [serverId, setServerId] = useState("");
+  const summary = summaryOf(shards);
 
   return (
-    <main className="w-full mx-auto max-w-8xl px-8 flex-1">
-      <div className="flex flex-wrap gap-6 justify-between">
-        <h1 className="text-4xl font-bold text-brand-red-100 drop-shadow-red-glow">
-          Status
-        </h1>
-        <div className="flex items-center bg-secondary rounded-xl px-3">
+    <main className="mx-auto w-full max-w-8xl flex-1 px-8">
+      <div className="flex flex-wrap justify-between gap-6">
+        <h1 className="text-4xl font-bold text-brand-red-100 drop-shadow-red-glow">Status</h1>
+        <div className="flex items-center rounded-xl bg-secondary px-3">
           <Search className="mr-2 h-5 w-5 shrink-0 opacity-50" />
           <input
             type="text"
-            placeholder="Guild ID"
-            onChange={(e) => setGuildId(e.target.value)}
-            className="flex h-11 w-full rounded-md bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            inputMode="numeric"
+            placeholder="Server ID"
+            aria-label="Server ID"
+            onChange={(event) => setServerId(event.target.value.trim())}
+            className="flex h-11 w-full rounded-md bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground"
           />
         </div>
       </div>
-      {areSystemsDegraded && (
-        <span className="flex mt-8 py-4 px-6 rounded-2xl bg-status-yellow/25 border border-status-yellow/25 w-fit">
-          Some systems are degraded
+      {summary && (
+        <span className={cn("mt-8 flex w-fit rounded-2xl border px-6 py-4", summary.color)}>
+          {summary.text}
         </span>
       )}
-      <div className="mt-8 flex flex-col gap-4">
-        {clusterData.length > 0 ?
-          <ClusterCardsList data={filteredClusterData} />
-        : <ClusterCardsListSkeleton />}
-      </div>
+      {shards && shards.length > 0 && (
+        <div className="mt-8">
+          <ShardList shards={shards} selectedId={shardOfServer(serverId, shards.length)} />
+        </div>
+      )}
     </main>
-  )
-}
+  );
+};
 
-export default PageContent
+export default PageContent;

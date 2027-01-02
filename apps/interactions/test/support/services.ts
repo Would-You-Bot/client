@@ -1,5 +1,6 @@
 import { memoryQueue, memoryReceipts, memoryStore, Webhooks } from "@webhook-sdk/core";
 import { nodeHttpClient } from "@webhook-sdk/core/node";
+import { StripeClient, Subscriptions } from "@would-you/billing";
 import { Questions, RepositoriesLive } from "@would-you/database";
 import { TestDatabase } from "@would-you/database/testing";
 import type { Question } from "@would-you/domain";
@@ -14,7 +15,6 @@ import { HigherLowerImages } from "../../src/services/higher-lower-images.ts";
 import { Interactions } from "../../src/services/interactions.ts";
 import { LogWebhooks } from "../../src/services/log-webhooks.ts";
 import { ServerLogs } from "../../src/services/server-logs.ts";
-import { Subscriptions } from "../../src/services/subscriptions.ts";
 import { VoteLogs } from "../../src/services/vote-logs.ts";
 import { Welcomes } from "../../src/services/welcomes.ts";
 import { FakeDiscord } from "./fake-discord.ts";
@@ -67,7 +67,7 @@ const IntegrationsLive = Layer.mergeAll(
   AvatarStorage.layer,
   HigherLowerImages.layer,
   ServerLogs.layer,
-  Subscriptions.layer,
+  Subscriptions.layer.pipe(Layer.provide(StripeClient.layer)),
   VoteLogs.layer,
   Welcomes.layer,
 ).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));
