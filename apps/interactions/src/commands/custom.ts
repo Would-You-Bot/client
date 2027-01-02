@@ -155,10 +155,10 @@ export const customCommand: Command = {
   access: "settings",
   data: commandData("custom", "Lets you manage your own questions", {
     localizations: {
-      de: "Fügt eigene WouldYou Fragen hinzu",
-      "es-ES": "Añade mensajes Would You personalizados",
-      fr: "Ajoute des messages personnalisés au bot",
-      it: "Aggiungi messaggi personalizzati a Would You",
+      de: "Verwaltet deine eigenen Fragen",
+      "es-ES": "Gestiona tus propias preguntas",
+      fr: "Te permet de gérer tes propres questions",
+      it: "Ti permette di gestire le tue domande",
     },
     options: [
       subcommand("add", "Adds a custom message", [

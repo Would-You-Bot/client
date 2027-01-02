@@ -10,10 +10,10 @@ export const leaderboardCommand: Command = {
   data: commandData("leaderboard", "Shows the top scores for a game", {
     everywhere: true,
     localizations: {
-      de: "Zeigt die Rangliste für ein Spiel an",
-      "es-ES": "Muestra la lista de clasificación de un partido",
-      fr: "Consulter le classement d'un jeu",
-      it: "Mostra la classifica di un gioco",
+      de: "Zeigt die Bestenliste für ein Spiel an",
+      "es-ES": "Muestra las mejores puntuaciones de un juego",
+      fr: "Affiche les meilleurs scores d'un jeu",
+      it: "Mostra i punteggi migliori di un gioco",
     },
     options: [
       choiceOption("game", "Which game do you want leaderboards from?", [

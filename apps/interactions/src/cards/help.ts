@@ -4,6 +4,7 @@ import type { APIApplicationCommand, Locale } from "discord-api-types/v10";
 import { COLORS } from "../constants/colors.ts";
 import { EMOJIS } from "../constants/emojis.ts";
 import { INVITE_URL, PREMIUM_URL, SUPPORT_URL, VOTE_URL, WEBSITE_URL } from "../constants/links.ts";
+import { commandIds } from "../utils/command-ids.ts";
 import { button, linkButton, overflowMenu, panel, row } from "../utils/components.ts";
 
 const MENTIONED_COMMANDS = [
@@ -25,13 +26,10 @@ const DISCORD_LOCALES: Readonly<Record<Language, `${Locale}`>> = {
 };
 
 export const helpPanel = (t: Translator, commands: ReadonlyArray<APIApplicationCommand>) => {
-  const ids = Object.fromEntries(
-    MENTIONED_COMMANDS.map((name) => [name, commands.find((command) => command.name === name)?.id ?? "0"]),
-  );
   const link = (key: TranslationKey, url: string, emoji: string) => ({ label: t(key), url, emoji });
   return panel({
     title: "Would You - Help",
-    description: t("Help.embed.description", ids),
+    description: t("Help.embed.description", commandIds(commands, MENTIONED_COMMANDS)),
     color: COLORS.neutral,
     footer: "discord.gg/vMyXAxEznS",
     rows: [

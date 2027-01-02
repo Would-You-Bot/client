@@ -19,10 +19,10 @@ export const questionModeCommand: Command = {
   access: "settings",
   data: commandData("type", "Changes the kind of questions you get", {
     localizations: {
-      de: "Ändert den Typ der Nachrichten, die verwendet werden",
-      "es-ES": "Cambia el tipo de mensajes que se utilizarán",
-      fr: "Modifie le type de messages qui seront utilisés",
-      it: "Cambia il tipo di messaggi da utilizzare",
+      de: "Ändert, welche Art von Fragen du bekommst",
+      "es-ES": "Cambia el tipo de preguntas que recibes",
+      fr: "Change le type de questions que tu reçois",
+      it: "Cambia il tipo di domande che ricevi",
     },
     options: [
       subcommand("regular", "This changes it to use only default messages"),

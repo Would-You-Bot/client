@@ -21,10 +21,10 @@ const SUBCOMMANDS: ReadonlyArray<SettingsSubcommand> = [
     page: "buttons",
     description: "Change settings regarding cooldowns",
     localizations: {
-      de: "Ändere Einstellungen bezüglich des Cooldowns",
-      "es-ES": "Cambiar la configuración del tiempo de espera",
-      fr: "Modifier les paramètres de temps d'attente",
-      it: "Cambia le impostazioni relative al tempo di attesa",
+      de: "Ändert die Einstellungen für Cooldowns",
+      "es-ES": "Cambia los ajustes de los tiempos de espera",
+      fr: "Modifie les paramètres des temps d'attente",
+      it: "Cambia le impostazioni dei tempi di attesa",
     },
   },
   {
@@ -32,10 +32,10 @@ const SUBCOMMANDS: ReadonlyArray<SettingsSubcommand> = [
     page: "daily",
     description: "Change settings regarding the QOTD system",
     localizations: {
-      de: "Ändere Einstellungen bezüglich des QOTD-Systems",
-      "es-ES": "Cambiar la configuración del sistema de Pregunta del día",
-      fr: "Modifier les paramètres du système QOTD",
-      it: "Cambia le impostazioni relative al sistema QOTD",
+      de: "Ändert die Einstellungen für tägliche Nachrichten",
+      "es-ES": "Cambia los ajustes de los mensajes diarios",
+      fr: "Modifie les paramètres des messages quotidiens",
+      it: "Cambia le impostazioni dei messaggi giornalieri",
     },
   },
   {
@@ -43,10 +43,10 @@ const SUBCOMMANDS: ReadonlyArray<SettingsSubcommand> = [
     page: "welcome",
     description: "Change settings regarding welcome messages",
     localizations: {
-      de: "Ändere Einstellungen bezüglich der Willkommensnachrichten",
-      "es-ES": "Cambiar la configuración de los mensajes de bienvenida",
-      fr: "Modifier les paramètres des messages de bienvenue",
-      it: "Cambia le impostazioni relative ai messaggi di benvenuto",
+      de: "Ändert die Einstellungen für Willkommensnachrichten",
+      "es-ES": "Cambia los ajustes de los mensajes de bienvenida",
+      fr: "Modifie les paramètres des messages de bienvenue",
+      it: "Cambia le impostazioni dei messaggi di benvenuto",
     },
   },
   {
@@ -54,10 +54,10 @@ const SUBCOMMANDS: ReadonlyArray<SettingsSubcommand> = [
     page: "utility",
     description: "Change useful utility settings",
     localizations: {
-      de: "Ändere nützliche Einstellungen",
-      "es-ES": "Cambiar la configuración de utilidad útil",
-      fr: "Modifier les paramètres d'utilité utile",
-      it: "Cambia le impostazioni utility utili",
+      de: "Ändert sonstige nützliche Einstellungen",
+      "es-ES": "Cambia los ajustes de utilidades",
+      fr: "Modifie les paramètres utilitaires",
+      it: "Cambia le impostazioni di utilità",
     },
   },
   {
@@ -65,10 +65,10 @@ const SUBCOMMANDS: ReadonlyArray<SettingsSubcommand> = [
     page: "questions",
     description: "Change settings regarding question types",
     localizations: {
-      de: "Ändere Einstellungen bezüglich der Fragetypen",
-      "es-ES": "Cambiar la configuración de los tipos de preguntas",
-      fr: "Modifier les paramètres concernant les types de questions",
-      it: "Cambia le impostazioni relative ai tipi di domande",
+      de: "Ändert die Einstellungen für Fragetypen",
+      "es-ES": "Cambia los ajustes de los tipos de preguntas",
+      fr: "Modifie les paramètres des types de questions",
+      it: "Cambia le impostazioni dei tipi di domande",
     },
   },
 ];
@@ -77,10 +77,10 @@ export const settingsCommand: Command = {
   access: "settings",
   data: commandData("settings", "Change various settings throughout the bot", {
     localizations: {
-      de: "Ändere Einstellungen für täglichen Nachrichten und Willkommensnachrichten.",
-      "es-ES": "Cambiar la configuración de los mensajes diarios y las bienvenidas",
-      fr: "Modifier les paramètres des messages quotidiens et des messages de bienvenue",
-      it: "Cambia le impostazioni dei messaggi giornalieri e di benvenuto",
+      de: "Ändert verschiedene Einstellungen des Bots",
+      "es-ES": "Cambia varios ajustes del bot",
+      fr: "Modifie les différents paramètres du bot",
+      it: "Cambia varie impostazioni del bot",
     },
     options: SUBCOMMANDS.map(({ description, localizations, name }) =>
       subcommand(name, description, [], localizations),

@@ -1,16 +1,17 @@
 import { Subscriptions } from "@would-you/billing";
 import { GatewayShards, Guilds } from "@would-you/database";
 import { Clock, Effect } from "effect";
+import { guidePanel } from "../cards/guide.ts";
 import { helpPanel } from "../cards/help.ts";
 import { placeholdersPanel } from "../cards/placeholders.ts";
 import { COLORS } from "../constants/colors.ts";
 import { EMOJIS, TEXT_EMOJIS } from "../constants/emojis.ts";
-import { GUIDE_IMAGE_URL, STATUS_URL, SUPPORT_URL, VOTE_URL, WEBSITE_URL } from "../constants/links.ts";
+import { STATUS_URL, SUPPORT_URL, VOTE_URL, WEBSITE_URL } from "../constants/links.ts";
 import { Discord } from "../services/discord.ts";
 import { Welcomes } from "../services/welcomes.ts";
 import type { Command } from "../types/handler.ts";
 import { commandData } from "../utils/command-data.ts";
-import { collapsible, linkButton, panel, relativeTime, row, text, v2 } from "../utils/components.ts";
+import { linkButton, panel, relativeTime, row, v2 } from "../utils/components.ts";
 import { reply, replyNotice } from "../utils/replies.ts";
 import { createdAt, shardOf } from "../utils/snowflake.ts";
 
@@ -21,34 +22,15 @@ const guide: Command = {
   cooldown: true,
   data: commandData("guide", "Shows you how to use the bot", {
     localizations: {
-      de: "Anleitung, um den Bot zu verwenden und die Aktivität zu erhöhen",
-      "es-ES": "Guía para usar el bot y aumentar la actividad",
-      fr: "Un guide simple sur la façon d'utiliser le bot pour augmenter l'activité",
-      it: "Guida su come utilizzare il bot e aumentare l'attività",
+      de: "Zeigt dir, wie du den Bot benutzt",
+      "es-ES": "Te enseña a usar el bot",
+      fr: "Te montre comment utiliser le bot",
+      it: "Ti mostra come usare il bot",
     },
   }),
-  run: ({ t }) => {
-    const section = (number: 1 | 2 | 3) => ({
-      label: t(`Guide.embed.name${number}`),
-      description: t(`Guide.embed.value${number}`).slice(0, 100),
-      expanded: number === 1,
-      children: [text(t(`Guide.embed.value${number}`))],
-    });
-    return Effect.succeed(
-      reply(
-        v2(
-          panel({
-            title: t("Guide.embed.title"),
-            description: t("Guide.embed.description"),
-            image: GUIDE_IMAGE_URL,
-            footer: t("Guide.embed.footer"),
-            timestamp: true,
-            children: [collapsible([section(1), section(2), section(3)])],
-          }),
-        ),
-      ),
-    );
-  },
+  run: Effect.fn("commands.guide")(function* ({ t }) {
+    return reply(v2(guidePanel(t, "start", yield* (yield* Discord).commands)));
+  }),
 };
 
 const help: Command = {
@@ -56,10 +38,10 @@ const help: Command = {
   cooldown: true,
   data: commandData("help", "Shows a list of all the 'Would You' commands", {
     localizations: {
-      de: "Zeigt eine Liste aller Befehle an",
-      "es-ES": "Muestra una lista de cada comando",
-      fr: "Affiche une liste de toutes les commandes",
-      it: "Mostra un elenco di tutti i comandi",
+      de: "Zeigt eine Liste aller „Would You“-Befehle an",
+      "es-ES": "Muestra una lista de todos los comandos de Would You",
+      fr: "Affiche la liste de toutes les commandes Would You",
+      it: "Mostra un elenco di tutti i comandi di Would You",
     },
   }),
   run: Effect.fn("commands.help")(function* ({ t }) {
@@ -72,10 +54,10 @@ const info: Command = {
   cooldown: true,
   data: commandData("info", "Gives you information about the bot", {
     localizations: {
-      de: "Zeigt einige Informationen über den Bot",
+      de: "Gibt dir Informationen über den Bot",
       "es-ES": "Muestra información sobre el bot",
-      fr: "Affiche des informations sur le bot",
-      it: "Mostra alcune informazioni sul bot",
+      fr: "Te donne des informations sur le bot",
+      it: "Ti dà informazioni sul bot",
     },
   }),
   run: Effect.fn("commands.info")(function* ({ premium, t }) {
@@ -112,10 +94,10 @@ const ping: Command = {
   cooldown: true,
   data: commandData("ping", "Checks how fast the bot responds", {
     localizations: {
-      de: "Zeigt den Ping des Clients an",
-      "es-ES": "Muestra el ping del cliente",
-      fr: "Affiche le ping du client",
-      it: "Mostra il ping del client",
+      de: "Prüft, wie schnell der Bot antwortet",
+      "es-ES": "Comprueba lo rápido que responde el bot",
+      fr: "Vérifie la vitesse de réponse du bot",
+      it: "Controlla quanto velocemente risponde il bot",
     },
   }),
   run: Effect.fn("commands.ping")(function* ({ guild, interaction, t }) {
@@ -148,10 +130,10 @@ const placeholders: Command = {
     "Gives you a list of placeholders that you can use in your welcome messages",
     {
       localizations: {
-        de: "Gibt dir eine Liste von Platzhaltern, die du in deinen Willkommensnachrichten verwenden kannst",
+        de: "Gibt dir eine Liste der Platzhalter für deine Willkommensnachrichten",
         "es-ES": "Te da una lista de marcadores de posición que puedes usar en tus mensajes de bienvenida",
-        fr: "Vous donne une liste de placeholders que vous pouvez utiliser dans vos messages de bienvenue",
-        it: "Ti fornisce un elenco di segnaposto che puoi utilizzare nei tuoi messaggi di benvenuto",
+        fr: "Affiche la liste des variables utilisables dans tes messages de bienvenue",
+        it: "Ti dà un elenco di segnaposto da usare nei messaggi di benvenuto",
       },
     },
   ),
@@ -167,10 +149,10 @@ const support: Command = {
   data: commandData("support", "Gives you a link to get help", {
     directMessages: true,
     localizations: {
-      de: "Link zu unserem Support Server",
-      "es-ES": "Link para nuestro servidor de soporte",
-      fr: "Lien vers notre serveur d'assistance",
-      it: "Link al nostro server di supporto",
+      de: "Gibt dir einen Link, über den du Hilfe bekommst",
+      "es-ES": "Te da un enlace para obtener ayuda",
+      fr: "Te donne un lien pour obtenir de l'aide",
+      it: "Ti dà un link per ricevere aiuto",
     },
   }),
   run: ({ t }) =>
@@ -194,10 +176,10 @@ const sync: Command = {
   access: "settings",
   data: commandData("sync", "Sync the current server's premium status", {
     localizations: {
-      de: "Synchronisiere den aktuellen Premium-Status des Servers",
-      "es-ES": "Sincronizar el estado premium actual del servidor",
-      fr: "Synchronise le statut premium actuel du serveur",
-      it: "Sincronizza lo stato premium attuale del server",
+      de: "Synchronisiert den Premium-Status dieses Servers",
+      "es-ES": "Sincroniza el estado premium del servidor actual",
+      fr: "Synchronise le statut premium du serveur actuel",
+      it: "Sincronizza lo stato Premium di questo server",
     },
   }),
   run: Effect.fn("commands.sync")(function* ({ guild }) {
@@ -215,7 +197,7 @@ const vote: Command = {
   cooldown: true,
   data: commandData("vote", "Displays the link to vote for the bot", {
     localizations: {
-      de: "Zeigt den Link zum Abstimmen für den Bot an",
+      de: "Zeigt den Link an, über den du für den Bot abstimmen kannst",
       "es-ES": "Muestra el enlace para votar por el bot",
       fr: "Affiche le lien pour voter pour le bot",
       it: "Mostra il link per votare per il bot",

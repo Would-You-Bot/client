@@ -13,25 +13,25 @@
   "Placeholders": {
     "embed": {
       "title": "Todos los marcadores de posición disponibles",
-      "question": "Esta pregunta es un marcador de posición."
+      "question": "¡Esta es una pregunta de ejemplo!"
     }
   },
   "Language": {
     "embed": {
-      "error": "¡Te falta el permiso `Manage guild` para usar este comando!",
-      "errorRole": "¡Necesitas tener el rol **{role}** para usar este comando!",
+      "error": "Te falta el permiso `Manage Guild` para usar este comando.",
+      "errorRole": "¡Necesitas el rol **{role}** para usar este comando!",
       "footer": "Would You"
     }
   },
   "Welcome": {
     "embed": {
-      "title": "Bienvenido"
+      "title": "Te damos la bienvenida"
     }
   },
   "Wwyd": {
     "embed": {
       "title": "¿Qué harías **tú**?",
-      "footer": "Explica qué y por qué.",
+      "footer": "Explica qué harías y por qué",
       "option1": "Opción 1",
       "option2": "Opción 2"
     }
@@ -39,7 +39,7 @@
   "Support": {
     "embed": {
       "title": "Would You - Soporte",
-      "description": "Si alguna vez necesitas ayuda con algo, simplemente comunícate con el **equipo de soporte** en nuestro **[Servidor de soporte](https://discord.gg/vMyXAxEznS)!**",
+      "description": "Si alguna vez necesitas ayuda, ¡escribe al **equipo de soporte** en nuestro **[servidor de soporte](https://discord.gg/vMyXAxEznS)!**",
       "footer": "Would You"
     }
   },
@@ -50,82 +50,82 @@
     "turnOff": "Desactivar",
     "on": "Activado",
     "off": "Desactivado",
-    "desc": "¡Activar la privacidad removerá tu nombre de usuario de ser mostrado en los resultados! Tus votos serán completamente anónimos si esto está habilitado."
+    "desc": "Si activas la privacidad, tu nombre de usuario no aparecerá en los resultados de las votaciones. Tus votos serán completamente anónimos."
   },
   "Leaderboard": {
-    "none": "No se pudo encontrar información de la tabla de clasificación.",
-    "guild": "Clasificación del gremio",
+    "none": "No se encontró información de la clasificación.",
+    "guild": "Clasificación del servidor",
     "global": "Clasificación global",
     "points": "puntos"
   },
   "wyCustom": {
     "error": {
-      "noPages": "No se puede continuar. Hay cero páginas a las que ir.",
-      "issue": "No se ha podido recuperar ese mensaje. Rehaz el botón para ver la paginación.",
-      "paginate": "No puedes continuar para ese lado.",
-      "maximum": "Has alcanzado la cantidad máxima de mensajes personalizados. ¡Puedes ganar más votando por el bot!",
-      "empty": "¡Actualmente no hay mensajes personalizados para ver!",
-      "limit": "Tienes más de 100 {type} en tus mensajes personalizados. Si quieres añadir más, tendrás que suscribirte a un nivel premium.",
-      "addToLimit": "Se han añadido automáticamente las 100 primeras preguntas de todas las categorías.",
+      "noPages": "No se puede continuar. No hay ninguna página que mostrar.",
+      "issue": "No se pudo obtener ese mensaje. Vuelve a pulsar el botón para ver las páginas.",
+      "paginate": "Ya estás viendo los mensajes personalizados:",
+      "maximum": "Has alcanzado el número máximo de mensajes personalizados. ¡Vota por el bot para conseguir más!",
+      "empty": "¡No hay mensajes personalizados de Would You para mostrar!",
+      "limit": "Tienes más de 100 {type} en tus mensajes personalizados. Si quieres añadir más, necesitas suscribirte a un nivel premium.",
+      "addToLimit": "Se han añadido automáticamente las primeras 100 preguntas de todas las categorías.",
       "import": {
-        "att1": "¡Debes proporcionar un archivo JSON válido!",
-        "att2": "¡Debes proporcionar un archivo JSON válido!",
-        "att3": "¡El JSON que proporcionaste no tenía ningún dato! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
-        "att4": "¡El JSON que proporcionaste no tenía ningún mensaje personalizado o faltaba alguno! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
-        "att5": "¡El JSON que proporcionaste no tenía ningún mensaje personalizado! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
-        "att15": "Se produjo un error al ejecutar este comando, por favor infórmelo al servidor de soporte.",
-        "att16": "El JSON que proporcionaste tenía demasiados datos para la categoría wouldyourather, solo aceptamos 30 mensajes personalizados. ¡Puedes ganar más votando por el bot!",
-        "att17": "El JSON que proporcionaste tenía demasiados datos para la categoría neverhaveiever, solo aceptamos 30 mensajes personalizados. ¡Puedes ganar más votando por el bot!",
-        "att18": "El JSON que proporcionaste tenía demasiados datos para la categoría wwyd, solo aceptamos 30 mensajes personalizados. ¡Puedes ganar más votando por el bot!",
-        "att19": "No puedes tener más de 30 mensajes personalizados en una importación para la categoría wouldyourather. ¡Puedes ganar más votando por el bot!",
-        "att20": "No puedes tener más de 30 mensajes personalizados en una importación para la categoría neverhaveiever. ¡Puedes ganar más votando por el bot!",
-        "att21": "No puedes tener más de 30 mensajes personalizados en una importación para la categoría wwyd. ¡Puedes ganar más votando por el bot!",
-        "att22": "Al añadir los mensajes de tu archivo con tus mensajes personalizados actuales **wouldyourather** el número de mensajes superará los 30, que es el límite. ¡Puedes ganar más votando por el bot!",
-        "att23": "Al añadir los mensajes de tu archivo con tus mensajes personalizados actuales **neverhaveiever** el número de mensajes superará los 30, que es el límite. ¡Puedes ganar más votando por el bot!",
-        "att24": "Al añadir los mensajes de tu archivo con tus mensajes personalizados actuales **wwyd** el número de mensajes superará los 30, que es el límite. ¡Puedes ganar más votando por el bot!"
+        "att1": "¡Tienes que enviar un archivo JSON válido! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
+        "att2": "¡Tienes que enviar un archivo JSON válido! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
+        "att3": "¡El archivo JSON que enviaste no contiene datos! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
+        "att4": "¡Al archivo JSON que enviaste le faltan los mensajes personalizados! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
+        "att5": "¡El archivo JSON que enviaste no contiene ningún mensaje personalizado! [Ejemplo](https://i.imgur.com/4Afkycx.png)",
+        "att15": "Ocurrió un error al ejecutar este comando. ¡Avísanos en el servidor de soporte!",
+        "att16": "El archivo JSON que enviaste tiene demasiados datos en la categoría wouldyourather. Solo aceptamos 30 mensajes personalizados. ¡Vota por el bot para conseguir más!",
+        "att17": "El archivo JSON que enviaste tiene demasiados datos en la categoría neverhaveiever. Solo aceptamos 30 mensajes personalizados. ¡Vota por el bot para conseguir más!",
+        "att18": "El archivo JSON que enviaste tiene demasiados datos en la categoría wwyd. Solo aceptamos 30 mensajes personalizados. ¡Vota por el bot para conseguir más!",
+        "att19": "No puedes importar más de 30 mensajes personalizados en la categoría wouldyourather. ¡Vota por el bot para conseguir más!",
+        "att20": "No puedes importar más de 30 mensajes personalizados en la categoría neverhaveiever. ¡Vota por el bot para conseguir más!",
+        "att21": "No puedes importar más de 30 mensajes personalizados en la categoría wwyd. ¡Vota por el bot para conseguir más!",
+        "att22": "Si sumamos tus mensajes personalizados actuales de **wouldyourather** y los de tu archivo, superas el límite de 30. ¡Vota por el bot para conseguir más!",
+        "att23": "Si sumamos tus mensajes personalizados actuales de **neverhaveiever** y los de tu archivo, superas el límite de 30. ¡Vota por el bot para conseguir más!",
+        "att24": "Si sumamos tus mensajes personalizados actuales de **wwyd** y los de tu archivo, superas el límite de 30. ¡Vota por el bot para conseguir más!"
       },
       "export": {
-        "none": "¡No tienes ningun mensaje personalizado para exportar!"
+        "none": "¡No tienes ningún mensaje personalizado para exportar!"
       }
     },
     "success": {
-      "import": "¡Importó con éxito los mensajes personalizados!",
-      "export": "¡Exportó con éxito sus mensajes personalizados!",
+      "import": "¡Mensajes personalizados importados!",
+      "export": "¡Mensajes personalizados exportados!",
       "embedAdd": {
-        "title": "¡Se creó con éxito el mensaje Would You!",
+        "title": "¡Mensaje de Would You creado!",
         "descID": "ID",
         "descMsg": "Mensaje",
         "descCat": "Categoría",
         "descCont": "Contenido",
-        "descAccept": "Parece que no has añadido \"{type}\" al comienzo de tu texto. ¿Quieres que lo añada automáticamente?",
-        "descWYR": "Prefieres",
+        "descAccept": "Parece que no has puesto \"{type}\" al principio de tu texto. ¿Quieres que lo añada automáticamente?",
+        "descWYR": "¿Preferirías",
         "descNHIE": "Nunca he",
-        "descWWYD": "Qué harías",
+        "descWWYD": "¿Qué harías",
         "footerDisable": "Este botón se desactivará en 30 segundos.",
-        "success": "¡Se ha añadido con éxito \"{type}\" al comienzo del texto!"
+        "success": "¡Se ha añadido \"{type}\" al principio del texto!"
       },
       "embedRemove": {
-        "title": "¡Se eliminó con éxito ese mensaje Would You!"
+        "title": "¡Mensaje personalizado de Would You eliminado!"
       },
       "embedRemoveAll": {
-        "title": "¿Estás seguro de que deseas eliminar todos los mensajes personalizados de Would You?",
-        "accept": "¡Eliminó con éxito todos los mensajes personalizados de Would You!",
-        "decline": "Has rechazado eliminar todos los mensajes personalizados de Would You.",
-        "none": "¡Actualmente no tienes ningún mensaje personalizado para eliminar!"
+        "title": "¿Seguro que quieres eliminar todos los mensajes personalizados de Would You?",
+        "accept": "¡Se han eliminado todos los mensajes personalizados de Would You!",
+        "decline": "No se han eliminado tus mensajes personalizados de Would You.",
+        "none": "¡No tienes ningún mensaje personalizado de Would You para eliminar!"
       },
       "paginator": {
         "title": "Mensajes personalizados de Would You",
-        "descCatNHIE": "**Categoría**: Nunca lo he hecho nunca",
-        "descCatWYR": "**Categoría**: ¿Podrías más bien",
+        "descCatNHIE": "**Categoría**: Yo nunca",
+        "descCatWYR": "**Categoría**: Qué prefieres",
         "descCatTRUTH": "**Categoría**: Verdad",
         "descCatDARE": "**Categoría**: Reto",
-        "descCatWWYD": "**Categoría**: ¿Qué harías tú",
+        "descCatWWYD": "**Categoría**: Qué harías",
         "descCatTOPIC": "**Categoría**: Tema",
-        "catNHIE": "Nunca lo he hecho nunca",
-        "catWYR": "¿Podrías más bien",
+        "catNHIE": "Yo nunca",
+        "catWYR": "Qué prefieres",
         "catTRUTH": "Verdad",
         "catDARE": "Reto",
-        "catWWYD": "¿Qué harías tú",
+        "catWWYD": "Qué harías",
         "catTOPIC": "Tema",
         "all": "Todas las categorías",
         "selectPlaceholder": "Selecciona una categoría",
@@ -139,49 +139,49 @@
   },
   "wyType": {
     "embed": {
-      "title": "Tipo de Would You cambiado!",
-      "descDef": "Los mensajes por defecto ahora se utilizarán para los comandos.",
-      "descBoth": "Tanto los mensajes por defecto como los mensajes personalizados se utilizarán para los comandos.",
-      "descCust": "Los mensajes personalizados ahora se utilizarán para los comandos."
+      "title": "¡Tipo de Would You cambiado!",
+      "descDef": "Ahora se usarán los mensajes predeterminados en los comandos de Would You.",
+      "descBoth": "Ahora se usarán los mensajes predeterminados y los personalizados en los comandos de Would You.",
+      "descCust": "Ahora se usarán los mensajes personalizados en los comandos de Would You."
     }
   },
   "Custom": {
     "embed": {
-      "title": "¿Querrías este poder?",
+      "title": "¿Te gustaría tener este poder?",
       "footer": "Would You"
     }
   },
   "WouldYou": {
     "embed": {
-      "Usefulname": "¿Querrías este poder?",
-      "Uselessname": "¿Querrías este poder?",
+      "Usefulname": "¿Te gustaría tener este poder?",
+      "Uselessname": "¿Te gustaría tener este poder?",
       "footer": "Would You"
     },
     "replays": {
-      "disabled": "¡Volver a jugar está actualmente deshabilitado en este servidor!"
+      "disabled": "¡Las repeticiones están desactivadas en este servidor!"
     },
     "stats": {
       "of": "de",
-      "taking": " querría este poder.",
+      "taking": " querrían este poder.",
       "user": "usuario",
       "users": "usuarios"
     }
   },
   "Help": {
     "embed": {
-      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot que te permite jugar juegos con tus amigos en Discord mientras os divertís y os conocéis. \n## Modos de Juego Principales\n Los modos de juego de <:roundyou:1009964111045607525> **Would You** incluyen </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> y por último pero no menos importante </truth:{truth}> o </dare:{dare}>! \n## Configura el bot \n Puedes usar el comando **/settings** para modificar los **tiempos de reutilización** de los botones, activar o desactivar la **pregunta del día** o la **bienvenida**. \n## Privacidad\n Si no quieres aparecer en las tablas de clasificación o votos. Puedes editar tus ajustes de privacidad usando </privacy:{privacy}>. Para ver qué información guardamos puedes leerte nuestra [**Política de Privacidad**](https://wouldyoubot.gg/privacy)"
+      "description": "## ¿Qué es Would You? \n\n **Would You** es un bot para jugar con tus amigos en Discord, pasarlo bien y conocer mejor a los demás. \n## Modos de juego principales \n Los modos de juego de <:roundyou:1009964111045607525> **Would You** son </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> y, por último, </truth:{truth}> o </dare:{dare}>. \n## Configura el bot \n Puedes usar los comandos **/settings** para cambiar los **tiempos de espera** de los botones y activar o desactivar la **pregunta del día** o los **mensajes de bienvenida**. \n## Privacidad \n Si no quieres aparecer en las clasificaciones ni en las votaciones, puedes cambiar tus ajustes de privacidad con </privacy:{privacy}>. Para saber qué datos guardamos, consulta nuestra [**política de privacidad**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
-      "discord": "Would You Soporte",
-      "invite": "Would You Invitación",
-      "commands": "Ver Comandos",
-      "help": "Ver Ayuda"
+      "discord": "Soporte de Would You",
+      "invite": "Invitar a Would You",
+      "commands": "Ver comandos",
+      "help": "Ver ayuda"
     }
   },
   "Vote": {
     "embed": {
       "name": "Vota por Would You",
-      "description": "¡Puedes votar por **Would You** haciendo clic en el botón de abajo!"
+      "description": "¡Puedes votar por **Would You** con el botón de abajo!"
     },
     "button": {
       "label": "Votar en Top.gg"
@@ -189,205 +189,310 @@
   },
   "Rather": {
     "embed": {
-      "uselessname": "Would you rather",
+      "uselessname": "Preferirías",
       "uselessname2": "o",
-      "usefulname": "Would you rather",
+      "usefulname": "Preferirías",
       "usefulname2": "o",
-      "footer": "Prefieres",
+      "footer": "Qué prefieres",
       "thispower": "Según la votación, la mayoría de los usuarios preferirían:"
     },
     "replays": {
-      "disabled": "¡Volver a jugar está actualmente deshabilitado en este servidor!"
+      "disabled": "¡Las repeticiones están desactivadas en este servidor!"
     },
     "button": {
-      "nocustom": "Actualmente no hay mensajes personalizados de Would You para mostrar. Haz algunos o cambia el tipo usando /type"
+      "nocustom": "¡No hay mensajes personalizados de Would You para mostrar! Crea alguno o cambia el tipo con /type"
     }
   },
   "REPLAY": {
     "embed": {
       "title": "Repeticiones de Would You",
-      "description": "Configuraste repeticiones con éxito",
+      "description": "Has cambiado la repetición a",
       "errorDesc": "¡Para usar este comando necesitas votar por el bot!",
-      "errorAlready": "Las repeticiones ya están deshabilitadas.",
-      "errorAlready2": "Las repeticiones ya están habilitadas.",
-      "cooldownSuccess": "El cooldown fue habilitado con éxito para ",
-      "cooldownSuccess2": " segundos!",
-      "success": "Las repeticiones fueran deshabilitadas.",
-      "missingPerms": "¡Te falta el permiso `Manage guild` para usar este comando!"
+      "errorAlready": "Las repeticiones ya están desactivadas",
+      "errorAlready2": "Las repeticiones ya están activadas",
+      "cooldownSuccess": "¡Listo! El tiempo de espera ahora es de ",
+      "cooldownSuccess2": " segundos.",
+      "success": "Las repeticiones se han desactivado",
+      "missingPerms": "Te falta el permiso `Manage Server` para usar este comando."
     }
   },
   "Guide": {
-    "embed": {
-      "title": "Would You | Guía",
-      "description": "Guía para utilizar todo el potencial de Would You",
-      "name1": "Cómo usar correctamente Would You!",
-      "value1": "Cria un canal dedicado para el bot o permita que los usuarios usen el bot en el chat principal.\n > El propósito de Would You es hacer que los chats sean más activos, por lo que sería muy irónico negar el uso de Would You en los chats principales.\n > Si desea utilizar el bot en todo su potencial, utilice el comando </settings:1099463656124723304> y configure un canal de bienvenida. El canal se utilizará para enviar un mensaje cada vez que un usuario se una.",
-      "name2": "¿Por qué necesito eso?",
-      "value2": "> La intención detrás de esto es ayudar a los nuevos usuarios a ser parte de la conversación, ¡dándoles un tema del que hablar inmediatamente después de unirse! Esto no solo hace que el servidor sea más activo, sino que también hace que los nuevos usuarios se sientan más incluidos justo después de unirse al servidor y los alienta a quedarse por más tiempo.",
-      "name3": "¿Algún consejo más?",
-      "value3": "> ¡Sí! Asegúrate de hablar sobre el tema en lugar de hacer spam de comandos. ¡Esto ayudará a los miembros a construir una conversación y hacer que el servidor sea más activo en minutos! ¡Hay una imagen adjunta con un excelente ejemplo de cómo usar el bot!",
-      "footer": "Would You"
+    "menu": "Guías",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "footer": "Página {page} de {count}",
+    "pages": {
+      "start": {
+        "title": "Primeros pasos",
+        "menu": "Configura el bot y envía tu primera pregunta",
+        "description": "Would You da conversación a la gente de tu servidor. Así puedes empezar.",
+        "sections": {
+          "1": {
+            "label": "Elige un canal",
+            "hint": "Dónde funciona mejor el bot",
+            "text": "Crea un canal solo para Would You o permítelo en el chat principal. Funciona mejor donde ya hay gente."
+          },
+          "2": {
+            "label": "Haz tu primera pregunta",
+            "hint": "Envía una y vota",
+            "text": "Usa </wouldyourather:{wouldyourather}> y vota con los botones debajo de la pregunta. **Results** muestra quién eligió qué y **New Question** envía la siguiente."
+          },
+          "3": {
+            "label": "Cambia los ajustes",
+            "hint": "Idioma, permisos y más",
+            "text": "Abre primero </settings utility:{settings}>. El menú de la esquina superior derecha te lleva a las demás páginas de ajustes. Usa </language:{language}> para cambiar el idioma del bot."
+          }
+        }
+      },
+      "games": {
+        "title": "Juegos",
+        "menu": "Todos los juegos y cómo añadir tus preguntas",
+        "description": "Hay algo para cada tipo de servidor.",
+        "sections": {
+          "1": {
+            "label": "Preguntas",
+            "hint": "Siete comandos para elegir",
+            "text": "</wouldyourather:{wouldyourather}> Elige una de dos opciones\n</neverhaveiever:{neverhaveiever}> Di si lo has hecho\n</whatwouldyoudo:{whatwouldyoudo}> Di qué harías\n</truth:{truth}>, </dare:{dare}> o </random:{random}> Verdad o reto\n</topic:{topic}> Empieza una conversación"
+          },
+          "2": {
+            "label": "Mayor o menor",
+            "hint": "Adivina qué se busca más",
+            "text": "Empieza con </higherlower:{higherlower}> y adivina cuál de las dos cosas se busca más. Mira las mejores puntuaciones con </leaderboard:{leaderboard}>."
+          },
+          "3": {
+            "label": "Tus propias preguntas",
+            "hint": "Para bromas y temas de tu servidor",
+            "text": "Añade preguntas con </custom add:{custom}>. En </settings question-types:{settings}> puedes elegir si el bot usa las tuyas, las nuestras o ambas."
+          }
+        }
+      },
+      "welcome": {
+        "title": "Da la bienvenida",
+        "menu": "Saluda a la gente nueva con una pregunta",
+        "description": "Dales a los nuevos miembros un tema del que hablar en cuanto se unan.",
+        "sections": {
+          "1": {
+            "label": "Configúralo",
+            "hint": "Solo lleva un minuto",
+            "text": "Abre </settings welcome:{settings}>, elige un canal y activa los mensajes de bienvenida. Quien se una recibirá allí una pregunta."
+          },
+          "2": {
+            "label": "Escribe tu propio mensaje",
+            "hint": "Con nombres y número de miembros",
+            "text": "Puedes añadir tu propio texto o un embed completo. </placeholders:{placeholders}> muestra todo lo que puedes usar, como el nombre del nuevo miembro."
+          },
+          "3": {
+            "label": "Por qué ayuda",
+            "hint": "Los nuevos participan antes",
+            "text": "Saludar en un servidor nuevo cuesta. Con una pregunta es fácil responder algo, así los nuevos miembros se sienten incluidos y se quedan más tiempo."
+          }
+        }
+      },
+      "daily": {
+        "title": "Preguntas diarias",
+        "menu": "Envía una pregunta cada día automáticamente",
+        "description": "Mantén tu servidor activo con una pregunta nueva cada día.",
+        "sections": {
+          "1": {
+            "label": "Configúralo",
+            "hint": "Elige un canal y una hora",
+            "text": "Abre </settings qotd:{settings}>, elige un canal, tu zona horaria y una hora, y después activa los mensajes diarios."
+          },
+          "2": {
+            "label": "Mantén el chat ordenado",
+            "hint": "Hilos y mensajes fijados",
+            "text": "Activa los hilos para tener todas las respuestas a una pregunta en un solo lugar. El bot también puede fijar la pregunta más reciente."
+          },
+          "3": {
+            "label": "Quién recibe el aviso",
+            "hint": "Menciona un rol",
+            "text": "Elige un rol para mencionar. Deja que cada persona lo escoja, así solo se avisa a quien quiera."
+          }
+        }
+      },
+      "tips": {
+        "title": "Consejos para un chat animado",
+        "menu": "Aprovecha mejor cada pregunta",
+        "description": "Lo mejor viene después de votar.",
+        "sections": {
+          "1": {
+            "label": "Comenta la pregunta",
+            "hint": "Una buena pregunta es suficiente",
+            "text": "No envíes un comando tras otro. Pregunta a la gente por qué eligió su respuesta, como en el ejemplo de abajo."
+          },
+          "2": {
+            "label": "Frena el spam",
+            "hint": "Pon un tiempo de espera",
+            "text": "Usa </settings cooldowns:{settings}> para decidir cuánto hay que esperar antes de volver a pulsar **New Question**."
+          },
+          "3": {
+            "label": "Juega en cualquier lugar",
+            "hint": "Mensajes directos y grupos",
+            "text": "También puedes añadir Would You a tu propia cuenta y jugar en mensajes directos y chats de grupo."
+          }
+        }
+      }
     }
   },
   "inter": {
     "error": "Ocurrió un error al intentar ejecutar ese comando.",
-    "wait": "Debes esperar 30 segundos entre cada pulsación de botón.",
-    "again": "Por favor utiliza el comando de nuevo."
+    "wait": "Debes esperar 30 segundos cada vez que pulses un botón.",
+    "again": "Vuelve a usar el comando."
   },
   "webhookManager": {
-    "noWebhook": "Debido a un cambio necesario para el rendimiento, ¡necesito permisos de **Gestión de Webhooks** para enviar este mensaje! (Si tengo estos permisos pero sigue apareciendo este mensaje, ¡asegúrate de que puedo crear un Webhook!"
+    "noWebhook": "Por un cambio necesario para mejorar el rendimiento, ¡necesito el permiso **Gestionar webhooks** para enviar este mensaje! (Si ya tengo ese permiso y sigue apareciendo este mensaje, ¡asegúrate de que puedo crear un webhook!)"
   },
   "Settings": {
-    "errorSame": "La zona horaria proporcionada es la misma zona horaria que ya está definida. Asegúrese de elegir una zona horaria diferente.",
-    "errorInvalid": "La zona horaria proporcionada no es válida, puedes elegir una zona horaria válida aquí: [Selector de Zona Horaria](https://zones.arilyn.cc/)",
-    "intervalSame": "La hora de publicación especificada es la misma que la ya establecida. Asegúrese de elegir una hora de publicación diferente.",
-    "intervalInvalid": "La hora del mensaje no es válida. ¡Asegúrese de que la hora del mensaje está en formato de 24 horas y de que los minutos son 00 o un intervalo de 5!",
-    "dailyChannel": "¡Selecciona un canal donde quieres que sean enviados los Mensajes Diarios!",
-    "replayChannel": "Selecciona un canal al que quieras añadir un enfriamiento por repetición!",
+    "errorSame": "Esa zona horaria ya está configurada. Elige una diferente.",
+    "errorInvalid": "La zona horaria no es válida. Puedes elegir una válida en este [selector de zonas horarias](https://zones.arilyn.cc/)",
+    "intervalSame": "Esa hora de publicación ya está configurada. Elige una diferente.",
+    "intervalInvalid": "La hora de publicación no es válida. ¡Usa el formato de 24 horas y pon los minutos en 00 o en un múltiplo de 5!",
+    "dailyChannel": "¡Selecciona el canal donde quieres recibir los mensajes diarios!",
+    "replayChannel": "¡Selecciona el canal al que quieres añadir un tiempo de espera de repetición!",
     "replayChannelNone": "¡No tienes ningún canal de repetición configurado!",
-    "replayCooldownMin": "El tiempo de reutilización es demasiado corto, ¡asegúrate de que sea superior a 2 segundos!",
-    "replayDelete": "Selecciona un canal del que quieras eliminar el enfriamiento por repetición",
-    "cooldownTooLong": "El tiempo de reutilización es demasiado largo. ¡Asegúrate de que sea inferior a 6 horas (21.600 segundos)!",
-    "replayChannelLimit": "¡Sólo puedes añadir 15 canales al enfriamiento de la repetición!",
-    "dailyType": "¡Selecciona un tipo de mensaje diario que quieres enviar!",
-    "dailyQuestionType": "Seleccione todos los tipos que desea que aparezcan en el Mensaje Diario.",
-    "commandSame": "El tiempo de reutilización del comando proporcionado es el mismo que ya está configurado. Asegúrese de elegir un enfriamiento diferente.",
-    "welcomeType": "Selecciona el tipo de Mensaje de Bienvenida que quieres que te envíen.",
-    "dailyRole": "¡Selecciona un rol que quieres hacer ping en los Mensajes Diarios!",
-    "replaySame": "El tiempo de reutilización proporcionado es el mismo que ya está establecido. Asegúrese de elegir un tiempo de reutilización diferente.",
-    "voteSame": "El tiempo de espera de votación proporcionado es el mismo tiempo de espera que ya está establecido. Asegúrese de elegir un tiempo de espera diferente.",
-    "cooldownInvalid": "El tiempo de reutilización proporcionado no es válido. ¡Asegúrese de que el tiempo de reutilización solo incluye números!",
-    "welcomeTestSuccess": "Este es un mensaje de prueba de cómo son los mensajes de bienvenida.",
-    "premium": "Para acceder a esta función deberá suscribirse a [Would You Premium](https://wouldyoubot.gg/premium)",
-    "invalidLink": "Proporciona un archivo adjunto válido PNG, JPG (JPEG), WEBP o GIF de Discord para establecerlo como avatar del bot.",
+    "replayCooldownMin": "El tiempo de espera es demasiado corto. ¡Debe ser superior a 2 segundos!",
+    "replayDelete": "¡Selecciona el canal del que quieres quitar el tiempo de espera de repetición!",
+    "cooldownTooLong": "El tiempo de espera es demasiado largo. ¡Debe ser inferior a 6 horas (21.600 segundos)!",
+    "replayChannelLimit": "¡Solo puedes añadir 15 canales al tiempo de espera de repetición!",
+    "dailyType": "¡Selecciona el tipo de mensaje diario que quieres que se envíe!",
+    "dailyQuestionType": "Selecciona todos los tipos que quieres que aparezcan en el mensaje diario.",
+    "commandSame": "Ese tiempo de espera de comandos ya está configurado. Elige uno diferente.",
+    "welcomeType": "¡Selecciona el tipo de mensaje de bienvenida que quieres que se envíe!",
+    "dailyRole": "¡Selecciona el rol que quieres mencionar en los mensajes diarios!",
+    "replaySame": "Ese tiempo de espera de repetición ya está configurado. Elige uno diferente.",
+    "voteSame": "Ese tiempo de espera de votación ya está configurado. Elige uno diferente.",
+    "cooldownInvalid": "El tiempo de espera no es válido. ¡Usa solo números!",
+    "welcomeTestSuccess": "Este es un mensaje de prueba para ver cómo quedan los mensajes de bienvenida.",
+    "premium": "Para usar esta función necesitas suscribirte a [Would You Premium](https://wouldyoubot.gg/premium)",
+    "invalidLink": "Envía un archivo adjunto de Discord válido en formato PNG, JPG (JPEG), WEBP o GIF para usarlo como avatar del bot.",
     "filter": "Ese nombre de usuario no está permitido. Elige otro nombre de usuario.",
-    "daysSelection": "Seleccione todos los días en los que **no** desea que aparezcan los mensajes diarios.",
-    "customPerm": "Seleccione el rol que se utilizará para añadir preguntas personalizadas.",
+    "daysSelection": "Selecciona todos los días en los que **no** quieres mensajes diarios.",
+    "customPerm": "Selecciona el rol que podrá añadir preguntas personalizadas.",
     "embed": {
       "welcomeMessage": "**Mensaje de bienvenida**",
-      "generalTitle": "Would You - Configuración general",
-      "replayCooldown": "**Tiempo de Repetición**",
-      "replayType": "**Tipo de reproducción**",
-      "replayBy": "**Reproducir Enfriamiento Por**",
-      "replayBy1": "• Cada usuario tiene un enfriamiento personal.",
-      "replayBy2": "• Todo el servidor tiene un enfriamiento.",
-      "replayChannels": "**Canales de reproducción**",
-      "replayChannelsNone": "Nada",
-      "command": "**Enfriamiento de comandos**",
-      "commandBy": "**Enfriamiento de comandos Por**",
-      "commandType": "**Tipo de mando**",
-      "commandType1": "• Cada usuario tiene un tiempo de reutilización para cada comando.",
-      "commandType2": "• Cada usuario tiene un tiempo de reutilización para todos los comandos.",
-      "beforeText": "Seleccione los ajustes que desea editar/ver",
+      "generalTitle": "Would You - Ajustes generales",
+      "replayCooldown": "**Tiempo de espera de repetición**",
+      "replayType": "**Tipo de repetición**",
+      "replayBy": "**Tiempo de espera de repetición por**",
+      "replayBy1": "• Cada usuario tiene su propio tiempo de espera.",
+      "replayBy2": "• Todo el servidor comparte un tiempo de espera.",
+      "replayChannels": "**Canales de repetición**",
+      "replayChannelsNone": "Ninguno",
+      "command": "**Tiempo de espera de comandos**",
+      "commandBy": "**Tiempo de espera de comandos por**",
+      "commandType": "**Tipo de comando**",
+      "commandType1": "• Cada usuario tiene un tiempo de espera para cada comando.",
+      "commandType2": "• Cada usuario tiene un tiempo de espera común para todos los comandos.",
+      "beforeText": "Selecciona los ajustes que quieres ver o editar",
       "dailyInterval": "**Hora de publicación**",
-      "dailyTitle": "Would You - Mensajes Diarios",
+      "dailyTitle": "Would You - Mensajes diarios",
       "dailyType": "**Tipo**",
-      "dailyQuestionType": "**Tipo de pregunta**",
-      "dailyMsg": "**Habilitado**",
-      "autoPin": "<:crown:1256988872160710808> **Pin automático**",
-      "dailyRole": "**Papel**",
+      "dailyQuestionType": "**Tipo de preguntas**",
+      "dailyMsg": "**Activado**",
+      "autoPin": "<:crown:1256988872160710808> **Fijado automático**",
+      "dailyRole": "**Rol**",
       "dailyChannel": "**Canal**",
-      "dailyTimezone": "**Zona Horaria**",
-      "dailyThread": "**Hilos**",
-      "welcomeTitle": "Would You - Bienvenidas",
-      "welcome": "**Habilitado**",
+      "dailyTimezone": "**Zona horaria**",
+      "dailyThread": "**Hilo**",
+      "welcomeTitle": "Would You - Ajustes de bienvenida",
+      "welcome": "**Activado**",
       "welcomeChannel": "**Canal**",
-      "welcomePing": "**Pings de usuario**",
+      "welcomePing": "**Menciones de usuario**",
       "welcomeContent": "**Contenido**",
       "welcomeTitles": "**Título**",
-      "welcomeTitlesURL": "**Título URL**",
+      "welcomeTitlesURL": "**URL del título**",
       "welcomeDescription": "**Descripción**",
       "welcomeAuthorName": "**Nombre del autor**",
-      "welcomeAuthorURL": "**Autor URL**",
-      "welcomeThumbnailURL": "**Miniaturas URL**",
-      "welcomeImageURL": "**Imagen URL**",
-      "welcomeFooterText": "**Texto del pie de página**",
-      "welcomeFooterURL": "**Pie de página URL**",
+      "welcomeAuthorURL": "**URL del autor**",
+      "welcomeThumbnailURL": "**URL de la miniatura**",
+      "welcomeImageURL": "**URL de la imagen**",
+      "welcomeFooterText": "**Texto del pie**",
+      "welcomeFooterURL": "**URL del pie**",
       "welcomeColor": "**Color**",
       "welcomeTimestamp": "**Marca de tiempo**",
-      "welcomeToggle": "**Toggle Embed**",
+      "welcomeToggle": "**Activar o desactivar embed**",
       "footer": "Would You",
-      "error": "¡Te falta el permiso `Manage guild` para usar este comando!",
-      "username": "<:crown:1256988872160710808> **QOTD Username**",
-      "avatar": "<:crown:1256988872160710808> **QOTD Avatar**",
+      "error": "¡Te falta el permiso `Manage Guild` para usar este comando!",
+      "username": "<:crown:1256988872160710808> **Nombre de la pregunta del día**",
+      "avatar": "<:crown:1256988872160710808> **Avatar de la pregunta del día**",
       "messageStyle": "**Estilo de mensaje**",
-      "wyrSplit": "**Dividir Would You Rather**:",
-      "customPerm": "**Rol de permiso personalizado**",
+      "wyrSplit": "**Dividir Qué prefieres**:",
+      "customPerm": "**Rol con permiso personalizado**",
       "utilityTitle": "Would You - Ajustes de utilidades",
       "questionTitle": "Would You - Tipos de preguntas",
       "cooldownsTitle": "Would You - Tiempos de espera",
       "noChannel": "No hay ajustes específicos por canal",
-      "globalType": "**Tipo de pregunta global**:",
+      "globalType": "**Tipo de preguntas global**:",
       "channelType": "**Ajustes por canal**:"
     },
     "button": {
-      "welcomeMessage": "Editar el mensaje de bienvenida",
+      "welcomeMessage": "Editar mensaje de bienvenida",
       "daySelect": "Excluir días",
-      "dailyInterval": "Fijar la hora de publicación",
+      "dailyInterval": "Establecer hora de publicación",
       "dailyChannel": "Establecer canal",
       "dailyRole": "Establecer rol",
       "dailyTimezone": "Establecer zona horaria",
-      "dailyType": "Definir tipo",
-      "dailyQuestionType": "Establecer tipo de pregunta",
-      "welcomeTest": "Enviar Prueba",
-      "dailyThread": "Hilo conductor",
-      "dailyMsg": "Alternar Mensajes Diarios",
-      "autoPin": "Activar pin automático",
-      "replayCooldown": "Establecer tiempo de reutilización",
+      "dailyType": "Establecer tipo",
+      "dailyQuestionType": "Establecer tipo de preguntas",
+      "welcomeTest": "Enviar prueba",
+      "dailyThread": "Activar o desactivar hilos",
+      "dailyMsg": "Activar o desactivar mensajes diarios",
+      "autoPin": "Activar o desactivar fijado automático",
+      "replayCooldown": "Establecer tiempo de espera de repetición",
       "replayDeleteChannels": "Eliminar canales de repetición",
-      "replayType": "Modo de repetición",
-      "replayBy": "Reproducir por",
-      "commandCooldown": "Enfriamiento de comandos",
-      "commandBy": "Mando por",
-      "commandType": "Tipo de mando",
-      "cooldownCommands": "Enfriamiento de comandos",
-      "cooldownButtons": "Enfriamiento de botones",
-      "goToA": "Enfriamiento de botones",
-      "goToB": "Enfriamiento de comandos",
-      "welcomeEmbedDeleteSettings": "Borrar ajustes de incrustación",
+      "replayType": "Tipo de repetición",
+      "replayBy": "Repetición por",
+      "commandCooldown": "Establecer tiempo de espera de comandos",
+      "commandBy": "Comandos por",
+      "commandType": "Tipo de comando",
+      "cooldownCommands": "Tiempos de espera de comandos",
+      "cooldownButtons": "Tiempos de espera de botones",
+      "goToA": "Tiempos de espera de botones",
+      "goToB": "Tiempos de espera de comandos",
+      "welcomeEmbedDeleteSettings": "Borrar ajustes del embed",
       "welcomeChannel": "Establecer canal",
-      "welcome": "Alternar Bienvenidas",
-      "welcomePing": "Alternar ping de usuario",
-      "welcomeEmbedContent": "Editar contenido",
-      "welcomeEmbedEdit": "Editar Bienvenida",
+      "welcome": "Activar o desactivar bienvenidas",
+      "welcomePing": "Activar o desactivar mención de usuario",
+      "welcomeEmbedContent": "Editar contenido del embed",
+      "welcomeEmbedEdit": "Editar embed de bienvenida",
       "welcomeEmbedTitle": "Editar título",
-      "welcomeEmbedDescription": "Editar Descripción",
-      "welcomeEmbedAuthorName": "Editar nombre de autor",
-      "welcomeEmbedAuthorURL": "Editar autor URL",
+      "welcomeEmbedDescription": "Editar descripción",
+      "welcomeEmbedAuthorName": "Editar nombre del autor",
+      "welcomeEmbedAuthorURL": "Editar URL del autor",
       "welcomeEmbedThumbnail": "Editar miniatura",
-      "welcomeEmbedImage": "Edit Image",
-      "welcomeEmbedFooterText": "Editar pie de página Text",
-      "welcomeEmbedFooterURL": "Editar pie de página URL",
+      "welcomeEmbedImage": "Editar imagen",
+      "welcomeEmbedFooterText": "Editar texto del pie",
+      "welcomeEmbedFooterURL": "Editar URL del pie",
       "welcomeEmbedColor": "Editar color",
-      "welcomeEmbedTimestamp": "Toggle Marca de tiempo",
-      "welcomeEmbedToggle": "Toggle Insertar",
-      "welcomeEmbed": "Volver atrás",
+      "welcomeEmbedTimestamp": "Activar o desactivar marca de tiempo",
+      "welcomeEmbedToggle": "Activar o desactivar embed",
+      "welcomeEmbed": "Volver",
       "welcomePlaceholders": "Marcadores de posición",
       "welcomeEmbedContentMenu": "Borrar contenido",
       "welcomeEmbedTitleMenu": "Borrar título",
-      "welcomeEmbedDescriptionMenu": "Borrar Descripción",
-      "welcomeEmbedAuthorNameMenu": "Borrar nombre de autor",
-      "welcomeEmbedAuthorURLMenu": "Borrar URL de autor",
+      "welcomeEmbedDescriptionMenu": "Borrar descripción",
+      "welcomeEmbedAuthorNameMenu": "Borrar nombre del autor",
+      "welcomeEmbedAuthorURLMenu": "Borrar URL del autor",
       "welcomeEmbedThumbnailMenu": "Borrar miniatura",
-      "welcomeEmbedFooterTextMenu": "Borrar texto de pie de página",
-      "welcomeEmbedFooterURLMenu": "Borrar URL de pie de página",
+      "welcomeEmbedFooterTextMenu": "Borrar texto del pie",
+      "welcomeEmbedFooterURLMenu": "Borrar URL del pie",
       "welcomeEmbedColorMenu": "Borrar color",
       "welcomeEmbedImageMenu": "Borrar imagen",
       "welcomeEmbedTimestampMenu": "Borrar marca de tiempo",
       "avatar": "Establecer avatar",
       "name": "Establecer nombre de usuario",
-      "customPerm": "Establecer función de permisos personalizada",
-      "messageStyle": "Cambiar el estilo de mensaje",
-      "wyrSplit": "Activar/desactivar vista dividida",
-      "globalType": "Establecer tipo de pregunta global",
+      "customPerm": "Establecer rol con permiso personalizado",
+      "messageStyle": "Cambiar estilo de mensaje",
+      "wyrSplit": "Activar o desactivar vista dividida",
+      "globalType": "Establecer tipo de preguntas global",
       "channelType": "Configurar tipos por canal",
-      "setGlobal": "Haz clic en el tipo que quieres establecer globalmente.",
-      "setChannel": "Selecciona un canal al que quieras añadir un tipo de pregunta.",
-      "typeRegex": "Debes proporcionar un tipo válido: `regular`, `custom` o `mixed`."
+      "setGlobal": "Haz clic en el tipo que quieres usar en todo el servidor.",
+      "setChannel": "Selecciona el canal al que quieres añadir un tipo de preguntas.",
+      "typeRegex": "Tienes que indicar un tipo válido: `regular`, `custom` o `mixed`."
     },
     "modal": {
       "dailyIntervalTitle": "Hora de publicación diaria",
-      "dailyIntervalDescription": "¿Cuándo debe publicarse el mensaje? (HH:MM)"
+      "dailyIntervalDescription": "¿A qué hora se publica el mensaje? (HH:MM)"
     },
     "select": {
       "monday": "Lunes",
@@ -444,7 +549,7 @@
         "overviewDesc": "Ajustes actuales de utilidades",
         "permissions": "Permisos",
         "permissionsDesc": "Rol que puede gestionar preguntas personalizadas",
-        "webhook": "Webhook de QOTD",
+        "webhook": "Webhook de la pregunta del día",
         "webhookDesc": "Nombre de usuario y avatar personalizados",
         "style": "Estilo de mensaje",
         "styleDesc": "Cómo se ven las preguntas y los juegos"
@@ -452,19 +557,19 @@
       "questions": {
         "overviewDesc": "Ajustes actuales de tipos de preguntas",
         "global": "Tipo global",
-        "globalDesc": "Tipo usado por defecto",
+        "globalDesc": "Tipo usado de forma predeterminada",
         "perChannel": "Tipos por canal",
-        "perChannelDesc": "Cambiar el tipo de pregunta en un canal",
-        "rather": "Visualización de Would You Rather",
+        "perChannelDesc": "Cambia el tipo de preguntas en un canal",
+        "rather": "Vista de Qué prefieres",
         "ratherDesc": "Muestra las dos opciones en líneas numeradas separadas",
-        "ratherExperimental": "⚠️ Experimental: esta función puede no funcionar el 100 % del tiempo."
+        "ratherExperimental": "⚠️ Experimental: puede que esta función no siempre funcione."
       },
       "welcome": {
         "overviewDesc": "Ajustes actuales de bienvenida",
-        "delivery": "Entrega",
+        "delivery": "Envío",
         "deliveryDesc": "Activar bienvenidas, menciones y canal",
         "message": "Mensaje y embed",
-        "messageDesc": "Mensaje de bienvenida, embed y marcadores"
+        "messageDesc": "Mensaje de bienvenida, embed y marcadores de posición"
       },
       "welcomeEmbed": {
         "currentValues": "Valores actuales",
@@ -473,7 +578,7 @@
         "contentDesc": "Título, descripción y contenido del mensaje",
         "authorFooter": "Autor y pie",
         "authorFooterDesc": "Campos de autor y pie",
-        "mediaStyle": "Medios y estilo",
+        "mediaStyle": "Multimedia y estilo",
         "mediaStyleDesc": "Miniatura, imagen, color y marca de tiempo",
         "options": "Opciones del embed",
         "optionsDesc": "Activar o desactivar el embed",
@@ -504,16 +609,16 @@
         "excludedDaysDesc": "Días sin mensajes diarios"
       },
       "questionTypes": {
-        "wyr": "¿Qué prefieres?",
-        "wwyd": "¿Qué harías?",
-        "nhie": "Nunca he tenido",
+        "wyr": "Qué prefieres",
+        "wwyd": "Qué harías",
+        "nhie": "Yo nunca",
         "truth": "Verdad",
         "dare": "Reto",
         "topics": "Temas"
       },
       "roleActions": {
         "removeDailyRole": "Eliminar rol diario",
-        "removeCustomPerm": "Eliminar rol de permisos personalizados"
+        "removeCustomPerm": "Eliminar rol con permiso personalizado"
       },
       "placeholders": {
         "user": "Usuario",
@@ -531,57 +636,57 @@
         "premium": "Premium"
       },
       "styles": {
-        "prompt": "Selecciona cómo deben verse las preguntas y los juegos.",
+        "prompt": "Selecciona cómo quieres que se vean las preguntas y los juegos.",
         "embed": "Normal",
         "embedDesc": "Un embed con los botones debajo",
         "card": "Tarjeta",
         "cardDesc": "Todo en una tarjeta, con los botones dentro",
         "classic": "Clásico",
-        "classicDesc": "Mensaje incrustado con reacciones en lugar de botones"
+        "classicDesc": "Un embed con reacciones en lugar de botones"
       }
     }
   },
   "Debug": {
     "permissions": "No tienes los permisos necesarios para usar este comando.",
-    "channelNotSet": "El canal para el mensaje diario no está configurado o no puedo acceder a él.",
-    "tryToSent": "¡Intentaré enviar un mensaje de prueba ahora! Si no pasa nada, ¡verifique el servidor de soporte del bot!",
-    "testMessage": "Este es un mensaje de prueba para verificar si el webhook para mensajes diarios funciona.",
-    "enabled": "El modo debug fue **habilitado**. Tenga en cuenta que los desarrolladores de WouldYou ahora pueden acceder a los comandos **sin** tener los permisos necesarios.",
-    "disabled": "El modo debug fue **deshabilitado**. Tenga en cuenta que los desarrolladores de WouldYou ya no pueden acceder a los comandos **sin** tener los permisos necesarios.",
+    "channelNotSet": "El canal del mensaje diario no está configurado o no puedo acceder a él.",
+    "tryToSent": "¡Voy a intentar enviar un mensaje de prueba! Si no pasa nada, pregunta en el servidor de soporte.",
+    "testMessage": "Este es un mensaje de prueba para comprobar si funciona el webhook de los mensajes diarios.",
+    "enabled": "El modo de depuración está **activado**. ¡Ten en cuenta que los desarrolladores de Would You ahora pueden usar comandos **sin** tener los permisos necesarios!",
+    "disabled": "El modo de depuración está **desactivado**. ¡Ten en cuenta que los desarrolladores de Would You ya no pueden usar comandos **sin** tener los permisos necesarios!",
     "embed": {
-      "title": "Depurar",
-      "settings": "Configuraciones",
+      "title": "Depuración",
+      "settings": "Ajustes",
       "isChannel": "Este canal **{is}** el canal de mensajes diarios.",
       "is": "es",
       "isnot": "no es",
       "channel": "Este canal",
-      "can": "puede",
-      "cannot": "no puede",
-      "manageWebhook": "Yo **{can}** administrar webhooks en este canal.",
-      "embedLinks": "Yo **{can}** enviar embeds en este canal.",
-      "sendMessages": "Yo **{can}** enviar mensajes en este canal.",
+      "can": "puedo",
+      "cannot": "no puedo",
+      "manageWebhook": "En este canal **{can}** gestionar webhooks.",
+      "embedLinks": "En este canal **{can}** enviar embeds.",
+      "sendMessages": "En este canal **{can}** enviar mensajes.",
       "viewChannel": "Yo **{can}** ver este canal.",
-      "readMessageHistory": "Yo **{can}** leer el historial de mensajes de este canal.",
+      "readMessageHistory": "En este canal **{can}** leer el historial de mensajes.",
       "global": "Global",
-      "g_manageWebhooks": "Yo **{can}** administrar webhooks en este servidor.",
-      "g_embedLinks": "Yo **{can}** enviar embeds en este servidor.",
-      "g_sendMessages": "Yo **{can}** enviar mensajes en este servidor.",
-      "g_viewChannel": "Yo **{can}** ver canales en este servidor.",
-      "g_readMessageHistory": "Yo **{can}** leer el historial de mensajes en este servidor."
+      "g_manageWebhooks": "En este servidor **{can}** gestionar webhooks.",
+      "g_embedLinks": "En este servidor **{can}** enviar embeds.",
+      "g_sendMessages": "En este servidor **{can}** enviar mensajes.",
+      "g_viewChannel": "En este servidor **{can}** ver los canales.",
+      "g_readMessageHistory": "En este servidor **{can}** leer el historial de mensajes."
     }
   },
   "Voting": {
     "Yes": "Sí",
     "No": "No",
-    "Vote": "Votar: ",
+    "Vote": "Voto: ",
     "VotingResults": "Resultados de la votación",
-    "VotingResultsError": "No se ha podido obtener resultados.",
+    "VotingResultsError": "No se pudieron obtener los resultados.",
     "Results": {
       "title": "Resultados de la votación",
       "overview": "Resumen",
       "selectPlaceholder": "Elige qué ver",
-      "totalVotes": "Votos totales: {count}",
-      "noVotes": "Todavía no se ha emitido ningún voto.",
+      "totalVotes": "Total de votos: {count}",
+      "noVotes": "Todavía no hay votos.",
       "option1": "Opción 1",
       "option2": "Opción 2",
       "have": "Lo he hecho",
@@ -589,37 +694,37 @@
       "vote": "voto",
       "votes": "votos",
       "leading": "Va ganando: {option}",
-      "tie": "¡Hay un empate!",
+      "tie": "¡Es un empate!",
       "refresh": "Actualizar",
-      "first": "Primero",
+      "first": "Primera",
       "previous": "Anterior",
       "next": "Siguiente",
-      "last": "Último",
+      "last": "Última",
       "page": "Página {current} / {total}",
-      "noVoters": "Nadie ha votado por esta opción todavía.",
+      "noVoters": "Todavía nadie ha votado por esta opción.",
       "anonymous": "Anónimo",
       "youVoted": "Has votado por **{option}**."
     }
   },
   "HigherLower": {
-    "description": "¿Crees que **[{keyword}]({source})** tiene mayor o menor cantidad de búsquedas que **[{history}]({source2})**?",
+    "description": "¿Crees que **[{keyword}]({source})** tiene más o menos búsquedas que **[{history}]({source2})**?",
     "initial": {
       "title": "Iniciando",
-      "description": "Por favor espere un momento. Estoy creando una partida..."
+      "description": "Espera un momento. Estoy creando una partida..."
     },
     "game": {
       "title": "¡Has perdido!",
-      "description": "¡Has alcanzado una puntuación de **{score}**!"
+      "description": "¡Has conseguido una puntuación de **{score}**!"
     },
     "error": {
-      "user": "Este juego no te pertenece, pertenece a **{user}**. ¡Crea tu propio juego utilizando </higherlower:1153718305903890554>!"
+      "user": "Esta partida no es tuya, es de **{user}**. ¡Empieza la tuya con </higherlower:1153718305903890554>!"
     }
   },
   "Premium": {
-    "message": "*Puedes [suscribirte a Would You Premium](https://wouldyoubot.gg/premium) para desbloquear más funciones y apoyar al bot!*",
+    "message": "*¡Puedes [suscribirte a Would You Premium](https://wouldyoubot.gg/premium) para desbloquear más funciones y apoyar al bot!*",
     "tier": "Nivel: {type}",
-    "tier1": "Prémium",
-    "tier2": "Prémium + AI",
+    "tier1": "Premium",
+    "tier2": "Premium + IA",
     "tier3": "Socio"
   },
   "Error": {

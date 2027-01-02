@@ -1,5 +1,6 @@
 import type { ComponentHandler, ModalHandler } from "../types/handler.ts";
 import { customQuestionComponents } from "./custom-questions.ts";
+import { guidePages } from "./guide.ts";
 import { helpButtons } from "./help.ts";
 import { higherLowerComponents } from "./higher-lower.ts";
 import { leaderboardButton } from "./leaderboard.ts";
@@ -18,6 +19,7 @@ export const components: ReadonlyArray<ComponentHandler> = [
   ...higherLowerComponents,
   leaderboardButton,
   ...customQuestionComponents,
+  ...guidePages,
   ...helpButtons,
   privacyButton,
   ...settingsToggles,

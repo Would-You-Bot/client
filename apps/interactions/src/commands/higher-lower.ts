@@ -8,10 +8,10 @@ export const higherLowerCommand: Command = {
   data: commandData("higherlower", "Starts a game of 'Higher or Lower'", {
     everywhere: true,
     localizations: {
-      de: "Starte das Higher or Lower spiel",
-      "es-ES": "Iniciar el juego Higher or Lower",
-      fr: "Démarrer le jeu Higher or Lower",
-      it: "Avvia il gioco Higher or Lower",
+      de: "Startet eine Runde „Höher oder niedriger“",
+      "es-ES": "Empieza una partida de Mayor o menor",
+      fr: "Lance une partie de Plus ou moins",
+      it: "Avvia una partita a Più o meno",
     },
   }),
   access: "anyone",

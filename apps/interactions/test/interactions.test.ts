@@ -166,6 +166,32 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("inter
     }),
   );
 
+  it.effect("turns the pages of the guide with the buttons and the menu", () =>
+    Effect.gen(function* () {
+      const { handle } = yield* Interactions;
+      const server = { guildId: "200000000000000301" };
+      const titleOf = (value: unknown) => /## ([^\\"]+)/.exec(textOf(value))?.[1];
+      const first = yield* handle(command("guide", server));
+      assert.strictEqual(titleOf(first), "🚀 Getting started");
+      const pages = [first];
+      for (const page of ["games", "welcome", "daily", "tips"]) {
+        assert.include(customIds(pages.at(-1)), `guide_${page}`);
+        pages.push(yield* handle(press(`guide_${page}`, {}, server)));
+        assert.strictEqual(
+          textOf(yield* handle(press(`guideMenu_${page}`, {}, server))),
+          textOf(pages.at(-1)),
+        );
+      }
+      assert.lengthOf(new Set(pages.map(titleOf)), 5);
+      for (const page of pages) {
+        const ids = customIds(page);
+        assert.strictEqual(new Set(ids).size, ids.length);
+        assert.notMatch(textOf(page), /\{\w+\}| \| /);
+      }
+      assert.include(textOf(pages.at(-1)), "guide-example.png");
+    }),
+  );
+
   it.effect("counts usage and keeps vote privacy", () =>
     Effect.gen(function* () {
       const { handle } = yield* Interactions;

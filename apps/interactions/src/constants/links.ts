@@ -11,4 +11,4 @@ export const INVITE_URL =
 export const VOTE_URL = "https://top.gg/bot/981649513427111957/vote/";
 export const TOPGG_STATS_URL = "https://top.gg/api/bots/981649513427111957/stats";
 export const DEFAULT_AVATAR_URL = "https://cdn.discordapp.com/embed/avatars/5.png";
-export const GUIDE_IMAGE_URL = "https://i.imgur.com/nA0yA0V.png";
+export const GUIDE_IMAGE_URL = `${WEBSITE_URL}/guide-example.png`;

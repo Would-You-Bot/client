@@ -12,9 +12,9 @@ export const privacyCommand: Command = {
     everywhere: true,
     localizations: {
       de: "Ändert deine Datenschutzeinstellungen",
-      "es-ES": "Cambia tu configuración de privacidad",
-      fr: "Modifie vos paramètres de confidentialité",
-      it: "Modifica le impostazioni sulla privacy",
+      "es-ES": "Cambia tus ajustes de privacidad",
+      fr: "Modifie tes paramètres de confidentialité",
+      it: "Cambia le tue impostazioni della privacy",
     },
   }),
   run: Effect.fn("commands.privacy")(function* ({ t, user }) {

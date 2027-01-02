@@ -62,18 +62,18 @@
     "error": {
       "noPages": "Unable to proceed. There are zero pages to go to.",
       "issue": "Unable to fetch that message. Redo the button to view the pagination.",
-      "paginate": "You already are viewing custom messages:",
-      "maximum": "You've reached the maximum amount of custom messages. You can gain more by voting for the bot!",
-      "empty": "There currently is no custom Would You messages to view!",
+      "paginate": "You are already viewing custom messages:",
+      "maximum": "You've reached the maximum number of custom messages. You can gain more by voting for the bot!",
+      "empty": "There are no custom Would You messages to view!",
       "limit": "You have over 100 {type} in your custom messages. If you would like to add more, you will have to subscribe to a premium tier.",
       "addToLimit": "The first 100 questions for all categories have been automatically added.",
       "import": {
         "att1": "You need to provide a valid JSON file! [Example](https://i.imgur.com/4Afkycx.png)",
         "att2": "You need to provide a valid JSON file! [Example](https://i.imgur.com/4Afkycx.png)",
         "att3": "The JSON you provided didn't have any data in it! [Example](https://i.imgur.com/4Afkycx.png)",
-        "att4": "The JSON you provided didn't have any or missing custom messages! [Example](https://i.imgur.com/4Afkycx.png)",
+        "att4": "The JSON you provided is missing custom messages! [Example](https://i.imgur.com/4Afkycx.png)",
         "att5": "The JSON you provided didn't have any custom messages! [Example](https://i.imgur.com/4Afkycx.png)",
-        "att15": "There was an error that occured while running this command, please report it to the support server!",
+        "att15": "There was an error while running this command, please report it to the support server!",
         "att16": "The JSON you provided had too much data for the wouldyourather category, we only accept 30 custom messages. You can gain more by voting for the bot!",
         "att17": "The JSON you provided had too much data for the neverhaveiever category, we only accept 30 custom messages. You can gain more by voting for the bot!",
         "att18": "The JSON you provided had too much data for the wwyd category, we only accept 30 custom messages. You can gain more by voting for the bot!",
@@ -90,7 +90,7 @@
     },
     "success": {
       "import": "Successfully imported those custom messages!",
-      "export": "Successully exported your custom messages!",
+      "export": "Successfully exported your custom messages!",
       "embedAdd": {
         "title": "Successfully created that Would You message!",
         "descID": "ID",
@@ -99,8 +99,8 @@
         "descCont": "Content",
         "descAccept": "It seems you did not add \"{type}\" to the beginning of your text. Would you like me to add it automatically?",
         "descWYR": "Would You Rather",
-        "descNHIE": "Never have I ever",
-        "descWWYD": "What would you do",
+        "descNHIE": "Never Have I Ever",
+        "descWWYD": "What Would You Do",
         "footerDisable": "This button will be disabled in 30 seconds.",
         "success": "Successfully added \"{type}\" to the beginning of the text!"
       },
@@ -110,7 +110,7 @@
       "embedRemoveAll": {
         "title": "Are you sure you want to delete every Would You custom message?",
         "accept": "Successfully deleted all of the Would You custom messages!",
-        "decline": "You declined deleting all of Would You custom messages.",
+        "decline": "Your custom Would You messages were not deleted.",
         "none": "You currently don't have any Would You custom messages to delete!"
       },
       "paginator": {
@@ -169,7 +169,7 @@
   },
   "Help": {
     "embed": {
-      "description": "## What is Would You? \n\n **Would You** is a bot that allows you to play games with your friends on Discord while having fun and getting to know each other. \n## Main Game Modes \n The game modes of  <:roundyou:1009964111045607525> **Would You** include </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> and last but not least there is </truth:{truth}> or </dare:{dare}>! \n## Configure the bot \n You can use the **/settings** commands to modify button **cooldowns**, enable and disable the **question of the day** feature or the **welcomer**. \n## Privacy \n If you dont want to show up on leaderboards or votes. You can adjust your privacy settings using </privacy:{privacy}>. To find out what data we store visit our [**Privacy Policy**](https://wouldyoubot.gg/privacy)"
+      "description": "## What is Would You? \n\n **Would You** is a bot that allows you to play games with your friends on Discord while having fun and getting to know each other. \n## Main Game Modes \n The game modes of  <:roundyou:1009964111045607525> **Would You** include </wouldyourather:{wouldyourather}>, </neverhaveiever:{neverhaveiever}>, </whatwouldyoudo:{whatwouldyoudo}>, </higherlower:{higherlower}> and last but not least there is </truth:{truth}> or </dare:{dare}>! \n## Configure the bot \n You can use the **/settings** commands to modify button **cooldowns**, enable and disable the **question of the day** feature or the **welcomer**. \n## Privacy \n If you don't want to show up on leaderboards or votes, you can adjust your privacy settings using </privacy:{privacy}>. To find out what data we store visit our [**Privacy Policy**](https://wouldyoubot.gg/privacy)"
     },
     "button": {
       "discord": "Would You Support",
@@ -200,7 +200,7 @@
       "disabled": "Replaying in this server is currently disabled!"
     },
     "button": {
-      "nocustom": "There's currently no custom Would You messages to be displayed! Either make some or change the type using /type"
+      "nocustom": "There are currently no custom Would You messages to be displayed! Either make some or change the type using /type"
     }
   },
   "REPLAY": {
@@ -217,16 +217,121 @@
     }
   },
   "Guide": {
-    "embed": {
-      "title": "Would You | Guide",
-      "description": "Guide to use the full potential of Would You",
-      "name1": "How to correctly use Would You!",
-      "value1": "Create a dedicated channel for the bot or allow users to use the bot in the main chat. \n > Would You's purpose is to make chats more active so it would be very ironic to deny the usage of would you in main chats. \n > If you want to use the bot to its fullest potential, use the </settings:1099463656124723304> command and setup a welcome channel. The channel will be used to send a would you message once a user joins.",
-      "name2": "Why do I need that?",
-      "value2": "> The intention behind this is to help new users be part of the conversation by giving the members a topic to talk about right after joining! This not only makes the server more active, but it also makes new users feel more included right after joining the server and encourages them to stay for longer!",
-      "name3": "Any more tips?",
-      "value3": "> Yes! Make sure to talk about the topic you got instead of spamming the commands. This will help the members build a conversation and make the server more active in minutes! There is an image attached with a prime example on how to use the bot!",
-      "footer": "Would You"
+    "menu": "Guides",
+    "back": "Back",
+    "next": "Next",
+    "footer": "Page {page} of {count}",
+    "pages": {
+      "start": {
+        "title": "Getting started",
+        "menu": "Set up the bot and send your first question",
+        "description": "Would You gets people in your server talking. Here's how to start.",
+        "sections": {
+          "1": {
+            "label": "Pick a channel",
+            "hint": "Where the bot works best",
+            "text": "Make a channel just for Would You, or allow it in your main chat. It works best where people already are."
+          },
+          "2": {
+            "label": "Ask your first question",
+            "hint": "Send one and vote",
+            "text": "Use </wouldyourather:{wouldyourather}> and vote with the buttons below the question. **Results** shows who picked what, and **New Question** sends the next one."
+          },
+          "3": {
+            "label": "Change the settings",
+            "hint": "Language, permissions and more",
+            "text": "Open </settings utility:{settings}> to start. The menu in the top right corner takes you to every other settings page. Use </language:{language}> to change the bot's language."
+          }
+        }
+      },
+      "games": {
+        "title": "Games",
+        "menu": "Every game and how to add your own questions",
+        "description": "There's something for every kind of server.",
+        "sections": {
+          "1": {
+            "label": "Questions",
+            "hint": "Seven commands to choose from",
+            "text": "</wouldyourather:{wouldyourather}> Pick one of two options\n</neverhaveiever:{neverhaveiever}> Say if you've done it\n</whatwouldyoudo:{whatwouldyoudo}> Say what you'd do\n</truth:{truth}>, </dare:{dare}> or </random:{random}> Truth or dare\n</topic:{topic}> Start a conversation"
+          },
+          "2": {
+            "label": "Higher or Lower",
+            "hint": "Guess what people search for more",
+            "text": "Start with </higherlower:{higherlower}> and guess which of two things is searched more often. See the best scores with </leaderboard:{leaderboard}>."
+          },
+          "3": {
+            "label": "Your own questions",
+            "hint": "Add inside jokes and server topics",
+            "text": "Add questions with </custom add:{custom}>. You can choose in </settings question-types:{settings}> if the bot uses yours, ours or both."
+          }
+        }
+      },
+      "welcome": {
+        "title": "Welcome new members",
+        "menu": "Greet people with a question",
+        "description": "Give new members something to talk about right after they join.",
+        "sections": {
+          "1": {
+            "label": "Set it up",
+            "hint": "It takes a minute",
+            "text": "Open </settings welcome:{settings}>, choose a channel and turn welcome messages on. Everyone who joins gets a question there."
+          },
+          "2": {
+            "label": "Write your own message",
+            "hint": "Use names and your member count",
+            "text": "You can add your own text or a whole embed. </placeholders:{placeholders}> lists everything you can use in it, like the new member's name."
+          },
+          "3": {
+            "label": "Why it helps",
+            "hint": "New members join in faster",
+            "text": "Saying hello in a new server is hard. A question makes it easy to answer something, so new members feel included and stay longer."
+          }
+        }
+      },
+      "daily": {
+        "title": "Daily questions",
+        "menu": "Send a question every day by itself",
+        "description": "Keep your server active with a new question every day.",
+        "sections": {
+          "1": {
+            "label": "Set it up",
+            "hint": "Choose a channel and time",
+            "text": "Open </settings qotd:{settings}>, choose a channel, your time zone and a time, then turn daily messages on."
+          },
+          "2": {
+            "label": "Keep the chat tidy",
+            "hint": "Threads and pins",
+            "text": "Turn on threads to keep all answers to a question in one place. The bot can also pin the newest question for you."
+          },
+          "3": {
+            "label": "Who gets notified",
+            "hint": "Ping a role",
+            "text": "Choose a role that gets pinged. Let people pick it themselves, so only those who want to are notified."
+          }
+        }
+      },
+      "tips": {
+        "title": "Tips for a lively chat",
+        "menu": "Get more out of every question",
+        "description": "The best part comes after the vote.",
+        "sections": {
+          "1": {
+            "label": "Talk about the question",
+            "hint": "One good question is enough",
+            "text": "Don't send one command after another. Ask people why they picked their answer, like in the example below."
+          },
+          "2": {
+            "label": "Slow down spam",
+            "hint": "Set a cooldown",
+            "text": "Use </settings cooldowns:{settings}> to set how long people wait before they can press **New Question** again."
+          },
+          "3": {
+            "label": "Play anywhere",
+            "hint": "Direct messages and group chats",
+            "text": "You can also add Would You to your own account and play in direct messages and group chats."
+          }
+        }
+      }
     }
   },
   "inter": {
@@ -235,11 +340,11 @@
     "again": "Please use the command again."
   },
   "webhookManager": {
-    "noWebhook": "Due to a necessary change for performance, I need **Manage Webhooks** permissions to send this message! (If I have these permissions but this message still appears, make sure it\\'s possible for me to create a Webhook!"
+    "noWebhook": "Due to a necessary change for performance, I need **Manage Webhooks** permissions to send this message! (If I have these permissions but this message still appears, make sure it's possible for me to create a webhook!)"
   },
   "Settings": {
     "errorSame": "The provided timezone is the same timezone that is already set. Make sure to choose a different timezone.",
-    "errorInvalid": "Provided timezone was invalid, you can pick a valid timezone from this [Time Zone Picker](https://zones.arilyn.cc/)",
+    "errorInvalid": "The timezone was invalid. You can pick a valid timezone from this [Time Zone Picker](https://zones.arilyn.cc/)",
     "intervalSame": "The provided post time is the same post time that is already set. Make sure to choose a different post time.",
     "intervalInvalid": "The provided post time was invalid. Make sure your post time is in the 24h format and minutes are either 00 or an interval of 5!",
     "dailyChannel": "Select a channel where you want Daily Messages to be!",
@@ -543,11 +648,11 @@
   },
   "Debug": {
     "permissions": "You don't have the required permissions to use this command.",
-    "channelNotSet": "The channel for the daily message isn't set or I cant access to it.",
-    "tryToSent": "I will try to sent a test message now! If nothing happen check the support server of the bot!",
+    "channelNotSet": "The channel for the daily message isn't set or I can't access it.",
+    "tryToSent": "I will try to send a test message now! If nothing happens, ask in the support server.",
     "testMessage": "This is a test message to check if the webhook for daily messages works.",
-    "enabled": "Debug mode is now **enabled**. Keep in mind that the Devs of WouldYou can now access commands **without** having the needed permissions!",
-    "disabled": "Debug mode is now **disabled**. Keep in mind that the Devs of WouldYou can no longer access commands **without** having the needed permissions!",
+    "enabled": "Debug mode is now **enabled**. Keep in mind that the developers of Would You can now access commands **without** having the needed permissions!",
+    "disabled": "Debug mode is now **disabled**. Keep in mind that the developers of Would You can no longer access commands **without** having the needed permissions!",
     "embed": {
       "title": "Debug",
       "settings": "Settings",
@@ -612,7 +717,7 @@
       "description": "You reached a score of **{score}**!"
     },
     "error": {
-      "user": "This game does not belong to you it belongs to **{user}**. Create your own game using </higherlower:1153718305903890554>!"
+      "user": "This game does not belong to you, it belongs to **{user}**. Create your own game using </higherlower:1153718305903890554>!"
     }
   },
   "Premium": {

@@ -24,10 +24,10 @@ export const languageCommand: Command = {
   data: commandData("language", "Changes the language for your server", {
     everywhere: true,
     localizations: {
-      de: "Ändere die Sprache für den aktuellen Server",
-      "es-ES": "Cambiar el idioma del bot en el servidor",
-      fr: "Changer la langue du serveur actuel",
-      it: "Cambia la lingua per il server attuale",
+      de: "Ändert die Sprache für deinen Server",
+      "es-ES": "Cambia el idioma del bot en tu servidor",
+      fr: "Change la langue de ton serveur",
+      it: "Cambia la lingua del bot nel tuo server",
     },
     options: [
       choiceOption("type", "What you want to change the language for.", [
