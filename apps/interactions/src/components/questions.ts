@@ -1,12 +1,10 @@
 import { Effect } from "effect";
-import { type QuestionMessage, questionMessage } from "../cards/question.ts";
+import { type QuestionMessage, questionMessage } from "../cards/games/question-card.ts";
 import { QUESTION_GAMES, type QuestionGameId } from "../constants/questions.ts";
 import { Discord } from "../services/discord.ts";
 import type { AnyContext, ComponentHandler } from "../types/handler.ts";
 import { notice } from "../utils/components.ts";
-import { canSendMessages } from "../utils/interactions.ts";
-import { keepVotingButtons } from "../utils/old-messages.ts";
-import { replyNotice, update } from "../utils/replies.ts";
+import { replayHandler } from "./replay.ts";
 
 export const addReactions = Effect.fn("addReactions")(
   function* (channelId: string, messageId: string, reactions: QuestionMessage["reactions"]) {
@@ -34,29 +32,8 @@ const sendNext = Effect.fn("sendNextQuestion")(function* (context: AnyContext, g
   yield* addReactions(sent.channel_id, sent.id, message.reactions);
 });
 
-const replay = (game: QuestionGameId): ComponentHandler => ({
-  id: QUESTION_GAMES[game].replayId,
-  access: "anyone",
-  cooldown: true,
-  run: (context) => {
-    const { guild, interaction, t } = context;
-    if (!canSendMessages(interaction)) {
-      return Effect.succeed(
-        replyNotice("You don't have permission to use this button in this channel!", "danger"),
-      );
-    }
-    return Effect.succeed(
-      update(
-        keepVotingButtons(interaction.message),
-        guild !== null && !guild.replayEnabled
-          ? Effect.flatMap(Discord, ({ followUp }) =>
-              followUp(interaction, notice(t("Rather.replays.disabled"), "warning")),
-            )
-          : sendNext(context, game),
-      ),
-    );
-  },
-});
+const replay = (game: QuestionGameId) =>
+  replayHandler(QUESTION_GAMES[game].replayId, (context) => sendNext(context, game));
 
 export const questionButtons: ReadonlyArray<ComponentHandler> = [
   replay("wouldyourather"),

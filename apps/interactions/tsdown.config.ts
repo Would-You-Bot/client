@@ -6,7 +6,7 @@ export default defineConfig({
   platform: "node",
   target: "node24",
   sourcemap: true,
-  deps: { alwaysBundle: [/^@would-you\//] },
+  deps: { alwaysBundle: [/^(?!@napi-rs\/)/], neverBundle: [/^@napi-rs\//] },
   onSuccess: () => {
     cpSync("../../packages/content/data/fonts", "dist/data/fonts", { recursive: true });
     cpSync("../../packages/database/migrations", "dist/migrations", { recursive: true });

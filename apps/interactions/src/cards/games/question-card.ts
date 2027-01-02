@@ -1,17 +1,17 @@
 import { Votes } from "@would-you/database";
 import type { VoteType } from "@would-you/domain";
-import { ButtonStyle } from "discord-api-types/v10";
+import { type APIUser, ButtonStyle } from "discord-api-types/v10";
 import { Effect, Random } from "effect";
-import { EMOJIS } from "../constants/emojis.ts";
-import { CLASSIC_REACTIONS, QUESTION_GAMES, type QuestionGameId } from "../constants/questions.ts";
-import type { AnyContext } from "../types/handler.ts";
-import type { MessageBody } from "../types/message.ts";
-import { button, emojiButton, type Row, row } from "../utils/components.ts";
-import { gameMessage } from "../utils/game-message.ts";
-import { avatarUrl } from "../utils/images.ts";
-import { channelIdOf } from "../utils/interactions.ts";
-import { channelMode, drawQuestion } from "../utils/questions.ts";
-import { promoButton } from "./promo.ts";
+import { CLASSIC_REACTIONS, QUESTION_GAMES, type QuestionGameId } from "../../constants/questions.ts";
+import type { AnyContext } from "../../types/handler.ts";
+import type { MessageBody } from "../../types/message.ts";
+import { button, emojiButton, type Row, row } from "../../utils/components.ts";
+import { avatarUrl } from "../../utils/images.ts";
+import { channelIdOf } from "../../utils/interactions.ts";
+import { channelMode, type DrawnQuestion, drawQuestion } from "../../utils/questions.ts";
+import { replayButton, replaysDisabled } from "../../utils/replay-button.ts";
+import { promoButton } from "../promo.ts";
+import { GameCard } from "./game-card.ts";
 
 export interface QuestionMessage {
   readonly body: MessageBody;
@@ -36,7 +36,7 @@ const votingRow = (voteId: string, type: VoteType): Row => {
 const gameRows = Effect.fnUntraced(function* (context: AnyContext, game: QuestionGameId, question: string) {
   const { guild, interaction, premium } = context;
   const { replayId, style } = QUESTION_GAMES[game];
-  const disabled = guild !== null && !guild.replayEnabled;
+  const disabled = replaysDisabled(guild);
   const promo = yield* promoButton(premium);
 
   if (style === "truthOrDare") {
@@ -50,10 +50,7 @@ const gameRows = Effect.fnUntraced(function* (context: AnyContext, game: Questio
     ];
   }
 
-  const replayRow = row(
-    ...promo,
-    button(replayId, "New Question", ButtonStyle.Primary, { emoji: EMOJIS.replay, disabled }),
-  );
+  const replayRow = row(...promo, replayButton(guild, replayId, "New Question"));
   if (style === "replay") return [replayRow];
 
   const type: VoteType = game === "neverhaveiever" ? "neverhaveiever" : "wouldyourather";
@@ -67,6 +64,19 @@ const gameRows = Effect.fnUntraced(function* (context: AnyContext, game: Questio
   });
   return [votingRow(voteId, type), replayRow];
 });
+
+class QuestionCard extends GameCard {
+  constructor(user: APIUser, game: QuestionGameId, question: DrawnQuestion, rows: ReadonlyArray<Row>) {
+    super({
+      description: question.formatted,
+      footer: {
+        text: `Requested by ${user.username} | Type: ${QUESTION_GAMES[game].label} | ID: ${question.id}`,
+        icon: avatarUrl(user),
+      },
+      rows,
+    });
+  }
+}
 
 export const questionMessage = Effect.fn("questionMessage")(function* (
   context: AnyContext,
@@ -89,14 +99,7 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   }
 
   return {
-    body: gameMessage({
-      description: drawn.formatted,
-      footer: {
-        text: `Requested by ${user.username} | Type: ${QUESTION_GAMES[game].label} | ID: ${drawn.id}`,
-        icon: avatarUrl(user),
-      },
-      rows: yield* gameRows(context, game, drawn.question),
-    }),
+    body: new QuestionCard(user, game, drawn, yield* gameRows(context, game, drawn.question)).toMessage(),
     reactions: [],
   } satisfies QuestionMessage;
 });

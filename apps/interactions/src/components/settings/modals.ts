@@ -4,7 +4,6 @@ import { type GuildPatch, MAX_REPLAY_CHANNELS, QuestionMode } from "@would-you/d
 import { ComponentType } from "discord-api-types/v10";
 import { Effect, Schema } from "effect";
 import { cooldownModal } from "../../cards/settings/modals.ts";
-import { QUESTION_TYPE_CHOICES } from "../../constants/questions.ts";
 import { AvatarStorage } from "../../services/avatar-storage.ts";
 import type {
   ComponentContext,
@@ -17,8 +16,9 @@ import type {
 import { modalAttachment, modalList, modalText, modalValue } from "../../utils/interactions.ts";
 import { checkbox, checkboxGroup, textInput } from "../../utils/modal-fields.ts";
 import { modal, replyNotice } from "../../utils/replies.ts";
+import { questionTypeOptions, weekdayOptions } from "../../utils/select-options.ts";
 import { parseCooldown, resolveTimezone, saveAndShow, showPage } from "../../utils/settings.ts";
-import { parseQuestionTypes, WEEKDAYS } from "./prompts.ts";
+import { parseQuestionTypes } from "./prompts.ts";
 
 const MAX_WELCOME_LENGTH = 300;
 const MAX_WEBHOOK_NAME_LENGTH = 80;
@@ -143,28 +143,12 @@ export const settingsModalButtons: ReadonlyArray<ComponentHandler> = [
       {
         label: t("Settings.components.dailyModal.questionTypes"),
         description: t("Settings.components.dailyModal.questionTypesDesc"),
-        component: checkboxGroup(
-          "dailyQuestionType",
-          QUESTION_TYPE_CHOICES.map(({ name, value }) => ({
-            label: name,
-            value,
-            default: guild.dailyQuestionTypes.includes(value),
-          })),
-          true,
-        ),
+        component: checkboxGroup("dailyQuestionType", questionTypeOptions(guild), true),
       },
       {
         label: t("Settings.components.dailyModal.excludedDays"),
         description: t("Settings.components.dailyModal.excludedDaysDesc"),
-        component: checkboxGroup(
-          "excludedDays",
-          WEEKDAYS.map((day, index) => ({
-            label: t(`Settings.select.${day}`),
-            value: String(index),
-            default: guild.dailyExcludedDays.includes(index),
-          })),
-          false,
-        ),
+        component: checkboxGroup("excludedDays", weekdayOptions(t, guild), false),
       },
     ]),
   ),

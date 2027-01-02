@@ -6,5 +6,6 @@ export * from "./schemas/guild.ts";
 export * from "./schemas/primitives.ts";
 export * from "./schemas/records.ts";
 export * from "./schemas/welcome-embed.ts";
+export * from "./utils/canonical-timezone.ts";
 export * from "./utils/format-rather.ts";
 export * from "./utils/is-premium.ts";

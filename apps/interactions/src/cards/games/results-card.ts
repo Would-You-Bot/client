@@ -3,12 +3,14 @@ import { Votes } from "@would-you/database";
 import type { Vote, VoteCounts } from "@would-you/domain";
 import { ButtonStyle } from "discord-api-types/v10";
 import { Effect } from "effect";
-import { COLORS } from "../constants/colors.ts";
-import type { GameCard } from "../types/game-card.ts";
-import type { ResultView } from "../types/result-request.ts";
-import { button, row, stringSelect } from "../utils/components.ts";
-import { clampPage, isAtEdge, PAGE_ACTIONS, PAGE_EMOJIS } from "../utils/paging.ts";
-import { voteChartUrl } from "../utils/vote-chart.ts";
+import { COLORS } from "../../constants/colors.ts";
+import type { GameCardContent } from "../../types/game-card.ts";
+import type { ResultView } from "../../types/result-request.ts";
+import { button, row, stringSelect } from "../../utils/components.ts";
+import { pageButtons } from "../../utils/page-buttons.ts";
+import { clampPage } from "../../utils/paging.ts";
+import { voteChartUrl } from "../../utils/vote-chart.ts";
+import { GameCard } from "./game-card.ts";
 
 const PAGE_SIZE = 10;
 const MAX_QUESTION_LENGTH = 280;
@@ -30,7 +32,7 @@ export const votePercentages = ({ one, two }: VoteCounts): readonly [number, num
   return [first, 100 - first];
 };
 
-const overview = (t: Translator, vote: Vote, counts: VoteCounts): GameCard => {
+const overview = (t: Translator, vote: Vote, counts: VoteCounts): GameCardContent => {
   const labels = voteLabels(t, vote.type);
   const [percentOne, percentTwo] = votePercentages(counts);
   const total = counts.one + counts.two;
@@ -83,14 +85,12 @@ export const resultsCard = Effect.fn("resultsCard")(function* (
   const navigation =
     pageCount === 1
       ? []
-      : PAGE_ACTIONS.map((action) =>
-          button(
-            `result_nav_${action}_${voteId}_${view}_${index}`,
-            t(`Voting.Results.${action}`),
-            ButtonStyle.Secondary,
-            { emoji: PAGE_EMOJIS[action], disabled: isAtEdge(action, index, pageCount) },
-          ),
-        );
+      : pageButtons({
+          page: index,
+          pageCount,
+          customId: (action) => `result_nav_${action}_${voteId}_${view}_${index}`,
+          label: (action) => t(`Voting.Results.${action}`),
+        });
   const rows = [
     row(select),
     row(
@@ -107,13 +107,13 @@ export const resultsCard = Effect.fn("resultsCard")(function* (
   ];
 
   if (isOverview)
-    return { title: t("Voting.Results.title"), ...overview(t, vote, counts), rows } satisfies GameCard;
+    return new GameCard({ title: t("Voting.Results.title"), ...overview(t, vote, counts), rows });
 
   const voters = yield* votes.voters(voteId, view === "op_one" ? "one" : "two", {
     limit: PAGE_SIZE,
     offset: index * PAGE_SIZE,
   });
-  return {
+  return new GameCard({
     title: `${view === "op_one" ? labels[0] : labels[1]} (${voteCount})`,
     color: view === "op_one" ? COLORS.brand : COLORS.red,
     description:
@@ -127,5 +127,5 @@ export const resultsCard = Effect.fn("resultsCard")(function* (
             .join("\n"),
     footer: { text: t("Voting.Results.page", { current: index + 1, total: pageCount }) },
     rows,
-  } satisfies GameCard;
+  });
 });

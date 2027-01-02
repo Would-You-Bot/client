@@ -1,6 +1,7 @@
 import {
   COMMAND_COOLDOWN_TYPES,
   COOLDOWN_SCOPES,
+  canonicalTimezone,
   DEFAULT_DAILY_QUESTION_TYPES,
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -28,6 +29,7 @@ import {
   textOrNull,
 } from "../utils/values.ts";
 
+const DEFAULT_TIMEZONE = "America/Chicago";
 const DAILY_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const dailyTime = (value: unknown): string => {
@@ -75,7 +77,7 @@ const guildRow = (guildId: string, document: MongoDocument): Rows["guilds"] => (
   dailyChannelId: textOrNull(document.dailyChannel),
   dailyRoleId: textOrNull(document.dailyRole),
   dailyQuestionTypes: dailyTypes(document.dailyQuestionType),
-  dailyTimezone: textOrNull(document.dailyTimezone) ?? "America/Chicago",
+  dailyTimezone: canonicalTimezone(textOf(document.dailyTimezone)) ?? DEFAULT_TIMEZONE,
   dailyTime: dailyTime(document.dailyInterval),
   dailyThread: booleanOf(document.dailyThread),
   dailyAutoPin: booleanOf(document.autoPin),
@@ -120,6 +122,7 @@ const guildNotes = (document: MongoDocument): ReadonlyArray<Note> => {
     "language",
     LANGUAGES.some((language) => language === document.language),
   );
+  repaired("dailyTimezone", canonicalTimezone(textOf(document.dailyTimezone)) === document.dailyTimezone);
   repaired("dailyInterval", DAILY_TIME.test(String(document.dailyInterval)));
   repaired(
     "commandType",

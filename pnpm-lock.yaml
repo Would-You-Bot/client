@@ -305,6 +305,9 @@ importers:
       '@webhook-sdk/core':
         specifier: 'catalog:'
         version: 0.2.0(@effect/platform-node@4.2.3(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)
+      '@would-you/domain':
+        specifier: workspace:*
+        version: link:../domain
       discord-api-types:
         specifier: 'catalog:'
         version: 0.38.65
