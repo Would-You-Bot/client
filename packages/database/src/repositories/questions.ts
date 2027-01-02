@@ -1,5 +1,5 @@
 import type { Question, QuestionType } from "@would-you/domain";
-import { and, count, eq, notExists, sql } from "drizzle-orm";
+import { and, count, eq, notExists, notInArray, sql } from "drizzle-orm";
 import { unionAll } from "drizzle-orm/pg-core";
 import { Array, Context, Effect, Layer } from "effect";
 import { Database } from "../database.ts";
@@ -24,6 +24,7 @@ export class Questions extends Context.Service<
   {
     readonly pick: (input: PickQuestion) => Effect.Effect<PickedQuestion | null, DatabaseError>;
     readonly seed: (questions: ReadonlyArray<Question>) => Effect.Effect<void, DatabaseError>;
+    readonly removeAllExcept: (ids: ReadonlyArray<string>) => Effect.Effect<number, DatabaseError>;
     readonly count: Effect.Effect<number, DatabaseError>;
   }
 >()("@would-you/database/repositories/Questions") {
@@ -146,6 +147,15 @@ export class Questions extends Context.Service<
                 }),
             { discard: true },
           ).pipe(operation("Questions.seed")),
+        removeAllExcept: (ids) =>
+          db
+            .delete(questions)
+            .where(notInArray(questions.id, [...ids]))
+            .returning({ id: questions.id })
+            .pipe(
+              Effect.map((removed) => removed.length),
+              operation("Questions.removeAllExcept"),
+            ),
         count: db
           .select({ count: count() })
           .from(questions)

@@ -10,9 +10,10 @@ const SeedLive = Questions.layer.pipe(Layer.provideMerge(MigrationsLive), Layer.
 const program = Effect.gen(function* () {
   const questions = yield* Questions;
   const file = yield* Effect.promise(() => readFile(new URL("questions.json", DATA_DIRECTORY), "utf8"));
-  const seed = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Array(Question)))(file);
+  const seed = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.NonEmptyArray(Question)))(file);
   yield* questions.seed(seed);
-  yield* Effect.logInfo(`Seeded ${seed.length} questions`);
+  const removed = yield* questions.removeAllExcept(seed.map(({ id }) => id));
+  yield* Effect.logInfo(`Seeded ${seed.length} questions and removed ${removed} old ones`);
 });
 
 program.pipe(Effect.provide(SeedLive), NodeRuntime.runMain);

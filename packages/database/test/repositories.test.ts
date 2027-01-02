@@ -70,6 +70,16 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
       }),
     );
 
+    it.effect("removes questions that are no longer in the list", () =>
+      Effect.gen(function* () {
+        const questions = yield* Questions;
+        const before = yield* questions.count;
+        yield* questions.seed([question("keep", "topic"), question("old", "topic")]);
+        assert.strictEqual(yield* questions.removeAllExcept(["keep"]), before + 1);
+        assert.strictEqual(yield* questions.count, 1);
+      }),
+    );
+
     it.effect("draws questions by source and starts over when all were used", () =>
       Effect.gen(function* () {
         const guilds = yield* Guilds;
