@@ -3,8 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { ThemeProvider } from "next-themes";
 import type React from "react";
-import { AnalyticsScript } from "@/components/analytics-script";
-import { CookieProvider } from "@/components/cookies";
+import { ConsentManager } from "@/components/consent/ConsentManager";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { getIdToken } from "@/helpers/oauth";
@@ -32,9 +31,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <AnalyticsScript />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <CookieProvider>
+          <ConsentManager>
             <Link
               href="/premium"
               className="block border-b bg-muted px-5 py-2 text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -46,7 +44,7 @@ export default async function RootLayout({
               {children}
               <Footer />
             </div>
-          </CookieProvider>
+          </ConsentManager>
         </ThemeProvider>
       </body>
     </html>

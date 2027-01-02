@@ -69,6 +69,8 @@ It listens on `127.0.0.1:2123` and needs no secrets during the build. It reads t
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`          | Checkout, the billing portal and `<WEBSITE_URL>/api/webhook`               |
 | `PREMIUM_MONTHLY_PRICE_ID`, `PREMIUM_YEARLY_PRICE_ID` | The two prices, called `NEXT_PUBLIC_PREMIUM_*` before                      |
 
+Cookie choices are kept by a self-hosted [c15t](https://c15t.com) backend at `<WEBSITE_URL>/api/c15t`. The website creates its tables in the Postgres schema `c15t` when it starts, so the database user needs the right to create a schema. `packages/consent/src/constants/consent.ts` says which regions are asked first. The country comes from the Cloudflare header `cf-ipcountry`, and visitors without one are asked.
+
 The Stripe webhook needs the events `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`.
 
 ## Moving over from the old bot

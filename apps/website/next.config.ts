@@ -1,4 +1,5 @@
 import path from "node:path";
+import { withConsentManifest } from "c15t/next/build";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -9,7 +10,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
-  transpilePackages: ["@would-you/billing", "@would-you/database", "@would-you/domain"],
+  transpilePackages: ["@would-you/billing", "@would-you/consent", "@would-you/database", "@would-you/domain"],
   compiler: {
     removeConsole: process.env.NODE_ENV === "production" && {
       exclude: ["error"],
@@ -104,4 +105,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withConsentManifest(nextConfig);

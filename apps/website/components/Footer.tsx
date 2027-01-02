@@ -1,14 +1,14 @@
 "use client";
 
+import { useHeadlessConsentUI } from "c15t/next/headless";
 import { Settings } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/constants/navigation";
-import { useCookieContext } from "./cookies";
 import { Button } from "./ui/button";
 
 const Footer = () => {
-  const { showCookieDialog } = useCookieContext();
+  const { openDialog } = useHeadlessConsentUI();
 
   return (
     <footer className="mt-24 border-t sm:mt-32">
@@ -30,7 +30,7 @@ const Footer = () => {
               </Link>
               . All rights reserved.
             </p>
-            <Button variant="ghost" className="-ml-3.5" onClick={showCookieDialog}>
+            <Button variant="ghost" className="-ml-3.5" onClick={openDialog}>
               <Settings className="size-4" />
               Manage Cookies
             </Button>

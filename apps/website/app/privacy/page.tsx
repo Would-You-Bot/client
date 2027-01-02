@@ -195,17 +195,16 @@ export default function Privacy() {
         <p>
           To ensure that our app functions as intended, we use cookies. These cookies are necessary for the
           core functionality of the app and cannot be disabled. Additionally, we may use optional analytics
-          tools, including Rybbit and Databuddy Analytics, to help us understand visitor trends and improve
-          our services. Rybbit and Databuddy Analytics are privacy-focused platforms that provide aggregated
-          data without tracking or collecting any personally identifiable information, and they do not use
-          cookies or store any personal information. However you may opt out of Rybbit and Databuddy Analytics
-          tracking by disabling the checkbox in the cookie settings.{" "}
-          <Link href="https://www.rybbit.io/privacy" target={"_blank"}>
-            See the Rybbit Analytics Data Policy.
-          </Link>
+          tools, including Databuddy Analytics, to help us understand visitor trends and improve our services.
+          Databuddy Analytics is a privacy-focused platform that provides aggregated data without tracking or
+          collecting any personally identifiable information, and it does not use cookies or store any
+          personal information. However you may opt out of Databuddy Analytics tracking by disabling the
+          checkbox in the cookie settings.{" "}
           <Link href="https://www.databuddy.cc/privacy" target={"_blank"}>
             See the Databuddy Analytics Data Policy.
-          </Link>
+          </Link>{" "}
+          When you save your cookie settings, we store your choice together with a random ID, the time, your
+          browser and your language, so that we can prove and respect it.
         </p>
 
         <h3>Information We Collect and How We Collect It</h3>

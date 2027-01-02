@@ -1,0 +1,24 @@
+{
+  "name": "@would-you/consent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@c15t/backend": "3.4.0",
+    "@effect/sql-pg": "4.0.0",
+    "effect": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@would-you/tsconfig": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
