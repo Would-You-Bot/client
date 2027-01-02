@@ -1,3 +1,5 @@
+import { Cause } from "effect";
+
 const MAX_DEPTH = 10;
 const MAX_LENGTH = 500;
 
@@ -8,7 +10,9 @@ interface ErrorDetails {
 }
 
 const innerOf = (error: object): unknown =>
-  ("cause" in error && error.cause) || ("reason" in error && error.reason) || null;
+  Cause.isCause(error)
+    ? Cause.squash(error)
+    : ("cause" in error && error.cause) || ("reason" in error && error.reason) || null;
 
 export const rootCause = (error: unknown): ErrorDetails => {
   let current = error;
