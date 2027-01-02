@@ -1,21 +1,35 @@
-import type { Dithering } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
-import { DITHER_MARGIN } from "@/constants/dither";
+import type { DitherShader } from "@/components/DitherShader";
+import { DITHER_MARGIN, DITHER_PIXELS } from "@/constants/dither";
+import type { DeviceHints } from "@/types/network";
+import { affordsDecoration } from "@/utils/affords-decoration";
 import { supportsWebGl } from "@/utils/supports-webgl";
+import { whenIdle } from "@/utils/when-idle";
 
-interface DitherState {
-  readonly Shader: typeof Dithering;
+export interface DitherState {
+  readonly Shader: typeof DitherShader;
   readonly still: boolean;
+  readonly maxPixelCount: number;
 }
 
-const loadShader = (): Promise<DitherState | null> =>
-  import("@paper-design/shaders-react").then(
-    ({ Dithering }) =>
-      supportsWebGl()
-        ? { Shader: Dithering, still: matchMedia("(prefers-reduced-motion: reduce)").matches }
-        : null,
-    () => null,
-  );
+const loadShader = async (): Promise<DitherState | null> => {
+  if (!affordsDecoration(navigator as DeviceHints)) return null;
+  await whenIdle();
+  if (!supportsWebGl()) return null;
+  const { DitherShader } = await import("@/components/DitherShader");
+  return {
+    Shader: DitherShader,
+    still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    maxPixelCount: matchMedia("(pointer: coarse)").matches ? DITHER_PIXELS.touch : DITHER_PIXELS.desktop,
+  };
+};
+
+let shader: Promise<DitherState | null> | undefined;
+
+const sharedShader = () => {
+  shader ??= loadShader().catch(() => null);
+  return shader;
+};
 
 export const useDither = () => {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -31,7 +45,7 @@ export const useDither = () => {
         setVisible(entry.isIntersecting);
         if (!entry.isIntersecting || requested) return;
         requested = true;
-        loadShader().then(setDither);
+        sharedShader().then(setDither);
       },
       { rootMargin: DITHER_MARGIN },
     );

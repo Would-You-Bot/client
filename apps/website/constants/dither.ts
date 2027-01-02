@@ -23,7 +23,13 @@ export const DITHER_SHADER = {
   rotation: 180,
   speed: 0.5,
   fit: "cover",
-  maxPixelCount: 1_500_000,
+  minPixelRatio: 1,
 } as const;
+
+export const DITHER_PIXELS = { desktop: 1_500_000, touch: 500_000 } as const;
+
+export const MIN_DEVICE_MEMORY_GB = 4;
+
+export const IDLE_FALLBACK_MS = 200;
 
 export const DITHER_MARGIN = "150px";
