@@ -32,7 +32,7 @@
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.16.0",
     "motion": "^11.11.17",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "next-mdx-remote": "^4.4.1",
     "next-themes": "^0.3.0",
     "oslo": "^1.2.1",
@@ -40,7 +40,7 @@
     "react-dom": "19.3.0",
     "react-fast-marquee": "^1.6.5",
     "server-only": "^0.0.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^3.23.8"
