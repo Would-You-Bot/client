@@ -4,6 +4,7 @@ import { COLORS } from "../constants/colors.ts";
 import { TEXT_EMOJIS } from "../constants/emojis.ts";
 import { LOGO_URL } from "../constants/links.ts";
 import { serverIconUrl } from "../utils/images.ts";
+import { webhookName } from "../utils/webhook-name.ts";
 
 export type ServerChange = "joined" | "left";
 
@@ -13,12 +14,6 @@ const badgeOf = ({ features }: GuildSummary): string =>
     : features.includes("PARTNERED")
       ? TEXT_EMOJIS.partner
       : "";
-
-const webhookName = (name: string): string =>
-  name
-    .replace(/discord|everyone|clyde/gi, "")
-    .trim()
-    .slice(0, 80) || "Would You";
 
 export const privateServerLog = (
   change: ServerChange,

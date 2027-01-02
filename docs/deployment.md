@@ -13,6 +13,7 @@ The interactions service listens on `127.0.0.1:3000`. Put your HTTPS proxy in fr
 | `/interactions`                        | Discord                       |
 | `/daily/deliveries`, `/daily/messages` | QStash and the service itself |
 | `/api/status`                          | The website                   |
+| `/votes/topgg`, `/votes/dscbot`        | top.gg and dsc.bot            |
 
 Keep `/gateway/events` private. Requests to it must be signed, but nothing outside needs it.
 
@@ -26,11 +27,21 @@ Keep `/gateway/events` private. Requests to it must be signed, but nothing outsi
 | `PUBLIC_URL`, `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | Daily messages through QStash                                                                                              |
 | `SCHEDULER`, `JOBS_SECRET`                                                            | `external` stops the built-in minute timer. Call `POST /jobs/daily` with the secret as a bearer token every minute instead |
 | `LOG_PRIVATE`, `LOG_GUILDS`                                                           | Joined and left server logs                                                                                                |
+| `LOG_VOTES`, `TOPGG_WEBHOOK_SECRET`, `TOPGG_AUTH`, `DSCBOT_AUTH` | Vote messages, see [votes](#votes) |
 | `AUTH`                                                                                | The status endpoint for the website                                                                                        |
 | `STRIPE_SECRET_KEY`                                                                   | `/sync`                                                                                                                    |
 | `TOPGG_TOKEN`, `REDIS_URL`, `REDIS_TOKEN`                                             | Server counts on top.gg and the website                                                                                    |
 | `CLOUDFLARE_*`                                                                        | Uploaded webhook avatars                                                                                                   |
 | `SHARD_COUNT`, `SHARD_IDS`                                                            | Only to split the gateway, see [sharding](sharding.md)                                                                     |
+
+## Votes
+
+This replaces the `vote-logger` service. `LOG_VOTES` is the Discord webhook it posts to, called `WEBHOOK_URL` there.
+
+- New top.gg webhooks are signed. Create one on the Webhooks page of the bot with the URL `https://<your domain>/votes/topgg` and put its secret (`whs_...`) into `TOPGG_WEBHOOK_SECRET`.
+- Old top.gg webhooks still work with `TOPGG_AUTH`, and dsc.bot with `DSCBOT_AUTH`. Only use one kind of top.gg webhook at a time, because they have no shared vote id.
+
+Each vote is posted once. New webhooks are recognised by the vote id. Old ones have no id, so a second vote of the same person within an hour is ignored. The answer is sent before the message is posted, so top.gg does not run into its 5 second limit and try again.
 
 ## Moving over from the old bot
 
