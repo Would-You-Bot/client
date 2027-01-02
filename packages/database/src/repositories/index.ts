@@ -6,8 +6,10 @@ import { GatewayShards } from "./gateway-shards.ts";
 import { GuildQuestions } from "./guild-questions.ts";
 import { Guilds } from "./guilds.ts";
 import { HigherLowerGames } from "./higher-lower-games.ts";
+import { QuestionMessages } from "./question-messages.ts";
 import { Questions } from "./questions.ts";
 import { Users } from "./users.ts";
+import { VoterPrivacy } from "./voter-privacy.ts";
 import { Votes } from "./votes.ts";
 
 export const RepositoriesLive = Layer.mergeAll(
@@ -18,8 +20,10 @@ export const RepositoriesLive = Layer.mergeAll(
   GuildQuestions.layer,
   Guilds.layer,
   HigherLowerGames.layer,
+  QuestionMessages.layer,
   Questions.layer,
   Users.layer,
+  VoterPrivacy.layer,
   Votes.layer,
 );
 

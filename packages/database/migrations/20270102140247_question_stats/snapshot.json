@@ -1,0 +1,692 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e4e52e51-add7-4e13-aed9-1985eb43e60f",
+  "prevIds": ["80ad1803-8c9a-442f-b180-8268e9e7d65c"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "higher_lower_rounds"],
+      "writes": [
+        "s|tbl|public.higher_lower_rounds",
+        "n|tbl|public.higher_lower_rounds",
+        "e|tbl|public.higher_lower_rounds",
+        "n|rel|public.higher_lower_rounds",
+        "n|type|public.higher_lower_rounds",
+        "n|rel|public.higher_lower_rounds_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "question_messages"],
+      "writes": [
+        "s|tbl|public.question_messages",
+        "n|tbl|public.question_messages",
+        "e|tbl|public.question_messages",
+        "n|rel|public.question_messages",
+        "n|type|public.question_messages",
+        "n|rel|public.question_messages_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "votes", "votes_created_idx"],
+      "writes": [
+        "s|idx|public.votes_created_idx",
+        "n|idx|public.votes_created_idx",
+        "e|idx|public.votes_created_idx",
+        "n|rel|public.votes_created_idx"
+      ],
+      "reads": ["n|tbl|public.votes", "n|sch|public", "n|col|public.votes.created_at"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "higher_lower_rounds", "higher_lower_rounds_item_idx"],
+      "writes": [
+        "s|idx|public.higher_lower_rounds_item_idx",
+        "n|idx|public.higher_lower_rounds_item_idx",
+        "e|idx|public.higher_lower_rounds_item_idx",
+        "n|rel|public.higher_lower_rounds_item_idx"
+      ],
+      "reads": [
+        "n|tbl|public.higher_lower_rounds",
+        "n|sch|public",
+        "n|col|public.higher_lower_rounds.current_item_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "question_messages", "question_messages_question_idx"],
+      "writes": [
+        "s|idx|public.question_messages_question_idx",
+        "n|idx|public.question_messages_question_idx",
+        "e|idx|public.question_messages_question_idx",
+        "n|rel|public.question_messages_question_idx"
+      ],
+      "reads": [
+        "n|tbl|public.question_messages",
+        "n|sch|public",
+        "n|col|public.question_messages.question_id",
+        "n|col|public.question_messages.sent_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "question_messages", "question_messages_unchecked_idx"],
+      "writes": [
+        "s|idx|public.question_messages_unchecked_idx",
+        "n|idx|public.question_messages_unchecked_idx",
+        "e|idx|public.question_messages_unchecked_idx",
+        "n|rel|public.question_messages_unchecked_idx"
+      ],
+      "reads": ["n|tbl|public.question_messages", "n|sch|public", "n|col|public.question_messages.sent_at"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "higher_lower_rounds"],
+      "writes": [
+        "s|fk|public.higher_lower_rounds.higher_lower_rounds_game_id_higher_lower_games_id_fkey",
+        "n|fk|public.higher_lower_rounds.higher_lower_rounds_game_id_higher_lower_games_id_fkey",
+        "e|fk|public.higher_lower_rounds.higher_lower_rounds_game_id_higher_lower_games_id_fkey",
+        "n|con|public.higher_lower_rounds.higher_lower_rounds_game_id_higher_lower_games_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.higher_lower_rounds",
+        "n|sch|public",
+        "n|tbl|public.higher_lower_games",
+        "n|sch|public",
+        "n|col|public.higher_lower_rounds.game_id",
+        "n|col|public.higher_lower_games.id",
+        "e|uniqueness|public.higher_lower_games.id"
+      ]
+    },
+    {
+      "statementType": "create_view",
+      "statementTarget": ["view", "public", "higher_lower_stats"],
+      "writes": [
+        "s|view|public.higher_lower_stats",
+        "n|view|public.higher_lower_stats",
+        "e|view|public.higher_lower_stats",
+        "n|rel|public.higher_lower_stats",
+        "n|type|public.higher_lower_stats"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_view",
+      "statementTarget": ["view", "public", "question_stats"],
+      "writes": [
+        "s|view|public.question_stats",
+        "n|view|public.question_stats",
+        "e|view|public.question_stats",
+        "n|rel|public.question_stats",
+        "n|type|public.question_stats"
+      ],
+      "reads": ["n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "higher_lower_rounds",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "question_messages",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "game_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "round",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "previous_item_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "current_item_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "guess",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "correct",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "shown_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "custom",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "place",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "guild_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "channel_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "message_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "reactions_one",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "reactions_two",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "reactions_total",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "reactions_checked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "votes",
+        "name": "votes_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "higher_lower_rounds_item_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "current_item_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_question_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "question_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sent_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_unchecked_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "sent_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"message_id\" IS NOT NULL AND \"reactions_checked_at\" IS NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "higher_lower_rounds_game_id_higher_lower_games_id_fkey",
+        "nameExplicit": false,
+        "columns": ["game_id"],
+        "schemaTo": "public",
+        "tableTo": "higher_lower_games",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "higher_lower_rounds_pkey",
+        "columns": ["game_id", "round"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "higher_lower_rounds",
+        "name": "higher_lower_rounds_guess_check",
+        "value": "\"guess\" IN ('higher', 'lower')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_type_check",
+        "value": "\"type\" IN ('wouldyourather', 'neverhaveiever', 'truth', 'dare', 'wwyd', 'topic')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_language_check",
+        "value": "\"language\" IN ('en_EN', 'de_DE', 'es_ES', 'fr_FR', 'it_IT')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "question_messages",
+        "name": "question_messages_place_check",
+        "value": "\"place\" IN ('server', 'personal', 'dm', 'group', 'daily', 'welcome')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "higher_lower_stats",
+        "definition": "\n    SELECT current_item_id AS item_id,\n      count(*)::int AS shown,\n      count(guess)::int AS answered,\n      (count(*) FILTER (WHERE guess = 'higher'))::int AS guessed_higher,\n      (count(*) FILTER (WHERE guess = 'lower'))::int AS guessed_lower,\n      (count(*) FILTER (WHERE correct))::int AS correct,\n      avg(correct::int)::double precision AS correct_rate\n    FROM \"higher_lower_rounds\"\n    GROUP BY current_item_id",
+        "with": null,
+        "withNoData": null,
+        "using": null,
+        "tablespace": null,
+        "materialized": false,
+        "entityType": "views"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "question_stats",
+        "definition": "\n    WITH latest_votes AS (\n      SELECT DISTINCT ON (message.question_id, entry.user_id) message.question_id, entry.option\n      FROM \"vote_entries\" AS entry\n      JOIN \"question_messages\" AS message ON message.id = entry.vote_id AND NOT message.custom\n      ORDER BY message.question_id, entry.user_id, message.sent_at DESC\n    ), ballots AS (\n      SELECT question_id,\n        count(*) FILTER (WHERE option = 'one') AS one,\n        count(*) FILTER (WHERE option = 'two') AS two\n      FROM latest_votes\n      GROUP BY question_id\n    )\n    SELECT question.id AS question_id, question.type, question.question,\n      count(*)::int AS sent,\n      (count(*) FILTER (WHERE message.sent_at > now() - interval '30 days'))::int AS sent_last_30_days,\n      count(DISTINCT message.guild_id)::int AS servers,\n      coalesce(max(ballots.one), 0)::int AS votes_one,\n      coalesce(max(ballots.two), 0)::int AS votes_two,\n      sum(message.reactions_one)::int AS reactions_one,\n      sum(message.reactions_two)::int AS reactions_two,\n      sum(message.reactions_total)::int AS reactions_total\n    FROM \"questions\" AS question\n    JOIN \"question_messages\" AS message ON message.question_id = question.id AND NOT message.custom\n    LEFT JOIN ballots ON ballots.question_id = question.id\n    GROUP BY question.id",
+        "with": null,
+        "withNoData": null,
+        "using": null,
+        "tablespace": null,
+        "materialized": false,
+        "entityType": "views"
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const questionCommand = (
       message.body,
       Effect.gen(function* () {
         const sent = yield* (yield* Discord).originalReply(context.interaction);
-        yield* addReactions(sent.channel_id, sent.id, message.reactions);
+        yield* addReactions(message, sent);
       }),
     );
   }),

@@ -19,6 +19,15 @@ const readBody = async (request: IncomingMessage) => {
 export const DISCORD_PREMIUM_SERVER_ID = "210000000000000012";
 
 const answer = (method: string, path: string): unknown => {
+  if (method === "GET" && /\/channels\/\d+\/messages\/\d+$/.test(path))
+    return {
+      id: path.split("/").at(-1),
+      reactions: [
+        { count: 4, me: true, emoji: { id: null, name: "✅" } },
+        { count: 2, me: true, emoji: { id: null, name: "❌" } },
+        { count: 5, me: false, emoji: { id: null, name: "🔥" } },
+      ],
+    };
   if (path.endsWith("/emojis")) return { items: [] };
   if (path.endsWith("/commands")) return [];
   if (path.endsWith("/entitlements"))

@@ -598,7 +598,8 @@
       "page": "Seite {current} / {total}",
       "noVoters": "Niemand hat für diese Option gestimmt.",
       "anonymous": "Anonym",
-      "youVoted": "Du hast für **{option}** gestimmt."
+      "youVoted": "Du hast für **{option}** gestimmt.",
+      "samePick": "**{percent}%** aller Spieler haben das Gleiche gewählt wie du ({count} Stimmen insgesamt)."
     }
   },
   "HigherLower": {

@@ -1,4 +1,6 @@
-import { Votes } from "@would-you/database";
+import type { Translator } from "@would-you/content";
+import { QuestionMessages, Votes } from "@would-you/database";
+import { MIN_SHARED_VOTES, type VoteOption } from "@would-you/domain";
 import { MessageFlags } from "discord-api-types/v10";
 import { Effect } from "effect";
 import { formatOf } from "../cards/games/game-card.ts";
@@ -26,6 +28,19 @@ const results: ComponentHandler = {
   }),
 };
 
+const samePickLine = Effect.fn("voting.samePick")(
+  function* (t: Translator, voteId: string, option: VoteOption) {
+    const counts = yield* (yield* QuestionMessages).sharedVotes(voteId);
+    const count = counts.one + counts.two;
+    if (count < MIN_SHARED_VOTES) return [];
+    const [one, two] = votePercentages(counts);
+    return [t("Voting.Results.samePick", { percent: option === "one" ? one : two, count })];
+  },
+  Effect.catch((error) =>
+    Effect.logWarning("The votes of all servers could not be read", error).pipe(Effect.as<string[]>([])),
+  ),
+);
+
 const voting: ComponentHandler = {
   id: "voting_",
   prefix: true,
@@ -36,7 +51,8 @@ const voting: ComponentHandler = {
     const vote = yield* votes.find(voteId);
     if (vote === null) return replyNotice(t("Voting.VotingResultsError"), "danger");
 
-    const counts = yield* votes.cast(voteId, user.id, choice === "0" ? "one" : "two");
+    const option = choice === "0" ? "one" : "two";
+    const counts = yield* votes.cast(voteId, user.id, option);
     const [first, second] = voteLabels(t, vote.type);
     const [percentOne, percentTwo] = votePercentages(counts);
     const confirmation: MessageBody = {
@@ -44,6 +60,7 @@ const voting: ComponentHandler = {
         t("Voting.Results.youVoted", { option: choice === "0" ? first : second }),
         `**${first}:** ${counts.one} (${percentOne}%)`,
         `**${second}:** ${counts.two} (${percentTwo}%)`,
+        ...(yield* samePickLine(t, voteId, option)),
       ].join("\n"),
       flags: MessageFlags.Ephemeral,
     };

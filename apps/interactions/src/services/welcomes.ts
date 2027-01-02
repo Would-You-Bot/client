@@ -1,5 +1,5 @@
 import { translate } from "@would-you/content";
-import { Questions } from "@would-you/database";
+import { QuestionMessages, Questions } from "@would-you/database";
 import type { Guild } from "@would-you/domain";
 import type { GuildSummary } from "@would-you/events";
 import type { APIUser } from "discord-api-types/v10";
@@ -7,6 +7,7 @@ import { Context, Effect, Layer, Random } from "effect";
 import type { DiscordError } from "../errors/discord-error.ts";
 import { fillPlaceholders, placeholderValues } from "../utils/placeholders.ts";
 import { drawQuestion } from "../utils/questions.ts";
+import { recordQuestion } from "../utils/record-question.ts";
 import { buildWelcomeEmbed } from "../utils/welcome-embed.ts";
 import { Discord } from "./discord.ts";
 
@@ -29,6 +30,7 @@ export class Welcomes extends Context.Service<
     Effect.gen(function* () {
       const { call } = yield* Discord;
       const questions = yield* Questions;
+      const questionMessages = yield* QuestionMessages;
 
       const server = (guildId: string) =>
         call("guild", (api) => api.guilds.get(guildId, { with_counts: true })).pipe(
@@ -75,6 +77,13 @@ export class Welcomes extends Context.Service<
               allowed_mentions: { parse: [], users: [user.id], roles: mentionedRoles(message) },
             }),
           );
+          const shown = embed === null ? message : JSON.stringify(guild.welcomeEmbed);
+          if (drawn === null || !shown.includes("{{question}}")) return;
+          yield* recordQuestion(drawn, {
+            id: crypto.randomUUID(),
+            place: "welcome",
+            guildId: guild.guildId,
+          }).pipe(Effect.provideService(QuestionMessages, questionMessages));
         },
         Effect.catch((error) => Effect.logWarning("A welcome message could not be sent", error)),
         (effect, { guildId }) => Effect.annotateLogs(effect, { guildId }),

@@ -1,5 +1,5 @@
 import { VOTE_OPTIONS, VOTE_TYPES } from "@would-you/domain";
-import { bigint, boolean, check, integer, primaryKey, snakeCase, text } from "drizzle-orm/pg-core";
+import { bigint, boolean, check, index, integer, primaryKey, snakeCase, text } from "drizzle-orm/pg-core";
 import { isOneOf } from "./checks.ts";
 import { instant } from "./columns.ts";
 
@@ -13,7 +13,10 @@ export const votes = snakeCase.table(
     question: text(),
     createdAt: instant().notNull().defaultNow(),
   },
-  (table) => [check("votes_type_check", isOneOf(table.type, VOTE_TYPES))],
+  (table) => [
+    index("votes_created_idx").on(table.createdAt),
+    check("votes_type_check", isOneOf(table.type, VOTE_TYPES)),
+  ],
 );
 
 export const voteEntries = snakeCase.table(

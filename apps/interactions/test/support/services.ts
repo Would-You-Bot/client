@@ -15,6 +15,7 @@ import { GatewayEvents } from "../../src/services/gateway-events.ts";
 import { HigherLowerImages } from "../../src/services/higher-lower-images.ts";
 import { Interactions } from "../../src/services/interactions.ts";
 import { LogWebhooks } from "../../src/services/log-webhooks.ts";
+import { QuestionReactions } from "../../src/services/question-reactions.ts";
 import { ServerLogs } from "../../src/services/server-logs.ts";
 import { VoteLogs } from "../../src/services/vote-logs.ts";
 import { Welcomes } from "../../src/services/welcomes.ts";
@@ -88,6 +89,7 @@ const FakeStripeLive = Layer.succeed(
 const IntegrationsLive = Layer.mergeAll(
   AvatarStorage.layer,
   HigherLowerImages.layer,
+  QuestionReactions.layer,
   ServerLogs.layer,
   Subscriptions.layer.pipe(Layer.provide(FakeStripeLive)),
   VoteLogs.layer,

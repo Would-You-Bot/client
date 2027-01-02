@@ -598,7 +598,8 @@
       "page": "Pagina {current} / {total}",
       "noVoters": "Nessuno ha ancora votato per questa opzione.",
       "anonymous": "Anonimo",
-      "youVoted": "Hai votato per **{option}**."
+      "youVoted": "Hai votato per **{option}**.",
+      "samePick": "Il **{percent}%** di tutti i giocatori ha scelto come te ({count} voti in totale)."
     }
   },
   "HigherLower": {

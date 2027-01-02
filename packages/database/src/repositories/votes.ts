@@ -1,4 +1,10 @@
-import type { Vote, VoteCounts, VoteOption, Voter } from "@would-you/domain";
+import {
+  ANONYMOUS_USER_PREFIX,
+  type Vote,
+  type VoteCounts,
+  type VoteOption,
+  type Voter,
+} from "@would-you/domain";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { Database } from "../database.ts";
@@ -64,7 +70,7 @@ export class Votes extends Context.Service<
           db
             .select({
               userId: voteEntries.userId,
-              votePrivacy: sql<boolean>`coalesce(${users.votePrivacy}, false)`,
+              votePrivacy: sql<boolean>`coalesce(${users.votePrivacy}, starts_with(${voteEntries.userId}, ${ANONYMOUS_USER_PREFIX}))`,
             })
             .from(voteEntries)
             .leftJoin(users, eq(users.userId, voteEntries.userId))

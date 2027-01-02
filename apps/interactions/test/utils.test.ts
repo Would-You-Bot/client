@@ -101,7 +101,15 @@ describe("result buttons", () => {
 });
 
 describe("daily card", () => {
-  const question = { id: "1", type: "dare", question: "Sing", split: null, formatted: "**Sing**" } as const;
+  const question = {
+    id: "1",
+    type: "dare",
+    custom: false,
+    language: "en_EN",
+    question: "Sing",
+    split: null,
+    formatted: "**Sing**",
+  } as const;
   const daily = new DailyCard(question, "mixed", "900000000000000001");
 
   it("pings the role from the content of an embed message", () => {

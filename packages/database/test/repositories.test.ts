@@ -1,18 +1,28 @@
 import { assert, layer } from "@effect/vitest";
 import { EMPTY_WELCOME_EMBED, type Question } from "@would-you/domain";
+import { eq, sql } from "drizzle-orm";
 import { Effect, Layer } from "effect";
 import {
   Cooldowns,
   DailyRuns,
+  Database,
   GatewayShards,
   GuildQuestions,
   Guilds,
   HigherLowerGames,
+  QuestionMessages,
   Questions,
   RepositoriesLive,
   Users,
+  VoterPrivacy,
   Votes,
 } from "../src/index.ts";
+import {
+  higherLowerRounds,
+  higherLowerStats,
+  questionStats,
+  votes as votesTable,
+} from "../src/schema/index.ts";
 import { TestDatabase } from "../src/testing/index.ts";
 
 const question = (id: string, type: Question["type"] = "truth"): Question => ({
@@ -119,6 +129,84 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
       }),
     );
 
+    it.effect("counts a question across servers and languages and each person once", () =>
+      Effect.gen(function* () {
+        const db = yield* Database;
+        const messages = yield* QuestionMessages;
+        const votes = yield* Votes;
+        yield* (yield* Questions).seed([question("stats", "wouldyourather")]);
+        const send = (id: string, guildId: string | null, language: "en_EN" | "de_DE") =>
+          Effect.all([
+            votes.create({ id, guildId, channelId: "1", type: "wouldyourather", question: "?" }),
+            messages.record({
+              id,
+              questionId: "stats",
+              custom: false,
+              type: "wouldyourather",
+              language,
+              place: guildId === null ? "dm" : "server",
+              guildId,
+            }),
+          ]);
+        yield* send("m1", "g1", "en_EN");
+        yield* send("m2", "g2", "de_DE");
+        yield* send("m3", null, "de_DE");
+        yield* votes.cast("m1", "same", "one");
+        yield* votes.cast("m2", "same", "one");
+        yield* votes.cast("m3", "same", "two");
+        yield* votes.cast("m2", "other", "one");
+        assert.deepStrictEqual(yield* messages.sharedVotes("m1"), { one: 1, two: 1 });
+        assert.deepStrictEqual(yield* messages.sharedVotes("missing"), { one: 0, two: 0 });
+
+        yield* messages.locate("m1", { channelId: "c", messageId: "d" });
+        const later = new Date(Date.now() + 60_000);
+        assert.deepStrictEqual(yield* messages.unchecked(later, 5), [
+          { id: "m1", channelId: "c", messageId: "d" },
+        ]);
+        yield* messages.saveReactions("m1", { one: 2, two: 1, total: 4 });
+        assert.deepStrictEqual(yield* messages.unchecked(later, 5), []);
+
+        const [stats] = yield* db.select().from(questionStats).where(eq(questionStats.questionId, "stats"));
+        assert.deepInclude(stats, {
+          sent: 3,
+          sentLast30Days: 3,
+          servers: 2,
+          votesOne: 1,
+          votesTwo: 1,
+          reactionsOne: 2,
+          reactionsTotal: 4,
+        });
+      }),
+    );
+
+    it.effect("makes old voters anonymous and keeps the results", () =>
+      Effect.gen(function* () {
+        const db = yield* Database;
+        const votes = yield* Votes;
+        for (const id of ["old", "new"]) {
+          yield* votes.create({ id, guildId: null, channelId: "1", type: "wouldyourather", question: "?" });
+          yield* votes.cast(id, "voter", "one");
+          yield* votes.cast(id, "second", "two");
+        }
+        yield* db
+          .update(votesTable)
+          .set({ createdAt: sql`now() - interval '2 years'` })
+          .where(eq(votesTable.id, "old"));
+        const { forgetBefore } = yield* VoterPrivacy;
+        const yearAgo = new Date(Date.now() - 365 * 86_400_000);
+        assert.strictEqual(yield* forgetBefore(yearAgo), 2);
+        assert.strictEqual(yield* forgetBefore(yearAgo), 0);
+        assert.deepStrictEqual(yield* votes.counts("old"), { one: 1, two: 1 });
+        const page = { limit: 10, offset: 0 };
+        const [old] = yield* votes.voters("old", "one", page);
+        assert.match(old?.userId ?? "", /^anonymous:/);
+        assert.isTrue(old?.votePrivacy);
+        assert.deepStrictEqual(yield* votes.voters("new", "one", page), [
+          { userId: "voter", votePrivacy: false },
+        ]);
+      }),
+    );
+
     it.effect("counts usage and ranks scores", () =>
       Effect.gen(function* () {
         const guilds = yield* Guilds;
@@ -155,11 +243,33 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
           previousItemIds: ["a"],
           finished: false,
         });
-        assert.isTrue(yield* games.advance("g", 0, "c"));
-        assert.isFalse(yield* games.advance("g", 0, "d"));
+        assert.isTrue(yield* games.advance("g", 0, "c", { guess: "higher", correct: true }));
+        assert.isFalse(yield* games.advance("g", 0, "d", { guess: "lower", correct: false }));
         const game = yield* games.find("g");
         assert.deepStrictEqual(game?.previousItemIds, ["a", "b"]);
         assert.strictEqual(game?.score, 1);
+
+        assert.isTrue(yield* games.finish("g", 1, { guess: "lower", correct: false }));
+        const db = yield* Database;
+        const rounds = yield* db
+          .select()
+          .from(higherLowerRounds)
+          .where(eq(higherLowerRounds.gameId, "g"))
+          .orderBy(higherLowerRounds.round);
+        assert.deepStrictEqual(
+          rounds.map(({ correct, currentItemId, guess, previousItemId }) => [
+            previousItemId,
+            currentItemId,
+            guess,
+            correct,
+          ]),
+          [
+            ["a", "b", "higher", true],
+            ["b", "c", "lower", false],
+          ],
+        );
+        const [stats] = yield* db.select().from(higherLowerStats).where(eq(higherLowerStats.itemId, "c"));
+        assert.deepInclude(stats, { shown: 1, answered: 1, guessedLower: 1, correct: 0, correctRate: 0 });
       }),
     );
 

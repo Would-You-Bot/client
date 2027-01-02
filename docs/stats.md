@@ -1,0 +1,20 @@
+# Statistics
+
+Everything is in Postgres. Two views answer the usual questions:
+
+| View                 | One row per          | Columns                                                                        |
+| -------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| `question_stats`     | Question             | Times sent, servers, votes and reactions per option, all languages together    |
+| `higher_lower_stats` | Higher or Lower item | Times shown, answers, how many guessed higher or lower, share of right answers |
+
+```sql
+SELECT question, sent, votes_one, votes_two FROM question_stats ORDER BY sent DESC LIMIT 20;
+SELECT * FROM higher_lower_stats WHERE answered >= 20 ORDER BY correct_rate LIMIT 20;
+```
+
+- `question_messages` has one row per sent question, with its language and place: `server`, `personal` (the bot is only installed by the user), `dm`, `group`, `daily` or `welcome`. Discord does not tell bots who saw a message, so "sent" is the closest number to views.
+- A person counts once per question, with their latest vote, no matter how often they got the question.
+- Questions of a server itself (`custom`) are not part of `question_stats`.
+- Reactions of classic questions and daily messages are read once, a day after sending, without the bot's own.
+- Item ids are the ids in `packages/content/data/higher-lower.json`.
+- Every night the user ids of votes and finished Higher or Lower games older than 12 months are replaced with random values. The numbers stay.

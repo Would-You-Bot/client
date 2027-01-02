@@ -1,9 +1,9 @@
-import type { HigherLowerGame } from "@would-you/domain";
+import type { HigherLowerAnswer, HigherLowerGame } from "@would-you/domain";
 import { and, eq, sql } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { Database } from "../database.ts";
 import type { DatabaseError } from "../errors/database-error.ts";
-import { higherLowerGames } from "../schema/index.ts";
+import { higherLowerGames, higherLowerRounds } from "../schema/index.ts";
 import { firstOrNull, operation } from "../utils/query.ts";
 
 const openRound = (id: string, fromScore: number) =>
@@ -12,8 +12,6 @@ const openRound = (id: string, fromScore: number) =>
     eq(higherLowerGames.score, fromScore),
     eq(higherLowerGames.finished, false),
   );
-
-const changed = (rows: ReadonlyArray<unknown>) => rows.length > 0;
 
 export class HigherLowerGames extends Context.Service<
   HigherLowerGames,
@@ -24,8 +22,13 @@ export class HigherLowerGames extends Context.Service<
       id: string,
       fromScore: number,
       nextItemId: string,
+      answer: HigherLowerAnswer,
     ) => Effect.Effect<boolean, DatabaseError>;
-    readonly finish: (id: string, fromScore: number) => Effect.Effect<boolean, DatabaseError>;
+    readonly finish: (
+      id: string,
+      fromScore: number,
+      answer: HigherLowerAnswer,
+    ) => Effect.Effect<boolean, DatabaseError>;
   }
 >()("@would-you/database/repositories/HigherLowerGames") {
   static readonly layer = Layer.effect(
@@ -33,12 +36,24 @@ export class HigherLowerGames extends Context.Service<
     Effect.gen(function* () {
       const db = yield* Database;
 
+      const showRound = (gameId: string, round: number, previousItemId: string, currentItemId: string) =>
+        db
+          .insert(higherLowerRounds)
+          .values({ gameId, round, previousItemId, currentItemId })
+          .onConflictDoNothing();
+
+      const answerRound = (gameId: string, round: number, answer: HigherLowerAnswer) =>
+        db
+          .update(higherLowerRounds)
+          .set(answer)
+          .where(and(eq(higherLowerRounds.gameId, gameId), eq(higherLowerRounds.round, round)));
+
       return HigherLowerGames.of({
-        create: ({ previousItemIds, ...game }) =>
-          db
-            .insert(higherLowerGames)
-            .values({ ...game, previousItemIds: [...previousItemIds] })
-            .pipe(Effect.asVoid, operation("HigherLowerGames.create")),
+        create: Effect.fnUntraced(function* ({ previousItemIds, ...game }) {
+          yield* db.insert(higherLowerGames).values({ ...game, previousItemIds: [...previousItemIds] });
+          const previous = previousItemIds.at(-1);
+          if (previous !== undefined) yield* showRound(game.id, game.score, previous, game.currentItemId);
+        }, operation("HigherLowerGames.create")),
         find: (id) =>
           db
             .select({
@@ -53,8 +68,8 @@ export class HigherLowerGames extends Context.Service<
             .from(higherLowerGames)
             .where(eq(higherLowerGames.id, id))
             .pipe(Effect.map(firstOrNull), operation("HigherLowerGames.find")),
-        advance: (id, fromScore, nextItemId) =>
-          db
+        advance: Effect.fnUntraced(function* (id, fromScore, nextItemId, answer) {
+          const [game] = yield* db
             .update(higherLowerGames)
             .set({
               score: sql`${higherLowerGames.score} + 1`,
@@ -62,15 +77,22 @@ export class HigherLowerGames extends Context.Service<
               currentItemId: nextItemId,
             })
             .where(openRound(id, fromScore))
-            .returning({ id: higherLowerGames.id })
-            .pipe(Effect.map(changed), operation("HigherLowerGames.advance")),
-        finish: (id, fromScore) =>
-          db
+            .returning({ previousItemIds: higherLowerGames.previousItemIds });
+          if (game === undefined) return false;
+          yield* answerRound(id, fromScore, answer);
+          yield* showRound(id, fromScore + 1, game.previousItemIds.at(-1) ?? nextItemId, nextItemId);
+          return true;
+        }, operation("HigherLowerGames.advance")),
+        finish: Effect.fnUntraced(function* (id, fromScore, answer) {
+          const finished = yield* db
             .update(higherLowerGames)
             .set({ finished: true })
             .where(openRound(id, fromScore))
-            .returning({ id: higherLowerGames.id })
-            .pipe(Effect.map(changed), operation("HigherLowerGames.finish")),
+            .returning({ id: higherLowerGames.id });
+          if (finished.length === 0) return false;
+          yield* answerRound(id, fromScore, answer);
+          return true;
+        }, operation("HigherLowerGames.finish")),
       });
     }),
   );

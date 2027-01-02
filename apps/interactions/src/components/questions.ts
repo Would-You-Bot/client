@@ -1,3 +1,5 @@
+import { QuestionMessages } from "@would-you/database";
+import type { APIMessage } from "discord-api-types/v10";
 import { Effect } from "effect";
 import { type QuestionMessage, questionMessage } from "../cards/games/question-card.ts";
 import { QUESTION_GAMES, type QuestionGameId } from "../constants/questions.ts";
@@ -7,14 +9,16 @@ import { notice } from "../utils/components.ts";
 import { replayHandler } from "./replay.ts";
 
 export const addReactions = Effect.fn("addReactions")(
-  function* (channelId: string, messageId: string, reactions: QuestionMessage["reactions"]) {
+  function* ({ id, reactions }: QuestionMessage, sent: Pick<APIMessage, "id" | "channel_id">) {
+    if (reactions.length === 0) return;
     const { call } = yield* Discord;
     yield* Effect.forEach(
       reactions,
       (reaction) =>
-        call("addReaction", (api) => api.channels.addMessageReaction(channelId, messageId, reaction)),
+        call("addReaction", (api) => api.channels.addMessageReaction(sent.channel_id, sent.id, reaction)),
       { discard: true },
     );
+    yield* (yield* QuestionMessages).locate(id, { channelId: sent.channel_id, messageId: sent.id });
   },
   Effect.catch((error) => Effect.logWarning("The vote reactions could not be added", error)),
 );
@@ -27,7 +31,7 @@ const sendNext = Effect.fn("sendNextQuestion")(function* (context: AnyContext, g
     return;
   }
   const sent = yield* followUp(context.interaction, message.body);
-  yield* addReactions(sent.channel_id, sent.id, message.reactions);
+  yield* addReactions(message, sent);
 });
 
 const replay = (game: QuestionGameId) =>

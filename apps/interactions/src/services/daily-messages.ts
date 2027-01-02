@@ -1,6 +1,6 @@
 import { TenantId, Webhooks } from "@webhook-sdk/core";
 import type { DatabaseError } from "@would-you/database";
-import { ChannelWebhooks, DailyRuns, Guilds, Questions } from "@would-you/database";
+import { ChannelWebhooks, DailyRuns, Guilds, QuestionMessages, Questions } from "@would-you/database";
 import { type Guild, isPremium } from "@would-you/domain";
 import { DailyMessageDue } from "@would-you/events";
 import type { RESTPostAPIWebhookWithTokenJSONBody } from "discord-api-types/v10";
@@ -19,6 +19,7 @@ import { LOGO_URL } from "../constants/links.ts";
 import type { DiscordError } from "../errors/discord-error.ts";
 import { cardFormat } from "../utils/card-format.ts";
 import { drawQuestion } from "../utils/questions.ts";
+import { recordQuestion } from "../utils/record-question.ts";
 import { Discord } from "./discord.ts";
 
 type DailyMessage = typeof DailyMessageDue.data.Type;
@@ -40,6 +41,7 @@ export class DailyMessages extends Context.Service<
       const runs = yield* DailyRuns;
       const guilds = yield* Guilds;
       const questions = yield* Questions;
+      const questionMessages = yield* QuestionMessages;
       const tenantId = TenantId.make(DAILY_TENANT);
 
       const schedule = Effect.gen(function* () {
@@ -183,6 +185,13 @@ export class DailyMessages extends Context.Service<
             avatar_url: (premium ? guild.webhookAvatar : null) ?? LOGO_URL,
           } as RESTPostAPIWebhookWithTokenJSONBody);
           yield* runs.markSent({ guildId, localDate }, sent.id);
+          yield* recordQuestion(question, {
+            id: crypto.randomUUID(),
+            place: "daily",
+            guildId,
+            channelId,
+            messageId: sent.id,
+          }).pipe(Effect.provideService(QuestionMessages, questionMessages));
           yield* decorate(guild, premium, channelId, sent.id, localDate);
         },
         (effect, { guildId }) =>

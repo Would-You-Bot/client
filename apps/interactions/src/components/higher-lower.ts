@@ -1,5 +1,5 @@
 import { HigherLowerGames, Users } from "@would-you/database";
-import type { HigherLowerGame } from "@would-you/domain";
+import type { HigherLowerAnswer, HigherLowerGame, HigherLowerGuess } from "@would-you/domain";
 import { Effect } from "effect";
 import { lossCard, roundCard, roundOf } from "../cards/games/higher-lower-card.ts";
 import { Discord } from "../services/discord.ts";
@@ -36,9 +36,13 @@ export const startGame = Effect.fn("higherLower.start")(function* (context: AnyC
     : followUp(context.interaction, message);
 });
 
-const endGame = Effect.fn("higherLower.end")(function* (context: ComponentContext, game: HigherLowerGame) {
+const endGame = Effect.fn("higherLower.end")(function* (
+  context: ComponentContext,
+  game: HigherLowerGame,
+  answer: HigherLowerAnswer,
+) {
   const { editReply } = yield* Discord;
-  if (!(yield* (yield* HigherLowerGames).finish(game.id, game.score))) return;
+  if (!(yield* (yield* HigherLowerGames).finish(game.id, game.score, answer))) return;
   if (game.score > 0) yield* (yield* Users).recordScore(game.creatorId, game.guildId, game.score);
   const card = yield* lossCard(context, game);
   yield* editReply(context.interaction, card.toUpdateOf(context.interaction.message));
@@ -47,27 +51,29 @@ const endGame = Effect.fn("higherLower.end")(function* (context: ComponentContex
 const playRound = Effect.fn("higherLower.play")(function* (
   context: ComponentContext,
   game: HigherLowerGame,
-  guess: "higher" | "lower",
+  guess: HigherLowerGuess,
 ) {
   const { editReply, followUp } = yield* Discord;
   const round = roundOf(game);
-  if (round === null || !isCorrectGuess(guess, round.previous.value, round.current.value)) {
-    yield* endGame(context, game);
+  if (round === null) return;
+  const answer = { guess, correct: isCorrectGuess(guess, round.previous.value, round.current.value) };
+  if (!answer.correct) {
+    yield* endGame(context, game, answer);
     return;
   }
 
   const next = yield* pickItem([...game.previousItemIds, game.currentItemId]);
   if (next === null) {
-    yield* endGame(context, game);
+    yield* endGame(context, game, answer);
     yield* followUp(context.interaction, notice("There is no more data available!", "warning"));
     return;
   }
-  if (!(yield* (yield* HigherLowerGames).advance(game.id, game.score, next.id))) return;
+  if (!(yield* (yield* HigherLowerGames).advance(game.id, game.score, next.id, answer))) return;
   const card = yield* roundCard(context, game.id, game.score + 1, { previous: round.current, current: next });
   yield* editReply(context.interaction, card.toUpdateOf(context.interaction.message));
 });
 
-const guessButton = (guess: "higher" | "lower"): ComponentHandler => ({
+const guessButton = (guess: HigherLowerGuess): ComponentHandler => ({
   id: `${guess}_`,
   prefix: true,
   access: "anyone",

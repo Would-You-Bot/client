@@ -22,6 +22,8 @@ interface QuestionRequest {
 export interface DrawnQuestion {
   readonly id: string;
   readonly type: QuestionType;
+  readonly custom: boolean;
+  readonly language: Language;
   readonly question: string;
   readonly split: string | null;
   readonly formatted: string;
@@ -59,6 +61,8 @@ export const drawQuestion = Effect.fn("questions.draw")(function* ({
   return {
     id: picked.id,
     type,
+    custom: picked.custom,
+    language,
     question,
     split,
     formatted: split ?? `**${question}**`,

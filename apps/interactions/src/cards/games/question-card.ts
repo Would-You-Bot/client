@@ -16,12 +16,15 @@ import { cardFormat } from "../../utils/card-format.ts";
 import { button, emojiButton, type Row, row } from "../../utils/components.ts";
 import { avatarUrl } from "../../utils/images.ts";
 import { channelIdOf } from "../../utils/interactions.ts";
+import { questionPlace } from "../../utils/question-place.ts";
 import { channelMode, type DrawnQuestion, drawQuestion } from "../../utils/questions.ts";
+import { recordQuestion } from "../../utils/record-question.ts";
 import { replayButton, replaysDisabled } from "../../utils/replay-button.ts";
 import { promoButton } from "../promo.ts";
 import { GameCard } from "./game-card.ts";
 
 export interface QuestionMessage {
+  readonly id: string;
   readonly body: MessageBody;
   readonly reactions: ReadonlyArray<string>;
 }
@@ -41,7 +44,12 @@ const votingRow = (voteId: string, type: VoteType): Row => {
       );
 };
 
-const gameRows = Effect.fnUntraced(function* (context: AnyContext, game: QuestionGameId, question: string) {
+const gameRows = Effect.fnUntraced(function* (
+  context: AnyContext,
+  game: QuestionGameId,
+  question: string,
+  voteId: string,
+) {
   const { guild, interaction, premium } = context;
   const { replayId, style } = QUESTION_GAMES[game];
   const disabled = replaysDisabled(guild);
@@ -62,7 +70,6 @@ const gameRows = Effect.fnUntraced(function* (context: AnyContext, game: Questio
   if (style === "replay") return [replayRow];
 
   const type: VoteType = game === "neverhaveiever" ? "neverhaveiever" : "wouldyourather";
-  const voteId = crypto.randomUUID();
   yield* (yield* Votes).create({
     id: voteId,
     guildId: guild?.guildId ?? null,
@@ -101,8 +108,20 @@ export const questionMessage = Effect.fn("questionMessage")(function* (
   if (drawn === null) return null;
 
   const classic = guild?.messageStyle === "classic";
-  const rows = classic ? [] : yield* gameRows(context, game, drawn.question);
+  const id = crypto.randomUUID();
+  const [rows] = yield* Effect.all(
+    [
+      classic ? Effect.succeed([]) : gameRows(context, game, drawn.question, id),
+      recordQuestion(drawn, {
+        id,
+        place: questionPlace(guild, interaction),
+        guildId: guild?.guildId ?? null,
+      }),
+    ],
+    { concurrency: 2 },
+  );
   return {
+    id,
     body: new QuestionCard(user, game, drawn, rows).toMessage({ format: cardFormat(guild) }),
     reactions: classic ? classicReactions(drawn) : [],
   } satisfies QuestionMessage;

@@ -25,6 +25,7 @@ import { HigherLowerImages } from "./services/higher-lower-images.ts";
 import { InteractionVerifier } from "./services/interaction-verifier.ts";
 import { Interactions } from "./services/interactions.ts";
 import { LogWebhooks } from "./services/log-webhooks.ts";
+import { QuestionReactions } from "./services/question-reactions.ts";
 import { ServerLogs } from "./services/server-logs.ts";
 import { VoteLogs } from "./services/vote-logs.ts";
 import { Welcomes } from "./services/welcomes.ts";
@@ -40,6 +41,7 @@ const IntegrationsLive = Layer.mergeAll(
   Directories.layer,
   HigherLowerImages.layer,
   InteractionVerifier.layer,
+  QuestionReactions.layer,
   ServerLogs.layer,
   Subscriptions.layer.pipe(Layer.provide(StripeClient.layer)),
   VoteLogs.layer,
