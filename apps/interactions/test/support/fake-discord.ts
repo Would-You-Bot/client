@@ -19,6 +19,7 @@ const readBody = async (request: IncomingMessage) => {
 const answer = (method: string, path: string): unknown => {
   if (path.endsWith("/emojis")) return { items: [] };
   if (path.endsWith("/commands")) return [];
+  if (/\/users\/\d+$/.test(path)) return { id: path.split("/").at(-1), username: "voter", avatar: null };
   if (method === "POST" && /\/channels\/\d+\/webhooks$/.test(path))
     return { id: "400000000000000001", token: "token" };
   return { id: "500000000000000001", channel_id: CHANNEL_ID };

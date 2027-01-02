@@ -11,6 +11,7 @@ import { DailyRoutes } from "./routes/daily.ts";
 import { GatewayRoutes } from "./routes/gateway.ts";
 import { InteractionRoutes } from "./routes/interactions.ts";
 import { StatusRoutes } from "./routes/status.ts";
+import { VoteRoutes } from "./routes/votes.ts";
 import { AvatarStorage } from "./services/avatar-storage.ts";
 import { DailyEndpoint } from "./services/daily-endpoint.ts";
 import { DailyMessages } from "./services/daily-messages.ts";
@@ -20,8 +21,10 @@ import { GatewayEvents } from "./services/gateway-events.ts";
 import { HigherLowerImages } from "./services/higher-lower-images.ts";
 import { InteractionVerifier } from "./services/interaction-verifier.ts";
 import { Interactions } from "./services/interactions.ts";
+import { LogWebhooks } from "./services/log-webhooks.ts";
 import { ServerLogs } from "./services/server-logs.ts";
 import { Subscriptions } from "./services/subscriptions.ts";
+import { VoteLogs } from "./services/vote-logs.ts";
 import { Welcomes } from "./services/welcomes.ts";
 
 const ServerLive = Layer.unwrap(
@@ -37,9 +40,10 @@ const IntegrationsLive = Layer.mergeAll(
   InteractionVerifier.layer,
   ServerLogs.layer,
   Subscriptions.layer,
+  VoteLogs.layer,
   Welcomes.layer,
   WebhookVerifier.layer,
-).pipe(Layer.provideMerge(Discord.layer));
+).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));
 
 const ServicesLive = Layer.mergeAll(DailyEndpoint.layer, DailyMessages.layer, GatewayEvents.layer).pipe(
   Layer.provideMerge(Interactions.layer),
@@ -50,7 +54,7 @@ const ServicesLive = Layer.mergeAll(DailyEndpoint.layer, DailyMessages.layer, Ga
   Layer.provideMerge(AppConfig.layer),
 );
 
-const RoutesLive = Layer.mergeAll(InteractionRoutes, GatewayRoutes, DailyRoutes, StatusRoutes);
+const RoutesLive = Layer.mergeAll(InteractionRoutes, GatewayRoutes, DailyRoutes, StatusRoutes, VoteRoutes);
 
 HttpRouter.serve(RoutesLive).pipe(
   Layer.merge(SchedulerLive),

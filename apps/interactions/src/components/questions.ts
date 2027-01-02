@@ -12,9 +12,7 @@ export const addReactions = Effect.fn("addReactions")(
     yield* Effect.forEach(
       reactions,
       (reaction) =>
-        call("addReaction", (api) =>
-          api.channels.addMessageReaction(channelId, messageId, reaction),
-        ),
+        call("addReaction", (api) => api.channels.addMessageReaction(channelId, messageId, reaction)),
       { discard: true },
     );
   },

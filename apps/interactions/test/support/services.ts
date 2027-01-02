@@ -12,8 +12,10 @@ import { Discord } from "../../src/services/discord.ts";
 import { GatewayEvents } from "../../src/services/gateway-events.ts";
 import { HigherLowerImages } from "../../src/services/higher-lower-images.ts";
 import { Interactions } from "../../src/services/interactions.ts";
+import { LogWebhooks } from "../../src/services/log-webhooks.ts";
 import { ServerLogs } from "../../src/services/server-logs.ts";
 import { Subscriptions } from "../../src/services/subscriptions.ts";
+import { VoteLogs } from "../../src/services/vote-logs.ts";
 import { Welcomes } from "../../src/services/welcomes.ts";
 import { FakeDiscord } from "./fake-discord.ts";
 
@@ -39,6 +41,10 @@ const ConfigLive = Layer.unwrap(
               DISCORD_API_URL: url,
               GATEWAY_FORWARD_SECRET: "whsec_c2VjcmV0LXNlY3JldC1zZWNyZXQtc2VjcmV0",
               LOG_PRIVATE: "https://discord.com/api/webhooks/600000000000000001/private",
+              LOG_VOTES: "https://discord.com/api/webhooks/600000000000000003/votes",
+              TOPGG_AUTH: "legacy-secret",
+              TOPGG_WEBHOOK_SECRET: "whs_secret",
+              DSCBOT_AUTH: "dscbot-secret",
               LOG_GUILDS: "https://discord.com/api/webhooks/600000000000000002/public",
             }),
           ),
@@ -62,8 +68,9 @@ const IntegrationsLive = Layer.mergeAll(
   HigherLowerImages.layer,
   ServerLogs.layer,
   Subscriptions.layer,
+  VoteLogs.layer,
   Welcomes.layer,
-).pipe(Layer.provideMerge(Discord.layer));
+).pipe(Layer.provideMerge(LogWebhooks.layer), Layer.provideMerge(Discord.layer));
 
 const WebhooksLive = Webhooks.layer.pipe(
   Layer.provideMerge(Layer.mergeAll(memoryQueue, memoryStore, memoryReceipts)),
