@@ -195,6 +195,7 @@ layer(RepositoriesLive.pipe(Layer.provideMerge(TestDatabase)), { timeout: "30 se
         });
 
         const noon = new Date("2027-01-04T11:00:20Z");
+        assert.strictEqual((yield* runs.claimDue(noon, new Date("2027-01-04T11:00:10Z"))).length, 0);
         const due = yield* runs.claimDue(noon);
         assert.deepStrictEqual(
           due.map(({ guildId, localDate }) => [guildId, localDate]),

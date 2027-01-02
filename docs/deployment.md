@@ -27,6 +27,7 @@ Keep `/gateway/events` private. Requests to it must be signed, but nothing outsi
 | `GATEWAY_FORWARD_SECRET`                                                              | Signing events between the two services                                                                                    |
 | `DATABASE_URL`                                                                        | Postgres. On PlanetScale use the direct connection (port 5432), because migrations take a session lock                     |
 | `PUBLIC_URL`, `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | Daily messages through QStash                                                                                              |
+| `DAILY_START_AT`                                                                      | Ignores daily messages that were due before this time, only for the switch                                                 |
 | `SCHEDULER`, `JOBS_SECRET`                                                            | `external` stops the built-in minute timer. Call `POST /jobs/daily` with the secret as a bearer token every minute instead |
 | `LOG_PRIVATE`, `LOG_GUILDS`                                                           | Joined and left server logs                                                                                                |
 | `LOG_VOTES`, `TOPGG_WEBHOOK_SECRET`, `TOPGG_AUTH`, `DSCBOT_AUTH`                      | Vote messages, see [votes](#votes)                                                                                         |
@@ -87,7 +88,7 @@ The migration can be repeated. It writes the same rows again and never deletes f
 4. Stop the old bot and the separate daily message service, so nothing is sent twice.
 5. Run the copy again with the same command to pick up the last changes. It refuses to run once the new gateway has started, so that it cannot overwrite newer data.
 6. Run `node dist/register.mjs` in the interactions container to register the commands.
-7. Remove `SCHEDULER=external` and start the gateway. The bot works from here, because the gateway also forwards interactions.
+7. Remove `SCHEDULER=external`, set `DAILY_START_AT` to the time the old bot stopped (for example `2027-01-02T13:16:00Z`) and start the gateway. Without it the new bot sends the daily messages of the last 30 minutes again. The bot works from here, because the gateway also forwards interactions.
 8. Set the Interactions Endpoint URL in the Discord developer portal to `https://<your domain>/interactions`. Commands then reach the service directly and keep working while the gateway restarts.
 
 Messages sent by the old bot keep working. Old embeds stay embeds, and Components V2 cards stay cards when a button updates them.

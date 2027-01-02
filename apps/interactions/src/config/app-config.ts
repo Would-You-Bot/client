@@ -17,6 +17,7 @@ const settings = Config.all({
   forwardSecret: Config.Redacted("GATEWAY_FORWARD_SECRET"),
   publicUrl: url("PUBLIC_URL", "http://127.0.0.1:3000"),
   scheduler: Config.Literals(["internal", "external"], "SCHEDULER").pipe(Config.withDefault("internal")),
+  dailyStartAt: optional(Config.Date("DAILY_START_AT")),
   jobsSecret: optional(Config.Redacted("JOBS_SECRET")),
   privateLogWebhook: optional(Config.Redacted("LOG_PRIVATE")),
   guildLogWebhook: optional(Config.Redacted("LOG_GUILDS")),

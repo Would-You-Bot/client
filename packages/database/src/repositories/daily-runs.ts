@@ -26,7 +26,10 @@ const RUN = {
 export class DailyRuns extends Context.Service<
   DailyRuns,
   {
-    readonly claimDue: (now: Date) => Effect.Effect<ReadonlyArray<DailyRun>, DatabaseError>;
+    readonly claimDue: (
+      now: Date,
+      notBefore?: Date | null,
+    ) => Effect.Effect<ReadonlyArray<DailyRun>, DatabaseError>;
     readonly markQueued: (runs: ReadonlyArray<DailyRunRef>) => Effect.Effect<void, DatabaseError>;
     readonly find: (run: DailyRunRef) => Effect.Effect<DailyRun | null, DatabaseError>;
     readonly markSent: (run: DailyRunRef, messageId: string) => Effect.Effect<void, DatabaseError>;
@@ -38,9 +41,10 @@ export class DailyRuns extends Context.Service<
     Effect.gen(function* () {
       const db = yield* Database;
 
-      const claim = (now: Date) => {
+      const claim = (now: Date, notBefore: Date | null) => {
         const until = sql`${now.toISOString()}::timestamptz`;
-        const from = sql`${new Date(now.getTime() - LATENESS_MS).toISOString()}::timestamptz`;
+        const earliest = Math.max(now.getTime() - LATENESS_MS, notBefore?.getTime() ?? 0);
+        const from = sql`${new Date(earliest).toISOString()}::timestamptz`;
         return db.execute(sql`
           INSERT INTO ${dailyRuns} (guild_id, local_date, scheduled_at)
           SELECT ${guilds.guildId}, to_char(day, 'YYYY-MM-DD'), scheduled_at
@@ -60,8 +64,8 @@ export class DailyRuns extends Context.Service<
       };
 
       return DailyRuns.of({
-        claimDue: (now) =>
-          claim(now).pipe(
+        claimDue: (now, notBefore = null) =>
+          claim(now, notBefore).pipe(
             Effect.andThen(
               db
                 .select(RUN)
