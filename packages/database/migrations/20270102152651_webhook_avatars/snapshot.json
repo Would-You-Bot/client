@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d7ae2f32-ae76-4fb3-92b0-fdacbb34cde0",
+  "prevIds": ["d7d1ae5a-b45c-4457-acce-eedc175967a1"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "channel_webhooks", "avatar_url"],
+      "writes": [
+        "s|col|public.channel_webhooks.avatar_url",
+        "n|col|public.channel_webhooks.avatar_url",
+        "e|col|public.channel_webhooks.avatar_url"
+      ],
+      "reads": ["n|tbl|public.channel_webhooks", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "channel_webhooks",
+        "name": "avatar_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

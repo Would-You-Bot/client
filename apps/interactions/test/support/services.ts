@@ -7,6 +7,7 @@ import type { Question } from "@would-you/domain";
 import { ConfigProvider, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { AppConfig } from "../../src/config/app-config.ts";
+import { ServiceError } from "../../src/errors/service-error.ts";
 import { AvatarStorage } from "../../src/services/avatar-storage.ts";
 import { DailyMessages } from "../../src/services/daily-messages.ts";
 import { Discord } from "../../src/services/discord.ts";
@@ -18,6 +19,7 @@ import { LogWebhooks } from "../../src/services/log-webhooks.ts";
 import { QuestionReactions } from "../../src/services/question-reactions.ts";
 import { ServerLogs } from "../../src/services/server-logs.ts";
 import { VoteLogs } from "../../src/services/vote-logs.ts";
+import { WebhookAvatars } from "../../src/services/webhook-avatars.ts";
 import { Welcomes } from "../../src/services/welcomes.ts";
 import { FakeDiscord } from "./fake-discord.ts";
 
@@ -86,8 +88,19 @@ const FakeStripeLive = Layer.succeed(
   } as unknown as Parameters<typeof StripeClient.fromStripe>[0]),
 );
 
+const FakeAvatarsLive = Layer.succeed(
+  WebhookAvatars,
+  WebhookAvatars.of({
+    load: (url) =>
+      url.includes("missing")
+        ? Effect.fail(new ServiceError({ service: "avatars", cause: url }))
+        : Effect.succeed(`data:${url}`),
+  }),
+);
+
 const IntegrationsLive = Layer.mergeAll(
   AvatarStorage.layer,
+  FakeAvatarsLive,
   HigherLowerImages.layer,
   QuestionReactions.layer,
   ServerLogs.layer,

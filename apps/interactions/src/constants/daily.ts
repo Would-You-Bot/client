@@ -27,3 +27,4 @@ export const DAILY_SETUP_PROBLEMS: Readonly<Record<number, string>> = {
   [TOO_MANY_WEBHOOKS]:
     "The daily message channel has the maximum number of webhooks. Remove one and turn daily messages on again.",
 };
+export const AVATAR_TIMEOUT_MS = 10_000;

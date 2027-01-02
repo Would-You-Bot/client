@@ -1,7 +1,7 @@
 import { TenantId, Webhooks } from "@webhook-sdk/core";
 import type { DatabaseError } from "@would-you/database";
 import { ChannelWebhooks, DailyRuns, Guilds, QuestionMessages, Questions } from "@would-you/database";
-import { type Guild, isPremium } from "@would-you/domain";
+import { type ChannelWebhook, type Guild, isPremium } from "@would-you/domain";
 import { DailyMessageDue } from "@would-you/events";
 import type { RESTPostAPIWebhookWithTokenJSONBody } from "discord-api-types/v10";
 import { Clock, Context, Effect, Layer, Random } from "effect";
@@ -21,6 +21,7 @@ import { cardFormat } from "../utils/card-format.ts";
 import { drawQuestion } from "../utils/questions.ts";
 import { recordQuestion } from "../utils/record-question.ts";
 import { Discord } from "./discord.ts";
+import { WebhookAvatars } from "./webhook-avatars.ts";
 
 type DailyMessage = typeof DailyMessageDue.data.Type;
 
@@ -37,6 +38,7 @@ export class DailyMessages extends Context.Service<
       const { applicationId, dailyStartAt } = yield* AppConfig;
       const { call } = yield* Discord;
       const webhooks = yield* Webhooks;
+      const avatars = yield* WebhookAvatars;
       const channelWebhooks = yield* ChannelWebhooks;
       const runs = yield* DailyRuns;
       const guilds = yield* Guilds;
@@ -79,33 +81,75 @@ export class DailyMessages extends Context.Service<
         Effect.withSpan("DailyMessages.schedule"),
       );
 
+      const loadAvatar = (url: string) =>
+        avatars.load(url).pipe(
+          Effect.tapError((error) => Effect.logWarning("A webhook avatar could not be loaded", error)),
+          Effect.orElseSucceed(() => null),
+        );
+
       const createWebhook = Effect.fn("DailyMessages.createWebhook")(function* (
         guildId: string,
         channelId: string,
+        avatarUrl: string,
       ) {
+        const avatar = yield* loadAvatar(avatarUrl);
         const created = yield* call("createWebhook", (api) =>
-          api.channels.createWebhook(channelId, { name: DEFAULT_WEBHOOK_NAME }, { reason: "Daily messages" }),
+          api.channels.createWebhook(
+            channelId,
+            { name: DEFAULT_WEBHOOK_NAME, avatar },
+            { reason: "Daily messages" },
+          ),
         );
-        const webhook = { channelId, guildId, webhookId: created.id, webhookToken: created.token ?? "" };
+        const webhook: ChannelWebhook = {
+          channelId,
+          guildId,
+          webhookId: created.id,
+          webhookToken: created.token ?? "",
+          avatarUrl: avatar === null ? null : avatarUrl,
+        };
         yield* channelWebhooks.save(webhook);
         return webhook;
+      });
+
+      const updateAvatar = Effect.fn("DailyMessages.updateAvatar")(function* (
+        webhook: ChannelWebhook,
+        avatarUrl: string,
+      ) {
+        if (webhook.avatarUrl === avatarUrl) return webhook;
+        const avatar = yield* loadAvatar(avatarUrl);
+        if (avatar === null) return webhook;
+        return yield* call("webhookAvatar", (api) =>
+          api.webhooks.edit(webhook.webhookId, { avatar }, { token: webhook.webhookToken }),
+        ).pipe(
+          Effect.andThen(channelWebhooks.save({ ...webhook, avatarUrl })),
+          Effect.as({ ...webhook, avatarUrl }),
+          Effect.catchTag("DiscordError", (error) =>
+            Effect.logWarning("A webhook avatar could not be changed", error).pipe(Effect.as(webhook)),
+          ),
+        );
       });
 
       const post = Effect.fn("DailyMessages.post")(function* (
         guildId: string,
         channelId: string,
+        avatarUrl: string,
         body: RESTPostAPIWebhookWithTokenJSONBody,
       ) {
-        const execute = ({ webhookId, webhookToken }: { webhookId: string; webhookToken: string }) =>
+        const execute = (webhook: ChannelWebhook) =>
           call("dailyMessage", (api) =>
-            api.webhooks.execute(webhookId, webhookToken, { ...body, wait: true }),
+            api.webhooks.execute(webhook.webhookId, webhook.webhookToken, {
+              ...body,
+              ...(webhook.avatarUrl === avatarUrl ? {} : { avatar_url: avatarUrl }),
+              wait: true,
+            }),
           );
+        const replace = Effect.flatMap(createWebhook(guildId, channelId, avatarUrl), execute);
         const saved = yield* channelWebhooks.find(channelId);
-        if (saved === null) return yield* Effect.flatMap(createWebhook(guildId, channelId), execute);
-        return yield* execute(saved).pipe(
+        if (saved === null) return yield* replace;
+        return yield* execute(yield* updateAvatar(saved, avatarUrl)).pipe(
           Effect.catchIf(
             ({ code }) => BROKEN_WEBHOOK_CODES.includes(code),
-            () => Effect.flatMap(createWebhook(guildId, channelId), execute),
+            () => replace,
           ),
         );
       });
@@ -179,10 +223,10 @@ export class DailyMessages extends Context.Service<
           if (question === null) return yield* Effect.logWarning("There was no question for a daily message");
 
           const card = new DailyCard(question, guild.questionMode, guild.dailyRoleId);
-          const sent = yield* post(guildId, channelId, {
+          const avatarUrl = (premium ? guild.webhookAvatar : null) ?? LOGO_URL;
+          const sent = yield* post(guildId, channelId, avatarUrl, {
             ...card.toMessage({ format: cardFormat(guild) }),
             username: (premium ? guild.webhookName : null) ?? DEFAULT_WEBHOOK_NAME,
-            avatar_url: (premium ? guild.webhookAvatar : null) ?? LOGO_URL,
           } as RESTPostAPIWebhookWithTokenJSONBody);
           yield* runs.markSent({ guildId, localDate }, sent.id);
           yield* recordQuestion(question, {

@@ -1,6 +1,7 @@
 import { assert, layer } from "@effect/vitest";
 import { ChannelWebhooks, DailyRuns, GatewayShards, Guilds } from "@would-you/database";
 import { Effect } from "effect";
+import { LOGO_URL } from "../src/constants/links.ts";
 import { DailyMessages } from "../src/services/daily-messages.ts";
 import { GatewayEvents } from "../src/services/gateway-events.ts";
 import { channelMode } from "../src/utils/questions.ts";
@@ -51,7 +52,13 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
       );
 
       yield* guilds.update(server.id, { dailyEnabled: true, dailyChannelId: "1" });
-      yield* webhooks.save({ channelId: "1", guildId: server.id, webhookId: "2", webhookToken: "3" });
+      yield* webhooks.save({
+        channelId: "1",
+        guildId: server.id,
+        webhookId: "2",
+        webhookToken: "3",
+        avatarUrl: null,
+      });
       yield* handle(event("guild.left", { guild: server, shardId: 1, shardGuildCount: 19_233 }));
       assert.match(
         String(requests.at(-1)?.body.content ?? requests.at(-2)?.body.content),
@@ -81,6 +88,51 @@ layer(TestServices, { timeout: "30 seconds", excludeTestServices: true })("gatew
       const [message] = sent();
       assert.include(String(message?.body.content), `Hi <@${member.id}> from Home\n`);
       assert.deepStrictEqual(message?.body.allowed_mentions, { parse: [], users: [member.id], roles: [] });
+    }),
+  );
+
+  it.effect("show the avatar of the server by giving it to the webhook", () =>
+    Effect.gen(function* () {
+      const guilds = yield* Guilds;
+      const runs = yield* DailyRuns;
+      const daily = yield* DailyMessages;
+      const webhooks = yield* ChannelWebhooks;
+      const discord = yield* FakeDiscord;
+      const guildId = "210000000000000005";
+      const channelId = "320000000000000005";
+      const webhookId = "410000000000000005";
+      const now = new Date();
+      let days = 0;
+      yield* webhooks.save({ channelId, guildId, webhookId, webhookToken: "secret", avatarUrl: null });
+      const send = Effect.fn(function* (webhookAvatar: string | null, premium: boolean) {
+        yield* guilds.update(guildId, {
+          dailyEnabled: true,
+          dailyChannelId: channelId,
+          dailyTimezone: "UTC",
+          dailyTime: now.toISOString().slice(11, 16),
+          premium,
+          webhookAvatar,
+        });
+        const due = yield* runs.claimDue(new Date(now.getTime() + days++ * 86_400_000));
+        yield* runs.markQueued(due);
+        const localDate = due.find((run) => run.guildId === guildId)?.localDate ?? "";
+        const before = discord.requests.length;
+        yield* daily.deliver({ guildId, localDate, scheduledAt: now.toISOString() });
+        const requests = discord.requests.slice(before);
+        return {
+          avatars: requests.filter(({ method }) => method === "PATCH").map(({ body }) => body.avatar),
+          link: requests.find(({ method, path }) => method === "POST" && path.includes(webhookId))?.body
+            .avatar_url,
+        };
+      });
+
+      const picture = "https://bucket.test/axolotl";
+      assert.deepStrictEqual(yield* send(picture, true), { avatars: [`data:${picture}`], link: undefined });
+      assert.deepStrictEqual(yield* send(picture, true), { avatars: [], link: undefined });
+      const missing = "https://bucket.test/missing";
+      assert.deepStrictEqual(yield* send(missing, true), { avatars: [], link: missing });
+      assert.deepStrictEqual(yield* send(picture, false), { avatars: [`data:${LOGO_URL}`], link: undefined });
+      yield* guilds.update(guildId, { dailyEnabled: false });
     }),
   );
 

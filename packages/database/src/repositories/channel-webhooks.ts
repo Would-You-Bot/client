@@ -28,17 +28,18 @@ export class ChannelWebhooks extends Context.Service<
               guildId: channelWebhooks.guildId,
               webhookId: channelWebhooks.webhookId,
               webhookToken: channelWebhooks.webhookToken,
+              avatarUrl: channelWebhooks.avatarUrl,
             })
             .from(channelWebhooks)
             .where(eq(channelWebhooks.channelId, channelId))
             .pipe(Effect.map(firstOrNull), operation("ChannelWebhooks.find")),
-        save: ({ channelId, guildId, webhookId, webhookToken }) =>
+        save: ({ avatarUrl, channelId, guildId, webhookId, webhookToken }) =>
           db
             .insert(channelWebhooks)
-            .values({ channelId, guildId, webhookId, webhookToken })
+            .values({ channelId, guildId, webhookId, webhookToken, avatarUrl })
             .onConflictDoUpdate({
               target: channelWebhooks.channelId,
-              set: { guildId, webhookId, webhookToken, updatedAt: sql`now()` },
+              set: { guildId, webhookId, webhookToken, avatarUrl, updatedAt: sql`now()` },
             })
             .pipe(Effect.asVoid, operation("ChannelWebhooks.save")),
         remove: (channelId) =>

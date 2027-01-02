@@ -138,6 +138,7 @@ export const channelWebhooks = snakeCase.table(
     guildId: text(),
     webhookId: text().notNull(),
     webhookToken: text().notNull(),
+    avatarUrl: text(),
     updatedAt: instant().notNull().defaultNow(),
   },
   (table) => [index("channel_webhooks_guild_idx").on(table.guildId)],

@@ -1,0 +1,1 @@
+ALTER TABLE "channel_webhooks" ADD COLUMN "avatar_url" text;

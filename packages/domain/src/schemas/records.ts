@@ -77,6 +77,7 @@ export const ChannelWebhook = Schema.Struct({
   guildId: Schema.NullOr(Schema.String),
   webhookId: Schema.String,
   webhookToken: Schema.String,
+  avatarUrl: Schema.NullOr(Schema.String),
 });
 export type ChannelWebhook = typeof ChannelWebhook.Type;
 

@@ -45,28 +45,29 @@ Page buttons of the old leaderboard and custom question lists kept their state i
 
 The history of the old bot was checked for earlier fixes.
 
-| Old bug                                                                           | What prevents it now                                          |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Mentions in server names or questions pinged people                               | Every message sets `allowed_mentions`                         |
-| Cooldowns ignored "per user" or started twice per channel                         | One cooldown key per setting, started atomically in Postgres  |
-| Buttons skipped the cooldown or the permission check                              | Access and cooldown are part of every handler                 |
-| Votes counted for the wrong option, percentages off                               | Typed options, percentages always add up to 100               |
-| Results failed after a restart                                                    | Votes are only in Postgres                                    |
-| User installed apps crashed without a server                                      | `guild` can be null and every handler has to deal with it     |
-| Languages other than English used English questions                               | One translation table for all five languages                  |
-| Welcome type applied to every channel                                             | Checked against the welcome channel, covered by a test        |
-| Import created questions twice, export produced broken JSON                       | Parsed with a schema, exported with `JSON.stringify`          |
-| Daily message named the thread with the wrong month or had the wrong webhook name | Local date of the server, name set on every message           |
-| Daily messages continued after the bot left                                       | Turned off and webhooks removed on leave                      |
-| Missing time zones and `24:00`                                                    | Repaired by the migration, checked when saved                 |
-| Leaderboard showed undefined or zero scores                                       | `NOT NULL` columns, zero scores left out                      |
-| Memory leaks from caches and page timers                                          | No server cache beyond a summary, no page state in memory     |
-| Renewed servers lost premium, so their daily avatar and name were ignored         | Premium and its end date are saved together, migration fixed  |
-| Premium stopped for an hour or more at every renewal, until Stripe was paid       | Premium stays on while Stripe still charges the renewal       |
-| A server could get a second subscription while its renewal was open               | The checkout also asks Stripe                                 |
-| Premium bought on Discord stopped after 30 days although it was still paid        | Ongoing Discord subscriptions are renewed every 10 minutes    |
-| Losing Discord premium also removed premium paid with Stripe or given for life    | Premium ends only when nothing else pays for the server       |
-| The website login failed when Stripe did not answer                               | The Stripe customer is created at the checkout                |
-| Higher or Lower edited its first message too early and could lose the game        | The game is the first message, nothing is overwritten         |
-| Nobody knew which questions are popular                                           | Sent questions, votes and answers are counted, see `stats.md` |
-| The bot welcomed bots                                                             | Bots are ignored                                              |
+| Old bug                                                                           | What prevents it now                                           |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Mentions in server names or questions pinged people                               | Every message sets `allowed_mentions`                          |
+| Cooldowns ignored "per user" or started twice per channel                         | One cooldown key per setting, started atomically in Postgres   |
+| Buttons skipped the cooldown or the permission check                              | Access and cooldown are part of every handler                  |
+| Votes counted for the wrong option, percentages off                               | Typed options, percentages always add up to 100                |
+| Results failed after a restart                                                    | Votes are only in Postgres                                     |
+| User installed apps crashed without a server                                      | `guild` can be null and every handler has to deal with it      |
+| Languages other than English used English questions                               | One translation table for all five languages                   |
+| Welcome type applied to every channel                                             | Checked against the welcome channel, covered by a test         |
+| Import created questions twice, export produced broken JSON                       | Parsed with a schema, exported with `JSON.stringify`           |
+| Daily message named the thread with the wrong month or had the wrong webhook name | Local date of the server, name set on every message            |
+| Daily messages continued after the bot left                                       | Turned off and webhooks removed on leave                       |
+| Missing time zones and `24:00`                                                    | Repaired by the migration, checked when saved                  |
+| Leaderboard showed undefined or zero scores                                       | `NOT NULL` columns, zero scores left out                       |
+| Memory leaks from caches and page timers                                          | No server cache beyond a summary, no page state in memory      |
+| Renewed servers lost premium, so their daily avatar and name were ignored         | Premium and its end date are saved together, migration fixed   |
+| Premium stopped for an hour or more at every renewal, until Stripe was paid       | Premium stays on while Stripe still charges the renewal        |
+| A server could get a second subscription while its renewal was open               | The checkout also asks Stripe                                  |
+| Premium bought on Discord stopped after 30 days although it was still paid        | Ongoing Discord subscriptions are renewed every 10 minutes     |
+| Losing Discord premium also removed premium paid with Stripe or given for life    | Premium ends only when nothing else pays for the server        |
+| The website login failed when Stripe did not answer                               | The Stripe customer is created at the checkout                 |
+| Higher or Lower edited its first message too early and could lose the game        | The game is the first message, nothing is overwritten          |
+| Nobody knew which questions are popular                                           | Sent questions, votes and answers are counted, see `stats.md`  |
+| The avatar of daily messages only showed after Discord was restarted              | The webhook itself has the avatar, the link is only a fallback |
+| The bot welcomed bots                                                             | Bots are ignored                                               |
